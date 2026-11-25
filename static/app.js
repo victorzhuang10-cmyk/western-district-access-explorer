@@ -11,9 +11,13 @@ function routeGrade(p) { return Number(p.route_grade_deg ?? 0); }
 function stepGrade(p) { return Number(p.max_step_slope_deg ?? p.max_slope_deg ?? 0); }
 function accessible(p) { return Boolean(p.routeAnalysis && p.route_exists !== false && Number(p.duration_s) <= state.walkTimeSeconds && routeGrade(p) <= state.slope && stepGrade(p) <= state.stepSlope && p.accessible !== false); }
 function displayedReach() { return state.expandedReach || state.isochrone; }
+state.localNetwork = false;
+state.localBuildingFeatures = [];
+state.localNetworkLines = null;
+state.localAnalysisVersion = 0;
 function status(p) {
   if (!p.routeAnalysis) return [p.routeError ? 'ROUTE UNAVAILABLE' : 'ROUTE PENDING', 'pending'];
-  if (p.route_exists === false) return ['NO WALK ROUTE', 'outside'];
+  if (p.route_exists === false) return [p.localNetwork ? 'NOT REACHED' : 'NO WALK ROUTE', 'outside'];
   if (p.accessible === false && !Number.isFinite(Number(p.duration_s))) return ['ROUTE UNAVAILABLE', 'pending'];
   if (Number(p.duration_s) > state.walkTimeSeconds) return ['OVER TIME', 'outside'];
   if (routeGrade(p) > state.slope) return [`${routeGrade(p).toFixed(1)}° ROUTE GRADE`, 'steep'];
@@ -29,7 +33,7 @@ function candidateDistanceLimit() { return Math.min(4000, state.distanceMetres *
 function candidatePlaces() { const limit = candidateDistanceLimit(); return state.places.filter(p => Number(p.study_distance_m) <= limit); }
 function setRange(analyze = true) {
   const nextDistance = Number($('distance').value), nextSlope = Number($('slope').value), nextStepSlope = Number($('step-slope').value);
-  if (nextDistance !== state.distanceMetres || nextSlope !== state.slope || nextStepSlope !== state.stepSlope) { state.isochrone = null; state.expandedReach = null; state.reachBlocksSignature = null; }
+  if (nextDistance !== state.distanceMetres || nextSlope !== state.slope || nextStepSlope !== state.stepSlope) { state.localAnalysisVersion++; state.isochrone = null; state.expandedReach = null; state.reachBlocksSignature = null; }
   state.distanceMetres = nextDistance; state.walkTimeSeconds = state.distanceMetres; state.slope = nextSlope; state.stepSlope = nextStepSlope;
   $('distance-value').textContent = state.distanceMetres; $('slope-value').textContent = state.slope; $('step-slope-value').textContent = state.stepSlope;
   $('walk-time').textContent = `${(state.walkTimeSeconds / 60).toFixed(state.walkTimeSeconds % 60 ? 1 : 0)} min`;
@@ -38,7 +42,8 @@ function setRange(analyze = true) {
   updateSliderPaint($('distance')); updateSliderPaint($('slope')); updateSliderPaint($('step-slope'));
   render();
   if (!analyze) {
-    $('data-status').textContent = 'LIMIT CHANGED · RELEASE TO UPDATE WALK REACH';
+    $('data-status').textContent = window.BufferNetwork ? 'LIMIT CHANGED · UPDATING LOCAL WALK REACH' : 'LIMIT CHANGED · RELEASE TO UPDATE WALK REACH';
+    if (window.BufferNetwork) scheduleLandsDAnalysis();
     return;
   }
   fitReachView();
@@ -52,7 +57,7 @@ function renderList() {
     const [label, cls] = status(p);
     const icon = p.kind === 'green' ? '♧' : '✳';
     const extra = p.routeAnalysis && (p.route_exists === false || (p.accessible === false && !Number.isFinite(Number(p.duration_s))))
-      ? 'No connected pedestrian route was returned'
+      ? (p.localNetwork ? 'Not reached on the bundled network under these limits' : 'No connected pedestrian route was returned')
       : p.routeAnalysis
       ? `${Math.max(1, Math.round(durationMinutes(p)))} min · ${formatDistance(p.distance_m)} · ${routeGrade(p).toFixed(1)}° overall · ${stepGrade(p).toFixed(1)}° steepest step`
       : `CSDI location · ${formatDistance(p.study_distance_m)} study distance`;
@@ -174,7 +179,7 @@ function applyPresentation() {
         map.setPaintProperty(layer.id, 'fill-extrusion-color', '#f7f7f4');
         map.setPaintProperty(layer.id, 'fill-extrusion-opacity', .98);
       } else if (layer.id === '3d-buildings') {
-        map.setLayoutProperty(layer.id, 'visibility', threeD && !blockDiagram ? 'visible' : 'none');
+        map.setLayoutProperty(layer.id, 'visibility', threeD && !blockDiagram && !state.localNetwork ? 'visible' : 'none');
         map.setPaintProperty(layer.id, 'fill-extrusion-color', view === 'reach' && style === 'diagram' ? '#bed8c7' : style === 'diagram' ? '#e5e4dc' : '#aebcac');
         map.setPaintProperty(layer.id, 'fill-extrusion-opacity', .94);
       } else if (layer.id === 'reach-mask-fill') {
@@ -182,9 +187,13 @@ function applyPresentation() {
         map.setPaintProperty(layer.id, 'fill-color', '#f6f6f2');
         map.setPaintProperty(layer.id, 'fill-opacity', .84);
       } else if (layer.id === 'reach-block-buildings') {
-        map.setLayoutProperty(layer.id, 'visibility', blockDiagram ? 'visible' : 'none');
-        map.setPaintProperty(layer.id, 'fill-extrusion-color', ['case', ['boolean', ['get', 'reachable'], false], '#bed8c7', '#f7f7f4']);
+        map.setLayoutProperty(layer.id, 'visibility', blockDiagram || (state.localNetwork && threeD) ? 'visible' : 'none');
+        map.setPaintProperty(layer.id, 'fill-extrusion-color', view === 'reach' ? ['case', ['boolean', ['get', 'reachable'], false], '#bed8c7', '#f7f7f4'] : '#e5e4dc');
         map.setPaintProperty(layer.id, 'fill-extrusion-opacity', .98);
+      } else if (layer.id === 'snapshot-building-footprints') {
+        map.setLayoutProperty(layer.id, 'visibility', !threeD ? 'visible' : 'none');
+      } else if (layer.id === 'colored-street-map') {
+        map.setLayoutProperty(layer.id, 'visibility', style === 'detailed' ? 'visible' : 'none');
       } else if (layer.id.startsWith('walk-buffer-')) {
         map.setLayoutProperty(layer.id, 'visibility', (view === 'reach' || view === 'map') ? 'visible' : 'none');
         if (layer.id === 'walk-buffer-fill') {
@@ -217,7 +226,7 @@ function applyPresentation() {
     if (view === 'reach' && ['Polygon','MultiPolygon'].includes(displayedReach()?.geometry?.type)) fitReachView();
     else state.map.camera.flyTo({ destination: Cesium.Cartesian3.fromDegrees(ORIGIN.longitude, ORIGIN.latitude, threeD ? Math.max(700, state.distanceMetres * 3.2) : 1750), orientation: { heading: 0, pitch: Cesium.Math.toRadians(threeD ? -50 : -72), roll: 0 }, duration: .6 });
   }
-  $('map-data-label').textContent = view === 'map' ? `2D CITY · ${styleName.toUpperCase()} · WALK BUFFER` : view === 'massing' ? `3D CITY · ${styleName.toUpperCase()} · ACCESS ROUTES` : `3D REACH · ${styleName.toUpperCase()} · ${state.boundarySamples}/24 SAMPLE DIRECTIONS`;
+  $('map-data-label').textContent = view === 'map' ? `2D CITY · ${styleName.toUpperCase()} · WALK BUFFER` : view === 'massing' ? `3D CITY · ${styleName.toUpperCase()} · ACCESS ROUTES` : `3D REACH · ${styleName.toUpperCase()} · ${state.localNetwork ? 'LOCAL WALK NETWORK' : state.boundarySamples + '/24 SAMPLE DIRECTIONS'}`;
   renderMapLibreOverlays(); renderCesiumOverlays();
 }
 
@@ -348,7 +357,9 @@ function renderMapLibreOverlays() {
   scheduleReachBuildingUpdate();
   if (map.getLayer('reach-mask-fill') && map.getLayer('3d-buildings-context')) map.moveLayer('reach-mask-fill', '3d-buildings-context');
   const boundaryText = $('reach-boundary-status');
-  if (boundaryText) boundaryText.textContent = state.isochrone
+  if (boundaryText) boundaryText.textContent = state.localNetwork && state.isochrone
+    ? `${formatDistance(state.isochrone.properties.reachable_network_m)} of walking paths within ${Math.round(state.walkTimeSeconds / 60)} min at 1 m/s; ${state.slope}° route / ${state.stepSlope}° local grade. Snapshot 16 Nov 2026. Filled area is an estimate.`
+    : state.isochrone
     ? `${state.isochrone.properties.sample_count}/${state.isochrone.properties.requested_samples} sampled directions pass the ${Math.round(state.walkTimeSeconds / 60)} min walk-time, ${state.slope}° route-grade and ${state.stepSlope}° next-step limits.`
     : 'Waiting for walking-route samples';
   renderMapLibreSvgRoutes();
@@ -400,6 +411,13 @@ function scheduleReachBuildingUpdate() {
 function updateReachBuildingBlocks() {
   const map = state.maplibre, source = map?.getSource('reach-block-buildings');
   if (!source) return;
+  if (state.localNetwork) {
+    if (state.reachBlocksSignature !== state.localAnalysisVersion) {
+      source.setData({ type: 'FeatureCollection', features: state.localBuildingFeatures });
+      state.reachBlocksSignature = state.localAnalysisVersion;
+    }
+    return;
+  }
   const geometry = state.isochrone?.geometry;
   if (!((state.view === 'reach' && state.reachStyle === 'diagram') || state.view === 'map') || !['Polygon', 'MultiPolygon'].includes(geometry?.type)) {
     if (state.reachBlocksSignature !== 'off') { source.setData({ type: 'FeatureCollection', features: [] }); state.reachBlocksSignature = 'off'; }
@@ -620,10 +638,11 @@ async function buildLandsDContour(origin, originVersion) {
   render(); fitReachView();
 }
 let landsDTimer;
-function scheduleLandsDAnalysis() { clearTimeout(landsDTimer); landsDTimer = setTimeout(runLandsDAnalysis, 900); }
+function scheduleLandsDAnalysis() { clearTimeout(landsDTimer); landsDTimer = setTimeout(runLandsDAnalysis, window.BufferNetwork ? 120 : 900); }
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 async function runLandsDAnalysis() {
   if (state.google || !state.places.length) return;
+  if (window.BufferNetwork) return runLocalNetworkAnalysis();
   if (state.routeQueueRunning) { state.routeQueueRequested = true; return; }
   state.routeQueueRunning = true;
   const originVersion = state.originVersion, origin = { ...ORIGIN };
@@ -652,6 +671,30 @@ async function runLandsDAnalysis() {
     if (state.routeQueueRequested) { state.routeQueueRequested = false; if (!state.google) scheduleLandsDAnalysis(); }
   }
 }
+async function runLocalNetworkAnalysis() {
+  const version = ++state.localAnalysisVersion;
+  $('data-status').textContent = 'CALCULATING REACH ON THE BUNDLED WALKING NETWORK';
+  try {
+    const result = await window.BufferNetwork.calculate({origin:[ORIGIN.longitude,ORIGIN.latitude],budget:state.distanceMetres,routeGrade:state.slope,stepGrade:state.stepSlope,places:state.places});
+    if (version !== state.localAnalysisVersion || state.google) return;
+    state.localNetwork = true;
+    state.isochrone = result.feature;
+    state.expandedReach = null;
+    state.localBuildingFeatures = result.buildings;
+    state.localNetworkLines = result.network;
+    state.localNetworkMeta = result.meta;
+    state.reachBlocksSignature = null;
+    state.places = result.places;
+    $('data-status').textContent = result.feature ? `LOCAL WALK REACH · ${formatDistance(result.meta.reachable_length_m)} OF PATHS · 16 NOV SNAPSHOT` : 'NO WALKING AREA AT THESE LIMITS · TRY A HIGHER GRADE LIMIT';
+    render(); applyPresentation(); fitReachView();
+  } catch (error) {
+    if (version !== state.localAnalysisVersion) return;
+    console.error('Local network reach failed.', error);
+    $('data-status').textContent = 'WALK REACH UNAVAILABLE · ' + error.message;
+    $('reach-boundary-status').textContent = error.message;
+    showToast(error.message);
+  }
+}
 function renderMapLibreSvgRoutes() {
   const map = state.maplibre, svg = $('map-route-overlay'); if (!map || !svg) return;
   const { width, height } = map.getContainer().getBoundingClientRect();
@@ -674,6 +717,12 @@ function renderMapLibreSvgRoutes() {
 }
 function addMapLibreLayers(map) {
   for (const layer of map.getStyle().layers) state.mapBasePaint.set(layer.id, { fillColor: layer.paint?.['fill-color'], lineColor: layer.paint?.['line-color'], visibility: layer.layout?.visibility || 'visible' });
+  map.addSource('snapshot-land', { type:'geojson', data:{type:'FeatureCollection',features:[]} });
+  map.addLayer({id:'snapshot-land',type:'fill',source:'snapshot-land',paint:{'fill-color':'#f2f1e9','fill-opacity':1}});
+  map.addSource('snapshot-streets', { type:'geojson', data:{type:'FeatureCollection',features:[]} });
+  map.addLayer({id:'snapshot-streets',type:'line',source:'snapshot-streets',paint:{'line-color':'#c6cdc3','line-width':2}});
+  map.addSource('colored-street-map',{type:'raster',tiles:['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],tileSize:256,maxzoom:19,attribution:'© OpenStreetMap contributors'});
+  map.addLayer({id:'colored-street-map',type:'raster',source:'colored-street-map',paint:{'raster-opacity':.92}});
   map.addSource('openfreemap', { type: 'vector', url: 'https://tiles.openfreemap.org/planet' });
   map.addLayer({ id: '3d-buildings-context', source: 'openfreemap', 'source-layer': 'building', type: 'fill-extrusion', minzoom: 14, filter: ['!=', ['get', 'hide_3d'], true], paint: { 'fill-extrusion-color': '#9fa99f', 'fill-extrusion-height': ['interpolate', ['linear'], ['zoom'], 14, 0, 15, ['coalesce', ['get', 'render_height'], 15]], 'fill-extrusion-base': ['coalesce', ['get', 'render_min_height'], 0], 'fill-extrusion-opacity': .42 } });
   map.addLayer({ id: '3d-buildings', source: 'openfreemap', 'source-layer': 'building', type: 'fill-extrusion', minzoom: 14, filter: ['!=', ['get', 'hide_3d'], true], paint: { 'fill-extrusion-color': '#c5c8ba', 'fill-extrusion-height': ['interpolate', ['linear'], ['zoom'], 14, 0, 15, ['coalesce', ['get', 'render_height'], 15]], 'fill-extrusion-base': ['coalesce', ['get', 'render_min_height'], 0], 'fill-extrusion-opacity': .58 } });
@@ -683,6 +732,7 @@ function addMapLibreLayers(map) {
   map.addSource('access-places', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
   map.addSource('map-origin', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
   map.addSource('reach-block-buildings', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+  map.addLayer({id:'snapshot-building-footprints',type:'fill',source:'reach-block-buildings',paint:{'fill-color':['case',['boolean',['get','reachable'],false],'#cadbcf','#e1e3db'],'fill-opacity':.85,'fill-outline-color':'#99a79d'}});
   map.addLayer({ id: 'reach-mask-fill', type: 'fill', source: 'reach-mask', paint: { 'fill-color': '#f3f4ed', 'fill-opacity': .78 } });
   map.addLayer({ id: 'reach-block-buildings', type: 'fill-extrusion', source: 'reach-block-buildings', layout: { visibility: 'none' }, paint: { 'fill-extrusion-color': ['case', ['boolean', ['get', 'reachable'], false], '#bed8c7', '#f7f7f4'], 'fill-extrusion-height': ['coalesce', ['get', 'render_height'], 15], 'fill-extrusion-base': ['coalesce', ['get', 'render_min_height'], 0], 'fill-extrusion-opacity': .98 } });
   map.addLayer({ id: 'walk-buffer-fill', type: 'fill', source: 'walk-buffer', paint: { 'fill-color': '#cb634c', 'fill-opacity': .24 } });
@@ -693,8 +743,12 @@ function addMapLibreLayers(map) {
   map.addLayer({ id: 'access-place-labels', type: 'symbol', source: 'access-places', layout: { 'text-field': ['get', 'name'], 'text-font': ['Open Sans Semibold'], 'text-size': 12, 'text-offset': [0, 1.35], 'text-anchor': 'top', 'text-allow-overlap': false }, paint: { 'text-color': '#26332d', 'text-halo-color': '#f7f6ef', 'text-halo-width': 2 } });
   map.addLayer({ id: 'origin-point', type: 'circle', source: 'map-origin', paint: { 'circle-radius': 10, 'circle-color': '#c94f37', 'circle-stroke-color': '#fffdf6', 'circle-stroke-width': 3 } });
   map.addLayer({ id: 'origin-label', type: 'symbol', source: 'map-origin', layout: { 'text-field': 'COMMUNITY CENTRE', 'text-font': ['Open Sans Semibold'], 'text-size': 11, 'text-offset': [1.2, -.4], 'text-anchor': 'left', 'text-allow-overlap': true }, paint: { 'text-color': '#934633', 'text-halo-color': '#fffdf6', 'text-halo-width': 2 } });
-  const firstBuildingFill = map.getStyle().layers.find(layer => layer.type === 'fill' && layer['source-layer'] === 'building');
+  const firstBuildingFill = map.getLayer('snapshot-building-footprints') || map.getStyle().layers.find(layer => layer.type === 'fill' && layer['source-layer'] === 'building');
   if (firstBuildingFill && map.getLayer('walk-buffer-fill')) map.moveLayer('walk-buffer-fill', firstBuildingFill.id);
+  if(window.BufferNetwork) window.BufferNetwork.load().then(data=>{
+    map.getSource('snapshot-land')?.setData({type:'Feature',properties:{},geometry:{type:data.context.land.type,coordinates:data.context.land.type==='Polygon'?data.context.land.coordinates.map(r=>r.map(data.toWorld)):data.context.land.coordinates.map(p=>p.map(r=>r.map(data.toWorld)))}});
+    map.getSource('snapshot-streets')?.setData({type:'FeatureCollection',features:[{type:'Feature',properties:{},geometry:{type:'MultiLineString',coordinates:data.context.streets.map(line=>line.map(data.toWorld))}}]});
+  }).catch(error=>console.warn('Local map context unavailable.',error));
   map.on('click', 'access-place-points', e => { const feature = e.features?.[0]; if (feature) focusPlace(feature.properties.id); });
   map.on('mouseenter', 'access-place-points', () => { map.getCanvas().style.cursor = 'pointer'; });
   map.on('mouseleave', 'access-place-points', () => { map.getCanvas().style.cursor = ''; });
@@ -711,22 +765,22 @@ function addMapLibreLayers(map) {
 }
 function initMapLibre() {
   if (!window.maplibregl) { $('map-loading').textContent = 'Map library unavailable · check your connection and reload'; $('map-loading').classList.add('map-loading-error'); showToast('The map library did not load. Check the connection and refresh.'); return; }
-  const map = new maplibregl.Map({ container: 'maplibre-container', style: 'https://tiles.openfreemap.org/styles/liberty', center: [MAP_CENTER.longitude, MAP_CENTER.latitude], zoom: 16.7, pitch: 48, bearing: -12, maxPitch: 65, attributionControl: true, antialias: true, cooperativeGestures: true });
+  const map = new maplibregl.Map({ container: 'maplibre-container', style: {version:8,glyphs:'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',sources:{},layers:[{id:'background',type:'background',paint:{'background-color':'#bed8e8'}}]}, center: [MAP_CENTER.longitude, MAP_CENTER.latitude], zoom: 16.7, pitch: 48, bearing: -12, maxPitch: 65, attributionControl: true, antialias: true, cooperativeGestures: true });
   state.maplibre = map;
   const mapLoadTimer = setTimeout(() => { if (!$('map-loading').hidden) $('map-loading').textContent = 'Map tiles are taking longer than usual · keep this page open while they load'; }, 12000);
   map.addControl(new maplibregl.NavigationControl({ showCompass: false, showZoom: false }), 'top-right');
   map.on('load', () => {
     try { addMapLibreLayers(map); }
     catch (error) { console.error('Could not add 3D building layer', error); showToast('Map loaded, but building extrusions are unavailable.'); }
-    $('data-status').textContent = 'OPENSTREETMAP 3D BUILDINGS · CSDI DESTINATIONS';
+    if (!state.isochrone) $('data-status').textContent = 'LOADING LOCAL WALKING NETWORK · CSDI DESTINATIONS';
     $('map-data-label').textContent = '3D BUILDINGS · OSM STREET MAP'; $('map-attribution').textContent = '© OpenStreetMap contributors · OpenFreeMap · routes/data © Lands Department';
-    map.once('idle', () => { clearTimeout(mapLoadTimer); $('map-loading').hidden = true; applyPresentation(); renderMapLibreOverlays(); fitReachView(); });
+    clearTimeout(mapLoadTimer); $('map-loading').hidden = true; applyPresentation(); renderMapLibreOverlays(); fitReachView();
   });
   map.on('error', e => { if (e.error) console.warn('MapLibre tile/style issue:', e.error.message); if (!map.isStyleLoaded()) { $('map-loading').textContent = 'Connecting to Hong Kong street and 3D building data…'; $('map-loading').classList.remove('map-loading-error'); } });
 }
 async function initGoogle() {
   let config = {};
-  try { config = await fetch(apiUrl('config')).then(r => r.json()); }
+  try { if (!location.hostname.endsWith('github.io')) config = await fetch(apiUrl('config'), {signal:AbortSignal.timeout(4000)}).then(r => {if(!r.ok) return {}; return r.json();}); }
   catch (error) { console.warn('Map backend configuration unavailable; using Hong Kong open-data basemap.', error); }
   state.google = Boolean(config.google_enabled);
   initMapLibre();

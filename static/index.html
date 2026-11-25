@@ -4,14 +4,14 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#f4f3ee" />
-  <script>if (location.protocol === 'file:') location.replace('https://victorzhuang10-cmyk.github.io/western-district-access-explorer/map.html?v=walking-isochrone-02');</script>
+  <script>if (location.protocol === 'file:') location.replace('https://victorzhuang10-cmyk.github.io/western-district-access-explorer/map.html?v=local-network-20261125');</script>
   <title>Western District · Age-friendly access explorer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link href="https://cesium.com/downloads/cesiumjs/releases/1.147/Build/Cesium/Widgets/widgets.css" rel="stylesheet" />
-  <link href="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.css" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=snapped-block-buffer-01" />
+  <link href="./vendor/maplibre-gl-5.6.2.css" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css?v=local-network-20261125" />
 </head>
 <body>
   <header class="topbar">
@@ -38,7 +38,7 @@
       </section>
 
       <section class="controls-section">
-        <div class="section-kicker"><span class="step-no">02</span><span>WALK-TIME REACH</span><span class="kicker-info" title="The sampled pedestrian reach area is approximate. In 3D Reach diagram mode, whole building footprints that touch it are highlighted as candidate accessible blocks.">?</span></div>
+        <div class="section-kicker"><span class="step-no">02</span><span>WALK-TIME REACH</span><span class="kicker-info" title="Reach is calculated locally from a bundled outdoor walking network. The filled envelope and highlighted buildings are a study estimate; entrances remain unverified.">?</span></div>
         <div class="range-title"><div><strong>Walking-time budget</strong><small>Equivalent distance at a 1 m/s pace</small></div><div class="range-value"><b id="distance-value">300</b><span>m eq.</span></div></div>
         <input id="distance" class="range range-distance" type="range" min="100" max="2000" step="50" value="300" aria-label="Walking-time budget, shown as equivalent metres at one metre per second" />
         <div class="range-scale"><span>100 m</span><span>2 km</span></div>
@@ -95,17 +95,20 @@
       </div>
       <div class="north-arrow">N <span>↑</span></div>
       <a class="landsd-mark" href="https://www.landsd.gov.hk/" target="_blank" rel="noreferrer" aria-label="Lands Department, Government of Hong Kong"><span>地政總署</span><b>LANDS DEPARTMENT</b></a>
-      <div class="map-attribution" id="map-attribution">OPENFREEMAP · © OPENSTREETMAP CONTRIBUTORS</div>
+      <div class="map-attribution" id="map-attribution">© OpenStreetMap contributors · network © Lands Department</div>
       <div class="google-credits" id="google-credits" aria-label="Google Maps and map data attribution"><span class="google-maps-brand" aria-label="Google Maps">Google Maps</span></div>
       <div class="map-zoom-hint">DRAG TO ORBIT <span>·</span> SCROLL TO ZOOM</div>
       <div class="toast" id="toast" role="status"></div>
     </section>
   </main>
 
-  <dialog id="about-dialog"><button class="dialog-close" aria-label="Close">×</button><div class="eyebrow">FIELDNOTES / METHOD</div><h2>Access, measured<br/><em>by the walk.</em></h2><p>The 100 m–2 km slider is a walking-time budget at a 1 m/s reference pace (for example, 300 m = 5 minutes). There is no official buffer polygon in the map data. The app estimates one from 24 Lands Department 3D pedestrian routes toward targets at 15° intervals, cutting each route at its time or grade limit and joining the reached endpoints.</p><p>The displayed buffer expands by unioning the whole OpenFreeMap building footprints touched by the sampled boundary. In 2D, its fill sits beneath building footprints; in 3D Reach’s carved diagram, the buffer and edge remain visible and all visible buildings are rendered once, with buildings intersecting reach jade and the rest white. A touched footprint is only a candidate: this does not confirm that an entrance connects to the reachable path or that the building is publicly accessible. Destination routes are still calculated separately, and the 24-direction boundary remains approximate.</p><a href="https://data.gov.hk/en-data/dataset/hk-lcsd-facility-facility-ofe" target="_blank" rel="noreferrer">Outdoor Fitness Equipment · DATA.GOV.HK ↗</a><a href="https://data.gov.hk/en-data/dataset/hk-landsd-openmap-public-open-space" target="_blank" rel="noreferrer">Public Open Space · Lands Department ↗</a><div class="dialog-credit">3D PEDESTRIAN ROUTES: LAND DEPARTMENT · CSDI<br/>TEXTURED 3D TILES: LANDSD WHEN CONFIGURED · OSM MASSING FALLBACK<br/>SPATIAL PREPARATION: GEOPANDAS · EPSG:2326</div></dialog>
+  <dialog id="about-dialog"><button class="dialog-close" aria-label="Close">×</button><div class="eyebrow">FIELDNOTES / METHOD</div><h2>Access, measured<br/><em>by the walk.</em></h2><p>The 100 m–2 km slider is a walking-distance budget at an assumed 1 m/s pace (300 m = 5 minutes). The public map calculates routes and reach locally from the bundled Lands Department outdoor pedestrian network snapshot of 16 November 2026. The nearest eligible centre connection is deducted from the budget. Disabled, indoor, paid, and mechanical transport links are excluded. Stairs are screened by grade rather than prohibited; opening hours and wheelchair barriers are not screened.</p><p>A concave envelope is drawn around reachable network segments, clipped to the coastline, then expanded to include whole edge-building footprints from a fixed OSM snapshot. Buildings render once: those intersecting the 3D Reach area are jade, the remainder white. The filled envelope can include unreached interior paths, and highlighted footprints do not establish public or step-free entrance access. A restrictive overall grade can omit longer alternative routes. Destination connections within 40 m are estimates and consume the walking budget.</p><p><a href="./buffer-lab/">Compare the three executed buffer methods ↗</a></p><a href="https://data.gov.hk/en-data/dataset/hk-landsd-openmap-3d-pedestrian-network" target="_blank" rel="noreferrer">3D Pedestrian Network · Lands Department ↗</a><a href="https://data.gov.hk/en-data/dataset/hk-lcsd-facility-facility-ofe" target="_blank" rel="noreferrer">Outdoor Fitness Equipment · DATA.GOV.HK ↗</a><a href="https://data.gov.hk/en-data/dataset/hk-landsd-openmap-public-open-space" target="_blank" rel="noreferrer">Public Open Space · Lands Department ↗</a><div class="dialog-credit">NETWORK: LANDSD · STREETS / BUILDINGS: © OPENSTREETMAP CONTRIBUTORS<br/>SPATIAL PREPARATION: GEOPANDAS · EPSG:2326</div></dialog>
 
-  <script src="https://cesium.com/downloads/cesiumjs/releases/1.147/Build/Cesium/Cesium.js"></script>
-  <script src="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.js" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.2/dist/maplibre-gl.js'"></script>
-  <script src="./app.js?v=snapped-block-buffer-01"></script>
+  <script async src="https://cesium.com/downloads/cesiumjs/releases/1.147/Build/Cesium/Cesium.js"></script>
+  <script src="./vendor/maplibre-gl-5.6.2.js"></script>
+  <script src="./vendor/turf-7.2.0.min.js"></script>
+  <script src="./vendor/proj4-2.12.1.js"></script>
+  <script src="./network-reach.js?v=local-network-20261125"></script>
+  <script src="./app.js?v=local-network-20261125"></script>
 </body>
 </html>

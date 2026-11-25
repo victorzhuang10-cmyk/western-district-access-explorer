@@ -1,6 +1,24 @@
 # Western District Age-Friendly Access Explorer
 
+## Workflow artifact for submission
+
+**Selected artifact:** GIS project output and supporting files.
+
+**Live website:** [Open the Western District Age-Friendly Access Explorer](https://victorzhuang10-cmyk.github.io/western-district-access-explorer/map-preview-nearby-seed-02.html?v=block-intersections-02). This public GitHub Pages preview runs without a private API key and is the version for viewing the project online.
+
+**Re-run the GIS data preparation:** The archived inputs are `data/source/public-open-space.geojson` and `data/source/outdoor-fitness-equipment.geojson`. The runnable workflow is `notebooks/prepare_access_data.ipynb`; its main output is `static/data/access-points.geojson`. From the project root, install Python 3.10 or later and the GIS dependencies with `python3 -m pip install -r requirements-gis.txt`, then launch Jupyter with `jupyter lab` and run the notebook from top to bottom. It uses GeoPandas 1.0 or later, JupyterLab 4.2 or later, and Requests 2.32 or later. The notebook reuses the included source snapshots when present; if they are missing, it downloads current source data from the CSDI endpoints recorded in the notebook. It projects point data to Hong Kong 1980 Grid (EPSG:2326), clips candidate destinations to a 4 km seed extent around the verified centre, and exports WGS84 GeoJSON. An optional final step creates `static/data/reachable-access-points.geojson` if you save a route-screened contour from `POST /api/isochrone` to `data/source/walking_isochrone.json`; that step requires the configured Google Routes and Elevation APIs. Without the optional contour, the notebook still completes and creates the main destination layer. The live map separately calculates walking routes and reach; the seed extent is not the walking catchment.
+
+The supporting archive consists of the source snapshots and their attribution notes in `data/source/`, the preparation notebook and its requirements file, the exported web layer in `static/data/`, the application source and static site files, and the project output in `output/`. The public website is a running preview; reproducing the optional Google-backed FastAPI service requires the credentials described below.
+
 An interactive 3D walking-accessibility prototype for public green space and outdoor fitness facilities around the Western District Elderly Community Centre in Hong Kong.
+
+## Executed buffer comparison and reliable public calculation
+
+The public map now calculates walking reach and destination paths from a bundled 16 November 2026 Lands Department outdoor network snapshot. It uses a worker, metre-based Hong Kong coordinates, local and cumulative route grade screening, a concave envelope, coastline clipping, and whole edge-building union. The 100–2,000 m budget assumes 1 m/s. Source and destination snap distances consume the budget; those connections remain unverified. The basemap initializes locally, shows coloured OSM raster tiles when available, and retains local street/building context when tile services are slow.
+
+[Compare A/B/C in the published experiment](https://victorzhuang10-cmyk.github.io/western-district-access-explorer/buffer-lab/). Three methods were executed at 300, 600 and 1,200 m. At 300 m, repaired 24-route A covers 26.2% of reachable paths, dense-network B covers 100%, and whole-block C covers 100% but includes 9,374 m of unreached paths, compared with B's 734 m. All nine saved candidates pass the available geometry checks. The executed notebook, frozen source archive, settings, limitations, and reproduction instructions are in `experiments/buffer-comparison/`.
+
+The main map follows B's full-network approach using concaveman in the browser; the controlled notebook uses Shapely's concave hull, so exact contours differ. The saved comparison is a fixed set of scenarios, while the main map recalculates for slider changes. Filled envelopes can contain unreached paths, highlighted buildings do not verify entrances, and restrictive overall grade screening can omit longer alternative routes.
 
 ## Open the site
 
@@ -49,9 +67,9 @@ Render will prompt for `GOOGLE_MAPS_API_KEY`; enter it in Render and keep it out
 
 ## Data workflow
 
-`notebooks/prepare_access_data.ipynb` downloads the official Lands Department Public Open Space and LCSD Outdoor Fitness Equipment layers, uses GeoPandas to project them to Hong Kong 1980 Grid (EPSG:2326), buffers the verified centre to form a destination seed extent, and clips the point records to a saved routed walking contour before export. Download source records into `data/source/`, check the schema and CRS, verify the community-centre entrance, and record source URLs, retrieval dates, and licence metadata. The checked-in `static/data/access-points.geojson` contains 64 current CSDI destination points within a 4 km candidate extent, refreshed on 15 November 2026 from the Lands Department Public Open Space and LCSD Outdoor Fitness Equipment datasets. The 4 km seed extent supplies destinations for a 2 km walking-time setting; routed time and slope determine the displayed reach. Distances are recomputed from the verified Hill Court pin so precomputed values from the earlier approximate origin do not affect route selection. The current CSDI open-space and outdoor-fitness layers provide point locations, not park parcel boundaries or facility entrance geometry.
+`notebooks/prepare_access_data.ipynb` downloads the official Lands Department Public Open Space and LCSD Outdoor Fitness Equipment layers, uses GeoPandas to project them to Hong Kong 1980 Grid (EPSG:2326), buffers the verified centre to form a 4 km destination seed extent, and exports the candidate point records. An optional final notebook step clips those points to a saved routed walking contour. The checked-in `static/data/access-points.geojson` contains 64 current CSDI destination points within that candidate extent, refreshed on 15 November 2026. The 4 km seed extent supplies destinations for a 2 km walking-time setting; routed time and slope determine the displayed reach. Distances are recomputed from the verified Hill Court pin so precomputed values from the earlier approximate origin do not affect route selection. The current CSDI open-space and outdoor-fitness layers provide point locations, not park parcel boundaries or facility entrance geometry.
 
-Install the optional notebook tools with `pip install -r requirements-gis.txt`. The notebook expects the configured local API to provide a walking contour; it does not make Google API calls until you explicitly request and save that response.
+Install the optional notebook tools with `pip install -r requirements-gis.txt`. The main GIS preparation does not require Google API credentials. To generate the optional route-screened subset, configure the local app, request and save a walking contour, and then rerun the notebook's final cells.
 
 ## How the access screening works
 

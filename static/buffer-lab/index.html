@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Western District · Walking buffer comparison</title>
+<link rel="stylesheet" href="../vendor/leaflet-1.9.4.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ee;color:#20382f;font:15px/1.5 system-ui,sans-serif}header,footer{padding:24px 3vw}header{max-width:1400px}h1{font-size:clamp(24px,3vw,36px);font-weight:650;letter-spacing:-.025em;margin:8px 0}h2{font-size:19px;font-weight:600;margin:0}p{max-width:1000px;margin:8px 0}a{color:#14694f;text-underline-offset:3px}.eyebrow{letter-spacing:.12em;font-size:12px}.controls{display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding:16px 3vw;background:#e6eade}select{padding:8px;font:inherit;border:1px solid #9ba89d;border-radius:4px;background:white}input{accent-color:#176b50}label{cursor:pointer}.controls label{display:flex;align-items:center;gap:6px}.controls small{flex-basis:100%;color:#4c5c52}main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:20px 3vw}.panel{min-width:0;background:white;border:1px solid #d4d9cf;border-radius:8px;overflow:hidden}.panel-heading{padding:16px;min-height:130px}.panel p{font-size:13px}.map{height:430px;background:#c8def1}.stats{padding:16px;font-variant-numeric:tabular-nums}.stat{display:flex;justify-content:space-between;gap:14px;padding:5px 0;border-bottom:1px solid #edf0e9}.stat:last-child{border:0}.stat strong{text-align:right}.legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:16px}.swatch{display:inline-block;width:22px;height:12px;margin-right:7px;background:#70b095;vertical-align:middle}.blue{height:3px;background:#164fbe}.rose{height:0;background:none;border-top:3px dashed #ae3d5c}.orange{border-radius:50%;width:12px;background:#d55232}.note{color:#4c5c52;font-size:13px}.recommendation{border-left:3px solid #26775c;padding-left:14px;margin-bottom:18px}#status{margin:10px 3vw}#status.error{color:#a32f37}footer{padding-top:0}summary{cursor:pointer;font-weight:600}details{max-width:1100px;margin:18px 0}li{margin:7px 0}.leaflet-container{font:12px/1.5 system-ui,sans-serif}.leaflet-control-attribution{font-size:10px}.leaflet-tooltip{white-space:normal;max-width:220px}@media(max-width:1050px){main{grid-template-columns:1fr}.panel-heading{min-height:0}.map{height:420px}.controls{gap:12px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+<a href="../map.html">← Main GIS explorer</a>
+<p class="eyebrow">WESTERN DISTRICT / METHOD COMPARISON</p>
+<h1>Which boundary represents walking reach?</h1>
+<p>Three methods, the same pedestrian network, and three executed distance budgets. Compare the green study area with the blue reachable paths. Rose dashed paths lie inside the area but fail the budget, grade, or connection criteria.</p>
+<div class="legend" aria-label="Map legend"><span><i class="swatch"></i>Candidate area</span><span><i class="swatch blue"></i>Reachable paths</span><span><i class="swatch rose"></i>Unreached paths inside</span><span><i class="swatch orange"></i>Centre</span></div>
+</header>
+<div class="controls">
+<label for="budget">Executed budget <select id="budget"><option value="300">300 m · 5 min</option><option value="600">600 m · 10 min</option><option value="1200">1,200 m · 20 min</option></select></label>
+<label><input type="checkbox" id="network" checked> Reachable paths</label>
+<label><input type="checkbox" id="diagnostic" checked> Unreached paths inside</label>
+<label><input type="checkbox" id="blocks"> Street-cell boundaries</label>
+<small>Fixed assumptions: 1 m/s · 15° maximum local grade · 30° overall grade · enabled outdoor links · pans and zooms stay synchronized.</small>
+</div>
+<p id="status" role="status">Loading the executed results…</p>
+<main>
+<section class="panel"><div class="panel-heading"><h2>A · Repair the 24-route outline</h2><p class="note">Route to 24 targets, trim to distance, order endpoints by their actual angle, clip to land, then include whole edge buildings.</p></div><div id="mapA" class="map" aria-label="Method A map"></div><div id="statsA" class="stats" aria-live="polite"></div></section>
+<section class="panel"><div class="panel-heading"><h2>B · Use every reachable path</h2><p class="note">Search the full local walking network. Build a concave outline from reachable links, clip to land, then include whole edge buildings.</p></div><div id="mapB" class="map" aria-label="Method B map"></div><div id="statsB" class="stats" aria-live="polite"></div></section>
+<section class="panel"><div class="panel-heading"><h2>C · Include complete street blocks</h2><p class="note">Divide ground-level streets into enclosed cells. Select cells touched by eligible reachable paths and preserve whole edge buildings.</p></div><div id="mapC" class="map" aria-label="Method C map"></div><div id="statsC" class="stats" aria-live="polite"></div></section>
+</main>
+<footer>
+<div class="recommendation"><p><strong>How to judge them:</strong> look for high reachable-path coverage and few unreached paths inside. A filled area that includes all reachable paths can still exaggerate reach. Whole-block selection is a useful study diagram but can extend well beyond the walking limit.</p></div>
+<p id="meta"></p>
+<details><summary>Settings, data, and limits of this experiment</summary><ul>
+<li>The screenshot does not show its slider values. These are controlled scenarios at 300, 600, and 1,200 m, rather than an exact replay of the screenshot. At the assumed 1 m/s pace, those equal 5, 10, and 20 minutes; crossing delays are not modelled.</li>
+<li>The centre is snapped to the nearest eligible official network link. The measured connection distance is deducted from every budget; the entrance connection itself is not surveyed.</li>
+<li>All three methods use the same official network and slope filter. With every segment at most 15°, the net overall route grade is also at most 15°, so the 30° overall limit is satisfied. This page displays saved scenarios; its dropdown does not call live routing APIs.</li>
+<li>Disabled, indoor, paid, and mechanical-transport links are excluded. Staircases are screened by their geometric grade rather than banned. Wheelchair barriers and opening hours are not screened.</li>
+<li>Street cells are enclosed by mapped ground-level road centrelines, not official land parcels. Bridge and subway links do not select cells as frontage. A 2 m tolerance matches paths to cells; no 6 m route corridor is drawn.</li>
+<li>Geometry is fixed from the 16 November 2026 source snapshots. Panning cannot change the analysis. Building checks cover the closed OSM building ways in this snapshot; building multipolygon relations are not present. The land mask removes sea overlap, but not inland water or private land.</li>
+<li>Water overlap and cut-building counts test the available polygons. Network length is measured in a 2D projection. Numerical comparisons use 1 cm for coincident paths and 5 cm at polygon edges; neither tolerance is displayed as an area.</li>
+</ul></details>
+<p class="note">© Lands Department, Government of the Hong Kong SAR · <a href="https://data.gov.hk/en-data/dataset/hk-landsd-openmap-3d-pedestrian-network">3D Pedestrian Network</a> · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL): street, coastline and footprint geometry.</p>
+<p><a href="comparison.png">Comparison image</a> · <a href="results.geojson">Result geometry</a> · <a href="report.json">Measurements and checks</a> · <a href="https://github.com/victorzhuang10-cmyk/western-district-access-explorer/tree/main/experiments/buffer-comparison">Notebook, code and source snapshots</a></p>
+</footer>
+<script src="../vendor/leaflet-1.9.4.js"></script>
+<script>
+(async () => {
+  const status = document.getElementById('status');
+  try {
+    if (!window.L) throw new Error('The map library could not load. The comparison image below is available as a fallback.');
+    const [data, context, report] = await Promise.all(['results.geojson', 'context.geojson', 'report.json'].map(async path => {
+      const response = await fetch(path + '?v=network-lab-02');
+      if (!response.ok) throw new Error(path + ' could not load');
+      return response.json();
+    }));
+    const views = {};
+    let syncing = false;
+    for (const method of ['A', 'B', 'C']) {
+      const map = L.map('map' + method, {zoomSnap:.25, preferCanvas:true});
+      map.attributionControl.setPrefix(false);
+      map.attributionControl.addAttribution('LandsD · © OpenStreetMap');
+      for (const [name, z] of [['land',200],['streets',225],['area',250],['buildings',300],['cell',350],['paths',450],['diagnostics',460]]) map.createPane(name).style.zIndex = z;
+      L.geoJSON(context, {pane:'land',filter:f=>f.properties.kind==='land', style:{fillColor:'#f7f6f0',fillOpacity:1,color:'#869d91',weight:1}}).addTo(map);
+      L.geoJSON(context, {pane:'streets',filter:f=>f.properties.kind==='street', style:{color:'#d1d6cb',weight:1}}).addTo(map);
+      L.geoJSON(context, {pane:'buildings',filter:f=>f.properties.kind==='building',style:{fillColor:'#c9cec5',fillOpacity:1,color:'#8e9a90',weight:.4}}).addTo(map);
+      const cells = L.geoJSON(context,{pane:'cell',filter:f=>f.properties.kind==='block',style:{fillOpacity:0,color:'#687c6c',weight:1,dashArray:'3 4'}});
+      L.geoJSON(context,{pane:'paths',filter:f=>f.properties.kind==='origin-connection',style:{color:'#6b6b6b',weight:2,dashArray:'2 3'}}).bindTooltip('Unverified entrance connection; its distance is debited from the budget.').addTo(map);
+      L.circleMarker([report.settings.origin[1],report.settings.origin[0]],{pane:'markerPane',radius:6,color:'white',weight:2,fillColor:'#d55232',fillOpacity:1}).bindTooltip('Western District Elderly Community Centre').addTo(map);
+      L.control.scale({imperial:false}).addTo(map);
+      views[method] = {map,cells};
+      map.on('moveend',()=>{
+        if(syncing)return;
+        syncing=true;
+        for(const other of Object.values(views)) if(other.map!==map) other.map.setView(map.getCenter(),map.getZoom(),{animate:false});
+        syncing=false;
+      });
+    }
+    const fmt = number => number.toLocaleString('en-HK');
+    const stat = (label,value) => '<div class="stat"><span>'+label+'</span><strong>'+value+'</strong></div>';
+    function draw(fit) {
+      const budget = +document.getElementById('budget').value;
+      const network = data.features.find(f=>f.properties.method==='network'&&f.properties.budget_m===budget);
+      syncing=true;
+      for (const method of ['A','B','C']) {
+        const view=views[method];
+        for(const key of ['area','net','diagnostic']) if(view[key])view.map.removeLayer(view[key]);
+        const feature=data.features.find(f=>f.properties.method===method&&f.properties.budget_m===budget);
+        view.area=L.geoJSON(feature,{pane:'area',style:{color:'#14694f',weight:2,fillColor:'#70b095',fillOpacity:.4}}).addTo(view.map);
+        view.net=L.geoJSON(network,{pane:'paths',style:{color:'#164fbe',weight:2,opacity:.9}});
+        view.diagnostic=L.geoJSON(data.features.find(f=>f.properties.method===method+'-outside'&&f.properties.budget_m===budget),{pane:'diagnostics',style:{color:'#ae3d5c',weight:1.7,dashArray:'5 4',opacity:.9}});
+        if(document.getElementById('network').checked)view.net.addTo(view.map);
+        if(document.getElementById('diagnostic').checked)view.diagnostic.addTo(view.map);
+        if(document.getElementById('blocks').checked)view.cells.addTo(view.map);else view.map.removeLayer(view.cells);
+        const m=feature.properties;
+        document.getElementById('stats'+method).innerHTML=stat('Reachable paths covered',m.network_inside_percent+'%')+stat('Unreached paths inside',fmt(m.unreached_paths_inside_m)+' m')+stat('Candidate area',(m.area_m2/10000).toFixed(2)+' ha')+stat('Buildings cut / sea overlap',m.cut_buildings+' / '+m.water_m2+' m²')+(m.selected_blocks===null?'':stat('Whole street cells',m.selected_blocks));
+      }
+      if(fit){
+        const bounds=L.geoJSON(data,{filter:f=>['A','B','C','network'].includes(f.properties.method)&&f.properties.budget_m===budget}).getBounds().pad(.1);
+        const zoom=Math.min(...Object.values(views).map(v=>v.map.getBoundsZoom(bounds)));
+        for(const v of Object.values(views))v.map.setView(bounds.getCenter(),zoom,{animate:false});
+      }
+      syncing=false;
+      status.textContent=fmt(Math.round(network.geometry ? data.features.find(f=>f.properties.method==='B'&&f.properties.budget_m===budget).properties.reachable_network_m:0))+' m of reachable pedestrian paths across the network · '+budget+' m journey budget per path from the centre';
+    }
+    document.getElementById('budget').addEventListener('change',()=>draw(true));
+    for(const id of ['network','diagnostic','blocks'])document.getElementById(id).addEventListener('change',()=>draw(false));
+    document.getElementById('meta').textContent=fmt(report.settings.source_links)+' official source links · '+fmt(report.settings.buildings)+' building footprints · '+report.settings.snap_gap_m+' m centre connection deducted from the budget · '+Object.values(report.checks).filter(Boolean).length+'/'+Object.keys(report.checks).length+' geometry/network checks passed.';
+    draw(true);
+  } catch(error) {status.className='error';status.textContent='Comparison could not load: '+error.message;}
+})();
+</script>
+</body>
+</html>
