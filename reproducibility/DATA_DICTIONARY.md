@@ -64,10 +64,6 @@ The adapted LE diagnostic omits the paper's 1 m subdivision, topology correction
 
 The browser's concaveman envelope and eligible-link snaps differ from the controlled offline calculations. Screenshot parameters are 800 m equivalent, 80° overall and 8° local. Its 717 m displayed path total is preserved as a screenshot observation and is not relabelled as an A4 controlled-run result.
 
-## v2 GIS outputs
+## Original application package
 
-`outputs/a4/reachability.geojson` has one screened-network feature per scenario plus accepted destination-route features. `scenario` identifies local cap and budget; `layer` identifies reached network or candidate route. Geometry is WGS84; distance attributes are horizontal EPSG:2326 metres. Route geometry includes straight centre/destination connectors. `outputs/a4/map-scenarios.json` groups these features with the table metrics.
-
-`outputs/maps/prototype-*.geojson` comes from the frozen public browser engine at 800 m / 80° / 8°. Building `reachable` is a display-envelope selection, not verified entrance access. `render_height` is metres from OSM tags or estimates; the visual base is flat. The map carries both models separately.
-
-Grade sampling uses variable source vertices, rounded X/Y 0.01 m and Z 0.1 m. Prototype envelope densification at ≤5 m is drawing only. Additional subdivisions at 2.5 m and 1.25 m interpolate existing heights without re-rounding. See the explicit machine-readable parameter dictionary.
+`product/original-static.zip` freezes 27 unchanged original website files. `product/manifest.json` identifies the public source commit and file hashes. `outputs/product/` (and `site/` in the ZIP) restores those exact files. The original worker recalculates contours and routes interactively. `outputs/maps/prototype-*.geojson` is supporting output from that original engine, not a different viewer. The controlled A4 GeoJSON remains under `outputs/a4/` and uses fixed snaps, unlike the product.

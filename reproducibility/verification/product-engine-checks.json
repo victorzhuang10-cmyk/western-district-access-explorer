@@ -1,0 +1,56 @@
+{
+  "engine": "outputs/product/network-reach.js (unchanged original)",
+  "slider_cases": [
+    {
+      "budget_m": 100,
+      "overall_grade_deg": 30,
+      "local_grade_deg": 15,
+      "reachable_network_m": 456,
+      "buffer_sha256": "ab5b02346a7f4b4002ff524ed227854b99a079f534cb0c29241b6ef2c78b6f4f",
+      "candidates": []
+    },
+    {
+      "budget_m": 300,
+      "overall_grade_deg": 30,
+      "local_grade_deg": 15,
+      "reachable_network_m": 2697,
+      "buffer_sha256": "32ed7f2e719f4e466fe18630c02e67a68ab67b8676b824f38a4bd4fa703155f1",
+      "candidates": [
+        "Hill Road Rest Garden"
+      ]
+    },
+    {
+      "budget_m": 600,
+      "overall_grade_deg": 30,
+      "local_grade_deg": 15,
+      "reachable_network_m": 10785,
+      "buffer_sha256": "83028e3eeccec4a2b1251237db2273b17ffe5e43499489ad2cf38f95371ce416",
+      "candidates": [
+        "Hill Road Rest Garden",
+        "Sai On Lane Children's Playground",
+        "Whitty Street Children's Playground"
+      ]
+    },
+    {
+      "budget_m": 2000,
+      "overall_grade_deg": 30,
+      "local_grade_deg": 15,
+      "reachable_network_m": 58281,
+      "buffer_sha256": "1143822691b11ca90b1cb30f189fc16abf99d6507efeebfc2cd31522d7bd876c",
+      "candidates": [
+        "La Maison Du Nord",
+        "Belcher Bay Park",
+        "Cadogan Street Temporary Garden",
+        "Hill Road Rest Garden",
+        "Hollywood Road Park",
+        "Kennedy Town Playground",
+        "Li Sing Street Playground",
+        "Sai Ning Street Garden",
+        "Sai On Lane Children's Playground",
+        "Smithfield Sitting-out Area",
+        "Whitty Street Children's Playground"
+      ]
+    }
+  ],
+  "screenshot_reachable_network_m": 717
+}

@@ -1,0 +1,49 @@
+{
+  "source_repository": "https://github.com/victorzhuang10-cmyk/western-district-access-explorer",
+  "source_commit": "889ca6cb7f8ef2127ec81d0ead542a67e9aba40c",
+  "entrypoint": "map.html",
+  "original_defaults": {
+    "budget_m": 300,
+    "overall_grade_deg": 30,
+    "local_grade_deg": 15,
+    "view": "map",
+    "map_style": "detailed"
+  },
+  "screenshot_settings": {
+    "budget_m": 800,
+    "overall_grade_deg": 80,
+    "local_grade_deg": 8,
+    "expected_reachable_network_m": 717
+  },
+  "archive_sha256": "656fb4d36eadccffac246e2d45723600de1cda4c650df6d3fd6e37272c85db27",
+  "files_sha256": {
+    "app-reach-slider-03.js": "c2e9cf4cd2efaaf66761677e2733de4a729bf57092a54e01f36eafc99cb7d079",
+    "app-reach-slider-04.js": "2557bfe79b93c1e697b649b66b7ad259163a92d4db4d77babfa3886700637e09",
+    "app.js": "8e4d983f4e2d2f7255d30e2f45dc39fbc0fca88fa4d6712907d8ba95d74d4d76",
+    "buffer-lab/comparison.png": "60f3f7601a707af34f5fa322ec0a2928a458446b672dad89df23e17bd24d5c4b",
+    "buffer-lab/context.geojson": "6888fcaa945b88db2fac7b7bafdfd97fdd77b1cd1c87059dfd2083181e05f363",
+    "buffer-lab/index.html": "f06eb64c85193138d3e52dc2f768f6cffec8cb00196c4160183891fa1f88038c",
+    "buffer-lab/report.json": "e8c47db2aee445f48b90778914379d6bc232052ff975355d5cc133b6ce47c9bd",
+    "buffer-lab/results.geojson": "2094b644e0b6b77a2dd128eda30e50ec9968f6c3e682969ee9968a83ddafce82",
+    "data/access-points.geojson": "060d87bcefa27212c22ed24a43674c9a108a544cb3bffa20bf729295cdef09a2",
+    "data/walking-context.json": "9002516ccfdfcec5ba9aa2c5b41ef0b9016d568ebcd04a4a7c76a48d05fec36d",
+    "data/walking-network.json": "715128940134bed294f645633c37bf05a6c86e8e6a386819b1de3e252d9b4f1b",
+    "index.html": "07fce5d12cb66ab3632564c2c31c65b22a8405d66d48fc2745d1fe9dac80fb04",
+    "map-preview-24directions.html": "a9c8ba9535af98ca85ba260c765df3d41a3268386f98299f801eef0e6aa2cc80",
+    "map-preview-78e1569.html": "6bec991308bf47a3803b46afb17634af375690b25f149ebd998c97538b6f2513",
+    "map-preview-nearby-seed-02.html": "07fce5d12cb66ab3632564c2c31c65b22a8405d66d48fc2745d1fe9dac80fb04",
+    "map.html": "07fce5d12cb66ab3632564c2c31c65b22a8405d66d48fc2745d1fe9dac80fb04",
+    "network-reach.js": "274f6d284eec37ed13e7dd6906883077f5387c7b19d548cc26b7505acc037a74",
+    "network-worker.js": "fe2f4c1ee4ae570d473987cbae69c3dd051960d560eaae1651e33a2019877551",
+    "styles.css": "e169dd9f230ba66cf5c5d04e0648478b76fbd0a00184f26cf4a91cd150d2b34c",
+    "vendor/README.md": "3ac5343cf5ee7d05dce8eb0712302daf62384c70dd59c8f86cde6f4ee2487a62",
+    "vendor/concaveman-1.2.1.mjs": "1ff2ba39471ad8b7fd80cdb79ea0c04d7c319e2a2a85107b63cb2be02fb00c01",
+    "vendor/leaflet-1.9.4.css": "a7837102824184820dfa198d1ebcd109ff6d0ff9a2672a074b9a1b4d147d04c6",
+    "vendor/leaflet-1.9.4.js": "db49d009c841f5ca34a888c96511ae936fd9f5533e90d8b2c4d57596f4e5641a",
+    "vendor/maplibre-gl-5.6.2.css": "43c1d886b5fdf0aac4e7135bd6f84b823d9f48283a648012665f9be52c01389f",
+    "vendor/maplibre-gl-5.6.2.js": "1525f971223d81f169f049f1ce50083e6f1643aa6b0ea0716653a550d2d57fc2",
+    "vendor/proj4-2.12.1.js": "9ecae61d88a976481c70d25069066205b10d541f098cdb69c02f3dd4dcac99cf",
+    "vendor/turf-7.2.0.min.js": "d5786c08ae4e988b37aa5c26de32b051ec2e4680f602f2a98ca3bc4b328e3432"
+  },
+  "source_note": "Unchanged public GitHub Pages application before the separate replay viewer was introduced."
+}

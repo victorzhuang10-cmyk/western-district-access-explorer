@@ -5,9 +5,10 @@ ROOT=Path(__file__).resolve().parent
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--skip-buffer-comparison',action='store_true',help='Run A4 charts/route replay without the older A/B/C geometry experiment.')
 parser.add_argument('--skip-sampling-check',action='store_true',help='Skip the additional 2.5 m / 1.25 m subdivision diagnostic.')
+parser.add_argument('--serve',action='store_true',help='Launch the original product after the checks pass.')
 args=parser.parse_args()
 node=shutil.which('node')
-if not node:raise SystemExit('Node.js 18+ is required for the frozen browser engine. Install Node, reopen the terminal, then run again. See README.md for the Docker alternative.')
+if not node:raise SystemExit('Node.js 18+ is required for the frozen browser engine. Install Node, reopen the terminal, then run again.')
 version=subprocess.check_output([node,'--version'],text=True).strip()
 if int(version.lstrip('v').split('.')[0])<18:raise SystemExit('Node.js 18+ is required; found '+version)
 output=ROOT/'outputs';output.mkdir(exist_ok=True)
@@ -28,7 +29,7 @@ import shapely,pyproj
 (output/'run-environment.json').write_text(json.dumps({'python':sys.version,'platform':platform.platform(),'packages':packages,'GEOS':shapely.geos_version_string,'PROJ':pyproj.proj_version_str,'date':time.strftime('%Y-%m-%d'),'network_mode':'offline replay','node':version,'analysis_code_sha256':{f.relative_to(ROOT).as_posix():hashlib.sha256(f.read_bytes()).hexdigest() for folder in ['analysis','web'] for f in (ROOT/folder).glob('*') if f.is_file()}},indent=2))
 scripts=['prepare_points.py','a4_sensitivity.py','replay_routes.py']
 if not args.skip_buffer_comparison:scripts.append('buffer_methods.py')
-scripts+=['export_browser_data.py','replay_prototype.mjs','make_map.py','make_figures.py']
+scripts+=['export_browser_data.py','build_product.py','replay_prototype.mjs','make_figures.py']
 if not args.skip_sampling_check:scripts.append('sampling_check.py')
 scripts.append('verify.py')
 for script in scripts:
@@ -38,4 +39,5 @@ for script in scripts:
  if result.returncode:
   print(log.read_text());raise SystemExit(f'Failed {script}; inspect {log}')
  print(f'PASS {script} ({time.time()-start:.1f}s)',flush=True)
-print('Completed. Open outputs/maps/index.html (no server needed). Checks: outputs/verification.json.',flush=True)
+print('Completed. Original product: outputs/product/map.html. Launch with python launch_product.py. Checks: outputs/verification.json.',flush=True)
+if args.serve:subprocess.run([sys.executable,str(ROOT/'launch_product.py')],cwd=ROOT,check=True)

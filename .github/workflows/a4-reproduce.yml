@@ -25,13 +25,16 @@ jobs:
       - name: Rebuild all GIS outputs with outbound connections blocked
         run: .a4-venv/bin/python reproducibility/verify_offline.py
       - name: Package the verified capsule
-        run: .a4-venv/bin/python reproducibility/package_capsule.py --output output/A4_Reproducibility_Capsule_v2.zip
+        run: .a4-venv/bin/python reproducibility/package_capsule.py --output output/A4_Reproducibility_Capsule.zip
       - uses: actions/upload-artifact@v4
         with:
-          name: reproduced-A4-GIS-map
+          name: original-GIS-product-and-A4-evidence
           path: |
+            reproducibility/outputs/product/
+            reproducibility/outputs/product-provenance.json
+            reproducibility/outputs/product-engine-checks.json
             reproducibility/outputs/maps/
             reproducibility/outputs/a4/
             reproducibility/outputs/verification.json
             reproducibility/outputs/run-environment.json
-            output/A4_Reproducibility_Capsule_v2.zip
+            output/A4_Reproducibility_Capsule.zip

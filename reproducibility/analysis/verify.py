@@ -84,8 +84,17 @@ sampling=ROOT/'outputs/a4/sampling-check.json'
 if sampling.exists():
  diagnostic=json.loads(sampling.read_text())
  record('Halving 2.5 m subdivisions to 1.25 m preserves both 1:12 budget results',len(diagnostic['runs'])==2 and all(len(run['results'])==2 and all(row['network_delta_m']==0 and row['candidate_delta']==0 for row in run['results']) for run in diagnostic['runs']))
-for relative in ['outputs/maps/index.html','outputs/maps/map-data.js','outputs/maps/viewer.js','outputs/maps/viewer.css','outputs/a4/reachability.geojson']:
- record('Generated '+relative,(ROOT/relative).is_file())
+manifest=json.loads((ROOT/'product/manifest.json').read_text())
+original_ok=all((ROOT/'outputs/product'/name).is_file() and hashlib.sha256((ROOT/'outputs/product'/name).read_bytes()).hexdigest()==digest for name,digest in manifest['files_sha256'].items())
+record('All original product files are byte-identical to the pinned public release',original_ok,'Source '+manifest['source_commit']+'; '+str(len(manifest['files_sha256']))+' files; no UI or application code changes.')
+html=(ROOT/'outputs/product/map.html').read_text()
+record('Original three map modes, both styles and all three sliders are present',all(token in html for token in ['data-view="map"','data-view="massing"','data-view="reach"','data-style="detailed"','data-style="diagram"','id="distance"','id="slope"','id="step-slope"']))
+engine=json.loads((ROOT/'outputs/product-engine-checks.json').read_text())
+slider_cases=engine['slider_cases']
+record('Actual original engine recalculates different walking budgets',len(slider_cases)==4 and all(a['reachable_network_m']<=b['reachable_network_m'] for a,b in zip(slider_cases,slider_cases[1:])) and len({r['buffer_sha256'] for r in slider_cases})==4)
+record('Original product includes the unmodified worker and pinned local runtime assets',all((ROOT/'outputs/product'/name).is_file() for name in ['network-worker.js','network-reach.js','vendor/concaveman-1.2.1.mjs','vendor/maplibre-gl-5.6.2.js','vendor/turf-7.2.0.min.js','vendor/proj4-2.12.1.js']))
+record('Original product ships both frozen network/context files and all 64 destinations',all((ROOT/'outputs/product/data'/name).is_file() for name in ['walking-network.json','walking-context.json','access-points.geojson']) and len(json.loads((ROOT/'outputs/product/data/access-points.geojson').read_text())['features'])==64)
+record('Generated outputs/a4/reachability.geojson',(ROOT/'outputs/a4/reachability.geojson').is_file())
 result={'status':'pass' if all(c['passed'] for c in checks) else 'fail','checks':checks,'field_observation':'No timed field walks. Route comparison uses model estimates.'}
 (ROOT/'outputs/verification.json').write_text(json.dumps(result,indent=2))
 for c in checks:print(('PASS' if c['passed'] else 'FAIL')+' '+c['check'])

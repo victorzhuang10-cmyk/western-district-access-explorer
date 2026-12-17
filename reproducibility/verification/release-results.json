@@ -117,22 +117,27 @@
       "detail": ""
     },
     {
-      "check": "Generated outputs/maps/index.html",
+      "check": "All original product files are byte-identical to the pinned public release",
+      "passed": true,
+      "detail": "Source 889ca6cb7f8ef2127ec81d0ead542a67e9aba40c; 27 files; no UI or application code changes."
+    },
+    {
+      "check": "Original three map modes, both styles and all three sliders are present",
       "passed": true,
       "detail": ""
     },
     {
-      "check": "Generated outputs/maps/map-data.js",
+      "check": "Actual original engine recalculates different walking budgets",
       "passed": true,
       "detail": ""
     },
     {
-      "check": "Generated outputs/maps/viewer.js",
+      "check": "Original product includes the unmodified worker and pinned local runtime assets",
       "passed": true,
       "detail": ""
     },
     {
-      "check": "Generated outputs/maps/viewer.css",
+      "check": "Original product ships both frozen network/context files and all 64 destinations",
       "passed": true,
       "detail": ""
     },

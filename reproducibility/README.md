@@ -1,43 +1,47 @@
-# A4 Reproducibility Capsule · v2
+# Reproducibility Capsule — original GIS product
 
-**Revision: 17 December 2026.** Western District Elderly Community Centre, Hill Court, 28 Hill Road, Hong Kong.
+This capsule contains the **same public Western District access explorer**, not a redesigned replay. Its 27 original application files are restored byte-for-byte from public commit `889ca6cb7f8ef2127ec81d0ead542a67e9aba40c`. That includes `map.html`, `app.js`, `styles.css`, the worker, routing engine, data and local map libraries. No interface or application logic is changed.
 
-This fixes the Rerunner's central objection: a single runner rebuilds the GIS map as well as the charts, and the A4 code and evidence have public links. The frozen browser replay returns **717 m** at the screenshot's **800 m / 80° overall / 8° local** settings. The controlled A4 map returns **276.6 / 820.5 / 10,652.1 / 14,872.9 m** at 600 m under the four main caps. The viewer labels the two models separately.
+- [Original public website](https://victorzhuang10-cmyk.github.io/western-district-access-explorer/map.html?v=local-network-20261125)
+- [Download the capsule](https://victorzhuang10-cmyk.github.io/western-district-access-explorer/A4_Reproducibility_Capsule.zip)
+- [Original file hashes and source commit](product/manifest.json)
 
-- [Open the reproduced 2D / 3D GIS map](https://victorzhuang10-cmyk.github.io/western-district-access-explorer/a4-replay/)
-- [Download the runnable ZIP](https://victorzhuang10-cmyk.github.io/western-district-access-explorer/A4_Reproducibility_Capsule_v2.zip)
-- [Sensitivity code](analysis/a4_sensitivity.py), [recorded sensitivity](expected/a4-sensitivity.json), [external route results](expected/external-routes.json), [parameter dictionary](data/parameter-dictionary.json).
+## Open the original product locally
 
-## Rebuild from a ZIP or clone
+Unzip the capsule, open a terminal in its folder, and run:
 
-Prerequisites: **Python 3.9–3.12 and Node.js 18+**. Node runs the same pinned JavaScript engine as the public prototype; no npm install is required. Python dependencies are pinned in `requirements.txt`. The recorded Python environment is in `environment/`.
+```sh
+python3 launch_product.py
+```
 
-From this folder (the repository's `reproducibility/`, or the extracted ZIP root):
+On Windows, use `python launch_product.py` or `py launch_product.py`. **Only Python 3.9+ is needed to launch the original product.** No GIS package installation or Node is needed for this command. The launcher verifies/unpacks the original files and opens `http://127.0.0.1:8000/map.html`. Use `--port 8001` if port 8000 is occupied, or `--no-browser` to open the printed URL yourself. Ctrl+C stops the local server.
+
+The ZIP's `site/` folder also contains the unchanged original files for inspection. Open the application through the launcher, because the original HTML redirects file:// visits to the public site and its worker/data requests require HTTP. The launcher serves the same no-key configuration used by the public GitHub Pages version.
+
+You should see **Everyday within reach.**, the original sidebar, three sliders, destinations, 2D City / 3D City / 3D Reach, both original styles, and the elevation profile. The original opening settings remain **300 m, 30° overall, 15° local**, with the colored 2D map. Set the controls to **800 m, 80° overall, 8° local** to reproduce the supplied screenshot's **717 m of paths**. The original budget range is 100–2,000 m; overall grade goes to 80°, local grade to 60°.
+
+The original interface still requests its online street-map tiles, fonts and optional Cesium library. These are the same dependencies as the published product. Its core walking calculation uses the bundled frozen network and needs no Google key. An internet connection is needed for the same colored background/font rendering; without those resources, the original local street/building fallback remains. This package does not claim to archive historical third-party imagery or enable detailed 3D tiles that were never configured on the public site.
+
+## Reproduce and verify the analysis as well
+
+For the complete A4 calculations and checks, install **Python 3.9–3.12, Node.js 18+**, then:
 
 ```sh
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python run_all.py
+python run_all.py --serve
 ```
 
-Windows activation: `.venv\Scripts\activate`. Check `node --version` in the same terminal. The runner fails early with instructions if Node is missing.
+Windows activation is `.venv\Scripts\activate`. Omit `--serve` for a non-interactive verification run. `python verify_offline.py` verifies all calculations while Python/Node outbound connections are blocked; it does not launch a browser or claim that external basemap tiles are offline.
 
-After dependency installation, **the complete default run is offline, with no API key or map-service charges**. It restores and hashes frozen data, prepares 64 points, runs 10 controlled scenarios and 3 LD/LE diagnostics, replays six raw service responses, executes the 9 A/B/C buffer experiments, regenerates the browser network/context, runs the frozen browser engine, exports maps/charts, checks finer subdivisions, and verifies the outputs. Allow a few minutes.
+The runner prepares 64 destinations, runs the ten controlled A4 scenarios and three LD/LE diagnostics, replays six archived service responses, executes nine buffer comparisons, regenerates web inputs, restores the original product, executes **that actual product's unchanged routing engine**, checks four walking budgets and the screenshot preset, exports scientific figures/GeoJSON, and checks finer subdivisions. `outputs/product/` is the original application; `outputs/a4/` and `outputs/figures/` are supporting analysis, not replacement interfaces.
 
-Open **`outputs/maps/index.html`**. All scripts, buildings and streets are local; no remote tiles, fonts or routing services are used. A 2D SVG fallback handles browsers without WebGL; 3D requires WebGL. If local files are restricted by your browser:
+## Expected results and model identity
 
-```sh
-python -m http.server 8000 --directory outputs/maps
-```
+At 600 m, the controlled A4 experiment reports:
 
-Open `http://localhost:8000`. The downloadable ZIP also contains a prebuilt `preview/` for immediate inspection. The runner always creates a new `outputs/maps/` rather than reading that preview.
-
-## Expected map results
-
-Initial preset: **717 m reached paths, 1 candidate (Hill Road Rest Garden), 800 m budget, 80° overall, 8° local**. Select **Controlled A4 analysis**, then 600 m:
-
-| Local cap | Reached network, m | Candidate points |
+| Local cap | Reached paths, m | Candidates |
 |---|---:|---:|
 | 4.57392° / 8% | 276.6 | 0 |
 | 4.76364° / 1:12 | 276.6 | 0 |
@@ -45,30 +49,10 @@ Initial preset: **717 m reached paths, 1 candidate (Hill Road Rest Garden), 800 
 | 15° | 10,652.1 | 3 |
 | 30° | 14,872.9 | 3 |
 
-The 300 m scenarios are selectable too. Totals sum branches, while each journey has its own budget. Zero candidates does not mean zero reached paths.
+These controlled values do not replace the product's settings or engine. A4 holds snaps fixed; the original product chooses eligible links at the current cap. At its original 30° / 15° settings, the product reports 456 / 2,697 / 10,785 / 58,281 m of branching paths at 100 / 300 / 600 / 2,000 m budgets. The 800 / 80° / 8° screenshot preset returns 717 m. Branch totals are not individual journey distances.
 
-The prototype displays its original concaveman envelope, clipped to land and expanded to whole edge buildings. The controlled map displays the screened paths and candidate routes exported by the same computation as the table. It does not claim whole-block accessibility.
+`product/manifest.json` pins the original commit, archive hash and every application file. `outputs/product-provenance.json` verifies identity. `outputs/product-engine-checks.json` records actual-engine budget tests. `outputs/verification.json` records all checks. `data/` preserves raw sources/responses; `expected/` holds comparison baselines. `analysis/a4_sensitivity.py`, `data/parameter-dictionary.json`, `SOURCES.md`, `DATA_DICTIONARY.md`, `AI_PROMPT_LOG.md` and the notebook preserve the A4 workflow. Optional live refresh is `python analysis/refresh_routes.py --allow-network`, writing separately under `outputs/live_routes/`.
 
-## Inspectable files
+Grades use variable published XYZ vertices (X/Y rounded to 0.01 m, Z to 0.1 m). Envelope densification is drawing, not extra measured heights. The 2.5 m / 1.25 m subdivision checks preserve the 1:12 results, but do not test measurement error. Stairs are retained and screened by grade. Entrances, barriers, hours and member walking pace remain unverified; no timed field walk was undertaken. The 1:12 ramp rule remains a diagnostic benchmark within its source scope.
 
-- `analysis/a4_sensitivity.py`: rounding, directions, stair rule, fixed snaps, caps and GIS export. Baseline constants: `XY_DECIMALS=2`, `Z_DECIMALS=1`, `STAIRS_EXCLUDED=False`, `MAX_SEGMENT_M=0`.
-- `web/prototype-network.js`: frozen public engine, with only an in-memory input adapter. `expected/map-baseline.json` identifies the original Git blob and exact browser-input / replay-geometry hashes.
-- `outputs/a4/sensitivity.json`, `external-routes.json`, `sampling-check.json`, `map-scenarios.json`, `reachability.geojson`: newly computed evidence. GeoJSON is WGS84; distances are measured in EPSG:2326.
-- `outputs/maps/prototype-{buffer,network,buildings}.geojson`: regenerated prototype GIS layers. The viewer also exports the selected map.
-- `outputs/maps/build.json`, `outputs/verification.json`, `outputs/run-environment.json`: build identity, checks and provenance.
-- `data/`: frozen source ZIP, source hashes, raw points and all six route responses. `expected/`: comparison baselines, not inputs to the sensitivity or map calculation.
-- `notebooks/a4_reproduction.ipynb`: notebook interface to the same runner.
-- `AI_PROMPT_LOG.md`, `SOURCES.md`, `DATA_DICTIONARY.md`, `VERIFICATION.md`: assistance, provenance, assumptions and test evidence.
-- `reference/`: original slideshow. `figures/sources/`: original screenshot.
-
-Optional flags: `--skip-buffer-comparison` skips the older A/B/C study; `--skip-sampling-check` skips the additional subdivision runs. The default executes both. Optional live requests use `python analysis/refresh_routes.py --allow-network` and write to `outputs/live_routes/`, preserving the archived baseline.
-
-## Sampling and limits
-
-The baseline uses consecutive **published vertices with variable spacing**, rounding X/Y to 0.01 m and Z to 0.1 m. There is no fixed 5 m A4 height-measurement interval. The prototype samples its envelope at up to 5 m for drawing; that does not create measured heights. Supplementary 2.5 m and 1.25 m runs linearly subdivide rounded source segments without re-rounding them. Both preserve 276.6 m and zero candidates at 1:12 for both budgets. This tests numerical subdivision, not height measurement accuracy or ±0.1–0.2 m elevation errors.
-
-The A4 model holds centre/destination snaps fixed across caps. The prototype chooses eligible links at the current cap. Thus 717 m at 800 m / 8° and 820.5 m at 600 m / 8° belong to different experiments. Stairs remain in the graph, screened by grade. Connections, entrances, kerbs, closures, opening hours and step-free access are unverified.
-
-The contract is matching frozen GIS geometry and numbers (coordinates within approximately 1 cm across platforms). Historical detailed Google / LandsD tiles and the screenshot's raster basemap were not archived. The replay uses a local diagram and OSM 3D massing with estimated heights on a flat base. Pixels can vary by GPU/browser/fonts. Numeric checks remain required; PNG hashes are required only in the recorded rendering environment.
-
-The 1:12 ramp rule is a screening benchmark within its source scope. No timed field walk or participant observation was performed. Remaining design and field-validation critiques require separate work; this revision addresses reproducibility.
+The previous separate A4 replay viewer was a packaging mistake and is superseded here. The product itself has not been redesigned or revised by this correction.

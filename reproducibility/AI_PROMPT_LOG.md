@@ -19,3 +19,7 @@ AI assistance covered source discovery, code, analysis execution, explanatory wr
 ## Rerunner repair, 17 December 2026
 
 The author supplied an AI crit sheet and requested the major rerun failure be fixed. AI assistance implemented GIS geometry export from the existing controlled analysis, a frozen browser-engine replay, the local 2D/3D viewer, a public-source package, a network-blocked rerun test and finer subdivision checks. This preserved the submitted numeric baseline. Browser UI checks confirmed 717 m for the screenshot preset and all five 600 m A4 totals. The source web-input hashes were compared with the existing public prototype. These are computational checks, not field measurements or independent human validation.
+
+## Original-product correction
+
+The author clarified that a reproducible product must be their original application, not the separate viewer introduced during the Rerunner repair. AI assistance removed that viewer from the capsule and packaged the unchanged original public files with a standard-library launcher. Source identity is checked with 27 SHA-256 hashes. The restored original interface was browser-tested, including its sliders, colored map and all six display combinations. The 717 m result was confirmed inside that original application.

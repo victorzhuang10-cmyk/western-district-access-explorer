@@ -1,1 +1,1 @@
-v2 verification is recorded in release-results.json and VERIFICATION.md. The original v1 ZIP is preserved separately.
+The corrected capsule packages the original product. Product identity is pinned by product/manifest.json; supporting calculations are verified separately. See VERIFICATION.md and release-results.json.
