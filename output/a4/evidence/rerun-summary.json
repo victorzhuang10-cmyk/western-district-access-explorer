@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-17",
+  "fresh_zip_extraction": "pass",
+  "fresh_zip_network_attempts": 0,
+  "checks": 28,
+  "initial_generated_outputs_present": false,
+  "initial_extracted_source_cache_present": false,
+  "clean_linux_workflow": "https://github.com/victorzhuang10-cmyk/western-district-access-explorer/actions/runs/50019877740",
+  "python": "3.11",
+  "node": "22",
+  "dependency_installation": "Fresh environment installed by GitHub Actions"
+}

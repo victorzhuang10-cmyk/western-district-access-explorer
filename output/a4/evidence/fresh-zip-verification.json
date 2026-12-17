@@ -1,0 +1,146 @@
+{
+  "status": "pass",
+  "checks": [
+    {
+      "check": "Prepared CSDI seed matches all 64 frozen points within 5 cm",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "All 10 slope scenarios reproduce the A4 numeric results",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "All 3 LD/LE diagnostics reproduce the A4 numeric results",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Fixed origin snap and source hash match",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Archived service replay reproduces all 3 route pairs",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "All 9 buffer method scenarios match their recorded metrics",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "All buffer geometry/network checks pass",
+      "passed": true,
+      "detail": "{'all_geometries_valid': True, 'no_water_overlap_above_1m2': True, 'no_building_cuts_above_0_1m2': True, 'reachable_network_monotonic_within_1cm': True, 'local_grade_screen_applied': True, 'overall_grade_bound_satisfied': True}"
+    },
+    {
+      "check": "Input dataset hashes match the prior buffer run",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Generated outputs/figures/slide-02-candidate-counts.png",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Generated outputs/figures/slide-05-reachable-paths.png",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Generated outputs/figures/slide-02-candidate-series.csv",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Generated outputs/figures/slide-05-path-series.csv",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Exact figure/data hash outputs/figures/slide-02-candidate-counts.png",
+      "passed": true,
+      "detail": "Same recorded rendering environment."
+    },
+    {
+      "check": "Exact figure/data hash outputs/figures/slide-05-reachable-paths.png",
+      "passed": true,
+      "detail": "Same recorded rendering environment."
+    },
+    {
+      "check": "Exact figure/data hash outputs/figures/slide-02-candidate-series.csv",
+      "passed": true,
+      "detail": "Same recorded rendering environment."
+    },
+    {
+      "check": "Exact figure/data hash outputs/figures/slide-05-path-series.csv",
+      "passed": true,
+      "detail": "Same recorded rendering environment."
+    },
+    {
+      "check": "All 10 GIS path geometries match their recorded metre totals within 0.2 m",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Candidate route geometries include the budget-debited centre and destination connections",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Screenshot settings reproduce 717 m using the frozen browser engine",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Rebuilt browser network and context match the published frozen inputs",
+      "passed": true,
+      "detail": "Byte identity: True. Numeric tolerance 1e-7 in each stored coordinate unit for platform floating point."
+    },
+    {
+      "check": "Prototype buffer and reached-network geometry match the recorded replay",
+      "passed": true,
+      "detail": "Byte identity: True. WGS84 coordinates within 1e-7 degrees, approximately 1 cm."
+    },
+    {
+      "check": "All controlled map geometries match the frozen A4 GIS baseline",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Halving 2.5 m subdivisions to 1.25 m preserves both 1:12 budget results",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Generated outputs/maps/index.html",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Generated outputs/maps/map-data.js",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Generated outputs/maps/viewer.js",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Generated outputs/maps/viewer.css",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Generated outputs/a4/reachability.geojson",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "field_observation": "No timed field walks. Route comparison uses model estimates."
+}

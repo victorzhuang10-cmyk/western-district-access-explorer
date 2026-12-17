@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 
@@ -19,6 +20,8 @@ concurrency:
 
 jobs:
   deploy:
+    env:
+      PAGES_ARTIFACT: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -32,6 +35,25 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: static
+          name: ${{ env.PAGES_ARTIFACT }}
+      - name: Wait for the uploaded artifact metadata
+        uses: actions/github-script@v7
+        with:
+          script: |
+            for (let attempt = 0; attempt < 20; attempt++) {
+              const response = await github.rest.actions.listWorkflowRunArtifacts({
+                ...context.repo, run_id: context.runId, per_page: 100
+              });
+              const matching = response.data.artifacts.filter(
+                item => item.name === process.env.PAGES_ARTIFACT && !item.expired
+              );
+              if (matching.length === 1) return;
+              if (matching.length > 1) throw new Error('Duplicate artifact for this deployment attempt');
+              await new Promise(resolve => setTimeout(resolve, 3000));
+            }
+            throw new Error('Uploaded Pages artifact did not become available');
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: ${{ env.PAGES_ARTIFACT }}
