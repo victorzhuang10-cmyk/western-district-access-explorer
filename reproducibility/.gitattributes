@@ -1,0 +1,6 @@
+# Preserve archived bytes on Windows too: source/figure hashes depend on them.
+data/** -text
+expected/** -text
+web/vendor/** -text
+figures/sources/** -text
+reference/** -text
