@@ -1,0 +1,1 @@
+Run python run_all.py from the capsule root. The workflow writes generated outputs and verification.json here. Precomputed outputs are excluded from the ZIP, so a successful run demonstrates execution. Recorded submission values remain in expected/.

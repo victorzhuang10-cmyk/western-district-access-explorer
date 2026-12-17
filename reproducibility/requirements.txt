@@ -1,0 +1,9 @@
+geopandas==1.0.1
+shapely==2.0.7
+networkx==3.2.1
+numpy==2.0.2
+pyproj==3.6.1
+matplotlib==3.9.4
+nbformat==5.10.4
+nbclient==0.10.2
+ipykernel==6.31.0

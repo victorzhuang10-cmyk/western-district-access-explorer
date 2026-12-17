@@ -1,0 +1,1 @@
+v2 verification is recorded in release-results.json and VERIFICATION.md. The original v1 ZIP is preserved separately.

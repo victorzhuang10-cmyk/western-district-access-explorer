@@ -1,0 +1,138 @@
+{
+  "trip": {
+    "locations": [
+      {
+        "type": "break",
+        "lat": 22.285562,
+        "lon": 114.13477,
+        "side_of_street": "left",
+        "original_index": 0
+      },
+      {
+        "type": "break",
+        "lat": 22.285278,
+        "lon": 114.135278,
+        "original_index": 1
+      }
+    ],
+    "legs": [
+      {
+        "maneuvers": [
+          {
+            "type": 3,
+            "instruction": "Walk east on the walkway.",
+            "verbal_succinct_transition_instruction": "Walk east.",
+            "verbal_pre_transition_instruction": "Walk east on the walkway.",
+            "verbal_post_transition_instruction": "Continue for 60 meters.",
+            "bearing_after": 105,
+            "time": 121.258,
+            "length": 0.056,
+            "cost": 251.017,
+            "begin_shape_index": 0,
+            "end_shape_index": 2,
+            "rough": true,
+            "travel_mode": "pedestrian",
+            "travel_type": "foot"
+          },
+          {
+            "type": 10,
+            "instruction": "Turn right onto the walkway.",
+            "verbal_transition_alert_instruction": "Turn right onto the walkway.",
+            "verbal_succinct_transition_instruction": "Turn right.",
+            "verbal_pre_transition_instruction": "Turn right onto the walkway.",
+            "verbal_post_transition_instruction": "Continue for 50 meters.",
+            "bearing_before": 13,
+            "bearing_after": 103,
+            "time": 54.96,
+            "length": 0.05,
+            "cost": 70.92,
+            "begin_shape_index": 2,
+            "end_shape_index": 13,
+            "rough": true,
+            "travel_mode": "pedestrian",
+            "travel_type": "foot"
+          },
+          {
+            "type": 40,
+            "instruction": "Take the stairs.",
+            "verbal_transition_alert_instruction": "Take the stairs.",
+            "verbal_pre_transition_instruction": "Take the stairs. Then Continue on the walkway.",
+            "verbal_post_transition_instruction": "Continue for 10 meters.",
+            "bearing_before": 116,
+            "bearing_after": 192,
+            "time": 11.96,
+            "length": 0.013,
+            "cost": 41.959,
+            "begin_shape_index": 13,
+            "end_shape_index": 14,
+            "verbal_multi_cue": true,
+            "travel_mode": "pedestrian",
+            "travel_type": "foot"
+          },
+          {
+            "type": 8,
+            "instruction": "Continue on the walkway.",
+            "verbal_transition_alert_instruction": "Continue on the walkway.",
+            "verbal_pre_transition_instruction": "Continue on the walkway.",
+            "verbal_post_transition_instruction": "Continue for 20 meters.",
+            "bearing_before": 192,
+            "bearing_after": 190,
+            "time": 44.918,
+            "length": 0.019,
+            "cost": 149.715,
+            "begin_shape_index": 14,
+            "end_shape_index": 17,
+            "rough": true,
+            "travel_mode": "pedestrian",
+            "travel_type": "foot"
+          },
+          {
+            "type": 4,
+            "instruction": "You have arrived at your destination.",
+            "verbal_transition_alert_instruction": "You will arrive at your destination.",
+            "verbal_pre_transition_instruction": "You have arrived at your destination.",
+            "bearing_before": 282,
+            "time": 0.0,
+            "length": 0.0,
+            "cost": 0.0,
+            "begin_shape_index": 17,
+            "end_shape_index": 17,
+            "travel_mode": "pedestrian",
+            "travel_type": "foot"
+          }
+        ],
+        "summary": {
+          "has_time_restrictions": false,
+          "has_toll": false,
+          "has_highway": false,
+          "has_ferry": false,
+          "min_lat": 22.285256,
+          "min_lon": 114.134741,
+          "max_lat": 22.285674,
+          "max_lon": 114.135442,
+          "time": 233.096,
+          "length": 0.139,
+          "cost": 513.612
+        },
+        "shape": "eheoi@klfuxErBaNaPeCD[Fc@ZoCPaBjBaAdA_Ab@_@PSxBaCZgAj@}AhFt@p@H`ANo@tF"
+      }
+    ],
+    "summary": {
+      "has_time_restrictions": false,
+      "has_toll": false,
+      "has_highway": false,
+      "has_ferry": false,
+      "min_lat": 22.285256,
+      "min_lon": 114.134741,
+      "max_lat": 22.285674,
+      "max_lon": 114.135442,
+      "time": 233.096,
+      "length": 0.139,
+      "cost": 513.612
+    },
+    "status_message": "Found route between points",
+    "status": 0,
+    "units": "kilometers",
+    "language": "en-US"
+  }
+}

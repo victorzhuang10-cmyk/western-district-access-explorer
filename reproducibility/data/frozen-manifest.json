@@ -1,0 +1,8 @@
+{
+  "snapshot_date": "2026-11-16",
+  "sha256": {
+    "network.json": "fa1b7a83ce4e6c372cdad657751daf9201d623a5c3a31bc0e401d180b4023867",
+    "network-schema.json": "783e9de871598d0b76ebb6a4f5da7e1e8c5f6bc94368c55e6395110728c5beef",
+    "osm.json": "74413d1d6600df01ea76725e49cdcffde33a76fffc5a23ac929f669501491d51"
+  }
+}

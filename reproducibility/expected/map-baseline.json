@@ -1,0 +1,22 @@
+{
+  "browser_input_sha256": {
+    "walking-network.json": "715128940134bed294f645633c37bf05a6c86e8e6a386819b1de3e252d9b4f1b",
+    "walking-context.json": "9002516ccfdfcec5ba9aa2c5b41ef0b9016d568ebcd04a4a7c76a48d05fec36d"
+  },
+  "prototype_geometry_sha256": {
+    "prototype-buffer.geojson": "eb3f132ec4d443f57a80c34cc608b67191d568ccb1766a26e40bf463a123f340",
+    "prototype-network.geojson": "3d79e0180e9fbeeb88886e3791237a5349b3b76ffb266a332fcc86e79c7eae41"
+  },
+  "public_engine_git_blob_sha": "3ab59fbab3475c1fbf7b07189c18568e499ec218",
+  "prototype_expected_reachable_network_m": 717,
+  "prototype_state": {
+    "origin": [
+      114.1347709,
+      22.2855625
+    ],
+    "budget_m": 800,
+    "overall_grade_deg": 80,
+    "local_grade_deg": 8,
+    "pace_m_s": 1
+  }
+}

@@ -1,0 +1,1 @@
+A4 cited evidence, now public. Canonical executable source: ../../../reproducibility/analysis/a4_sensitivity.py. Install the requirements from ../../../reproducibility/ and Node.js 18+, then run python reproducibility/run_all.py from the repository root. sensitivity.py here is a working compatibility entry to that complete workflow.

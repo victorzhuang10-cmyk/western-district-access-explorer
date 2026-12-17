@@ -1,0 +1,6 @@
+slide,figure,input,script,output_or_preserved_source,reproduction_note
+2,Candidate facility counts at 600 m,data/frozen/network.json plus data/access-points.geojson,analysis/a4_sensitivity.py plus analysis/make_figures.py,outputs/figures/slide-02-candidate-counts.png,Exact numeric series in slide-02-candidate-series.csv; equivalent scientific rendering
+5,Summed reachable path length at 600 m,data/frozen/network.json,analysis/a4_sensitivity.py plus analysis/make_figures.py,outputs/figures/slide-05-reachable-paths.png,Exact numeric series in slide-05-path-series.csv; equivalent scientific rendering
+8,Three route model comparisons,data/raw/route-0-LandsD.json through route-2-Valhalla.json,analysis/replay_routes.py,outputs/a4/external-routes.json,Offline replay of saved responses; model estimates are not field times
+9,A/B/C buffer comparison,data/frozen/network.json plus data/frozen/osm.json,analysis/buffer_methods.py,outputs/buffer_comparison/comparison.png,Reproduces metrics and map figure from the frozen snapshot
+10,Live prototype screenshot,Author-supplied screenshot 2 December 2026,Not recomputed,figures/sources/live-prototype-800m-80deg-8deg.png,Original image bytes preserved; parameters differ from controlled A4 experiments

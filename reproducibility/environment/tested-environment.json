@@ -1,0 +1,21 @@
+{
+  "python": "3.9.6 (default, Apr 30 2025, 02:07:17) \n[Clang 17.0.0 (clang-1700.0.13.5)]",
+  "platform": "macOS-26.3-arm64-arm-64bit",
+  "machine": "arm64",
+  "packages": {
+    "geopandas": "1.0.1",
+    "shapely": "2.0.7",
+    "networkx": "3.2.1",
+    "numpy": "2.0.2",
+    "pyproj": "3.6.1",
+    "matplotlib": "3.9.4",
+    "nbformat": "5.10.4",
+    "nbclient": "0.10.2",
+    "ipykernel": "6.31.0"
+  },
+  "GEOS": "3.11.4",
+  "PROJ": "9.3.0",
+  "Freetype": "2.6.1",
+  "verified_on": "2026-12-02",
+  "network_mode": "Offline for all default analysis; dependency installation requires internet"
+}

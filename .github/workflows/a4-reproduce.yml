@@ -1,0 +1,37 @@
+name: Reproduce A4 GIS map
+on:
+  push:
+    branches: [main]
+    paths: ['reproducibility/**', '.github/workflows/a4-reproduce.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned dependencies in a fresh environment
+        run: |
+          python -m venv .a4-venv
+          .a4-venv/bin/python -m pip install -r reproducibility/requirements.txt
+      - name: Rebuild all GIS outputs with outbound connections blocked
+        run: .a4-venv/bin/python reproducibility/verify_offline.py
+      - name: Package the verified capsule
+        run: .a4-venv/bin/python reproducibility/package_capsule.py --output output/A4_Reproducibility_Capsule_v2.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reproduced-A4-GIS-map
+          path: |
+            reproducibility/outputs/maps/
+            reproducibility/outputs/a4/
+            reproducibility/outputs/verification.json
+            reproducibility/outputs/run-environment.json
+            output/A4_Reproducibility_Capsule_v2.zip

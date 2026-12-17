@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A4 · Reproducible Western District GIS</title>
+<link rel="stylesheet" href="vendor/maplibre-gl-5.6.2.css"><link rel="stylesheet" href="viewer.css">
+</head>
+<body>
+<header><strong>FIELDNOTES <span>/ REPRODUCIBLE GIS</span></strong><span>WESTERN DISTRICT · FROZEN 16 NOV 2026</span></header>
+<main>
+<aside>
+<p class="eyebrow">ARCH7476 / A4 EVIDENCE</p><h1>The same inputs.<br>The same walk.</h1>
+<p>This map is rebuilt from the packaged pedestrian network, buildings and destination points. All map assets are local.</p>
+<label for="model">Analysis to reproduce</label>
+<select id="model"><option value="prototype">Submitted prototype screenshot</option><option value="a4">Controlled A4 analysis</option></select>
+<div id="prototype-settings" class="settings"><strong>800 m · 13.3 min at 1 m/s</strong><br>80° overall ceiling · 8° local cap<br>Nearest eligible link snapping</div>
+<div id="controlled-settings" hidden>
+<label for="budget">Journey budget</label><select id="budget"><option value="300">300 m · 5 minutes</option><option value="600" selected>600 m · 10 minutes</option></select>
+<label for="cap">Maximum sampled local grade</label><select id="cap"><option value="4.57392">4.57° · 8% benchmark</option><option value="4.76364" selected>4.76° · 1:12 benchmark</option><option value="8">8° · exploratory</option><option value="15">15° · exploratory</option><option value="30">30° · exploratory</option></select>
+<p class="settings">30° overall ceiling · fixed centre and destination connections across all caps.</p>
+</div>
+<div class="metrics" aria-live="polite"><div><strong id="network-m">—</strong><span>metres of reached paths</span></div><div><strong id="candidate-count">—</strong><span>of 64 candidate points</span></div></div>
+<p id="method-note" class="callout"></p>
+<h2>Candidate destinations</h2><ul id="places"></ul>
+<details><summary>Settings and limits</summary><p id="sampling"></p><p>Stair links are screened by grade; they are not prohibited separately. Public entrances, kerbs, opening hours and member walking pace remain unverified. No timed field walks were recorded. The 1:12 building-ramp benchmark is used here as a street-network screening assumption.</p><p>Building heights are OSM attributes or estimates. The 3D view is massing on a flat base; it does not contain Google photorealistic tiles or a surveyed terrain model.</p></details>
+<div class="downloads"><button id="download-geojson">Download this map’s GIS layers</button><a href="../A4_Reproducibility_Capsule_v2.zip" id="capsule-link">Download the runnable capsule</a></div>
+</aside>
+<section class="map-shell" aria-label="Reproduced GIS map">
+<div id="map"></div><div id="fallback" hidden></div>
+<div class="view-controls"><button id="view-2d" aria-pressed="true">2D plan</button><button id="view-3d" aria-pressed="false">3D massing</button><button id="reset">Fit reach</button></div>
+<div class="legend"><strong id="map-title">FROZEN PROTOTYPE REPLAY</strong><span><i class="line"></i>Reached walking paths</span><span><i class="route"></i>Candidate route</span><span id="buffer-key"><i class="area"></i>Estimated building envelope</span><span><i class="centre"></i>Centre · Hill Court, 28 Hill Road</span></div>
+<div id="map-status" role="status">Loading locally generated geometry…</div>
+<footer>地政總署 LANDS DEPARTMENT · Network © Lands Department · Buildings / streets © OpenStreetMap contributors, ODbL <span id="build-id"></span></footer>
+</section>
+</main>
+<script src="vendor/maplibre-gl-5.6.2.js"></script><script src="map-data.js"></script><script src="viewer.js"></script>
+</body></html>

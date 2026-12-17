@@ -1,0 +1,14 @@
+{
+  "data/frozen-manifest.json": "1c6956d8517e3baabaa05ecf385fdcc7dadacd612e8c7f0a6d9da771d8943ebb",
+  "data/access-points.geojson": "060d87bcefa27212c22ed24a43674c9a108a544cb3bffa20bf729295cdef09a2",
+  "data/frozen-sources.zip": "67dfdcf615c580a08b9b08d7c13cba15f1e04a0ede53870f3132b15540655cbd",
+  "data/parameter-dictionary.json": "4846bb40f80405d0a48e9ff27bc84daaf4b8b79500640b4ac12aa9476956a59f",
+  "data/raw/route-0-Valhalla.json": "bfea74b0132342db585e17dffe78578737ca0013c8498da804b8931eb3d19147",
+  "data/raw/route-0-LandsD.json": "82b968c741ee1f8b9215c9b9db241d9f3ebfaefd0f2c3fe1c6872593b003d2d1",
+  "data/raw/public-open-space.geojson": "f155b72bf720a48821e9ee8b2f3267175ff321df2a848b969464b1a5ae8d9b1f",
+  "data/raw/outdoor-fitness-equipment.geojson": "076b5cd8313fbb48360b60fd53115e2582dd43936ee3beadbc207b447c1b5423",
+  "data/raw/route-1-LandsD.json": "0bda3887c0cb3990ae8d62a0db8562196466a033b3489d3fd0b2ca8287390042",
+  "data/raw/route-2-LandsD.json": "100c41983e056573d716a5d1c0325cc76139693bd1448f51ed1cdb7b39da9b03",
+  "data/raw/route-2-Valhalla.json": "e49827c06625f673ddf132d90ba6d3fb4230bb41dc60c3afc014fed8f6dd7f15",
+  "data/raw/route-1-Valhalla.json": "7248dd2369155ec1c30cf83702c2ed66c9ed4b59799af63afe12defaffca8a70"
+}
