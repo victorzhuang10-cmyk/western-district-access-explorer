@@ -120,3 +120,10 @@
 .diagram-mode .map-reach-buffer{fill:#73b58fbb;stroke:#174f3c;stroke-width:6}
 .map-shell:not(.reach-mode) .map-reach-buffer{fill:#68a88645;stroke:#276d5d;stroke-width:3}
 .step-slope-title{margin-top:12px!important}.range-step-slope::-webkit-slider-thumb{border-color:var(--blue)}.range-step-slope::-moz-range-thumb{border-color:var(--blue)}
+.route-options { border: 0; border-top: 1px solid #d9dccf; margin: 24px 0 0; padding: 20px 0 0; display: grid; gap: 12px; }
+.route-options legend { padding-top: 20px; font-weight: 600; }
+.route-options label { display: flex; align-items: start; gap: 9px; font-size: 13px; line-height: 1.5; }
+.route-options input { margin-top: 3px; accent-color: #287461; }
+.route-options small { font-size: 11px; line-height: 1.5; color: #687468; }
+.route-options a { font-size: 12px; color: #287461; line-height: 1.5; }
+.underground-key { color: #81618b; } .bottleneck-key { color: #bd4c38; }

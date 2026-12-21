@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "summary": {
+    "status": "LOCAL WALK REACH · 10.3 km OF PATHS · UNPAID PASSAGES INCLUDED",
+    "route": 596.0271980837109,
+    "buffer": true,
+    "layers": [
+      {
+        "id": "unpaid-passages",
+        "visibility": "visible"
+      },
+      {
+        "id": "route-bottlenecks",
+        "visibility": "visible"
+      },
+      {
+        "id": "walk-buffer-fill",
+        "visibility": "visible"
+      },
+      {
+        "id": "reach-block-buildings",
+        "visibility": "visible"
+      }
+    ]
+  },
+  "errors": []
+}

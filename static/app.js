@@ -94,7 +94,8 @@ function pointFromFeature(feature) {
 }
 async function loadAccessPoints() {
   try {
-    const collection = await fetch(staticUrl('data/access-points.geojson')).then(r => { if (!r.ok) throw new Error('CSDI GeoJSON not available'); return r.json(); });
+    const [collection,promenades] = await Promise.all([fetch(staticUrl('data/access-points.geojson')).then(r => { if (!r.ok) throw new Error('CSDI GeoJSON not available'); return r.json(); }),fetch(staticUrl('data/promenade-targets.geojson')).then(r=>{if(!r.ok)throw Error('Promenade contacts unavailable');return r.json();})]);
+    collection.features.push(...promenades.features);
     const loaded = (collection.features || []).map((feature, i) => {
       const coordinates = pointFromFeature(feature); if (!coordinates) return null;
       const properties = feature.properties || {};
@@ -205,6 +206,10 @@ function applyPresentation() {
           map.setPaintProperty(layer.id, 'line-width', style === 'diagram' ? 3.5 : 2.5);
           map.setPaintProperty(layer.id, 'line-dasharray', [1, 0]);
         }
+      } else if(layer.id==='unpaid-passages'){
+        map.setLayoutProperty(layer.id,'visibility',($('include-underground')?.checked??true)?'visible':'none');
+      } else if(layer.id==='route-bottlenecks'){
+        map.setLayoutProperty(layer.id,'visibility',($('show-bottlenecks')?.checked??true)?'visible':'none');
       } else if (!['accessible-route-casing','accessible-routes','access-place-points','access-place-labels','origin-point','origin-label'].includes(layer.id)) {
         const original = state.mapBasePaint.get(layer.id);
         if (style === 'diagram' && layer.type === 'symbol') map.setLayoutProperty(layer.id, 'visibility', 'none');
@@ -298,31 +303,21 @@ function renderCesiumOverlays() {
 }
 function mapLibreLayersReady() { return state.maplibre && state.maplibre.isStyleLoaded() && state.maplibre.getSource('access-routes'); }
 function renderSectionMap() {
-  const host = $('section-panel'); if (!host) return;
-  const selected = state.places.find(p => p.id === state.sectionPlaceId);
-  const place = selected || state.places.find(p => accessible(p) && p.path?.length) || state.places.find(p => p.routeAnalysis && p.path?.length) || state.places[0];
-  if (!place) { host.innerHTML = '<div class="section-empty">CSDI destination locations are loading.</div>'; return; }
-  if (!place.routeAnalysis || !place.path?.length) { host.innerHTML = `<div class="section-empty">${escapeHtml(place.name)}<br/><small>Request a route to see the 3D elevation profile. The profile uses Lands Department 3D pedestrian-network heights.</small></div>`; return; }
-  const path = place.path;
-  const distances = [0];
-  for (let i = 1; i < path.length; i++) {
-    const dx = (path[i][0] - path[i - 1][0]) * 102000, dy = (path[i][1] - path[i - 1][1]) * 111000;
-    distances.push(distances[i - 1] + Math.hypot(dx, dy));
-  }
-  const total = Math.max(distances.at(-1) || 1, 1), elevations = path.map(p => Number(p[2] ?? 0));
-  const minElevation = Math.min(...elevations), maxElevation = Math.max(...elevations), span = Math.max(maxElevation - minElevation, 2);
-  const profile = path.map((p, i) => {
-    const t = distances[i] / total, gradeY = 284 - t * 48 - ((elevations[i] - minElevation) / span) * 112;
-    return { x: 122 + t * 710, y: gradeY, elevation: elevations[i], t };
-  });
-  const top = profile.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
-  const first = profile[0], last = profile.at(-1), accepted = accessible(place);
-  const gradeText = `${routeGrade(place).toFixed(1)}° route grade · ${stepGrade(place).toFixed(1)}° max step`;
-  const routeSource = escapeHtml(place.route_source || 'Lands Department 3D pedestrian network');
-  const markers = profile.filter((_, i) => i === 0 || i === profile.length - 1 || i % Math.max(1, Math.floor(profile.length / 7)) === 0).map((p, i) => `<circle cx="${p.x}" cy="${p.y}" r="${i === 0 || p === last ? 8 : 4}" fill="${i === 0 ? '#c94f37' : p === last ? '#287461' : '#f9f8f1'}" stroke="${i === 0 ? '#fff' : '#287461'}" stroke-width="3"/>`).join('');
-  const lines = `<svg viewBox="0 0 960 520" role="img" aria-label="Terrain section from the community centre to ${escapeHtml(place.name)}"><defs><linearGradient id="sectionGround" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9d6bd"/><stop offset="1" stop-color="#e7e6d9"/></linearGradient><linearGradient id="sectionCut" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#aabd9e"/><stop offset="1" stop-color="#738a75"/></linearGradient></defs><path d="M76 255 840 212 918 264 151 315Z" fill="#ebeee2" stroke="#adb8a5"/><path d="M151 315 918 264 918 351 151 405Z" fill="#d4d8ca" stroke="#adb8a5"/><path d="M${top} L${last.x.toFixed(1)} ${(last.y + 112).toFixed(1)} L${first.x.toFixed(1)} ${(first.y + 112).toFixed(1)}Z" fill="url(#sectionCut)" stroke="#667c68" stroke-width="2"/><path d="M${top}" fill="none" stroke="#f7f7ed" stroke-width="17" stroke-linejoin="round"/><path d="M${top}" fill="none" stroke="${accepted ? '#176d5a' : '#bb4c37'}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>${markers}<path d="M102 416h750" stroke="#858e83" stroke-dasharray="5 7"/><path d="M102 408v16m750-16v16" stroke="#858e83"/><text x="102" y="449" class="section-svg-label">0 m · COMMUNITY CENTRE</text><text x="850" y="449" text-anchor="end" class="section-svg-label">${escapeHtml(formatDistance(place.distance_m || total))} · ${escapeHtml(place.name)}</text><text x="76" y="242" class="section-svg-label">ELEVATION</text><text x="76" y="260" class="section-svg-small">${Math.round(minElevation)} m</text><text x="76" y="282" class="section-svg-small">${Math.round(maxElevation)} m</text><rect x="625" y="82" width="234" height="44" rx="3" fill="#fffdf6" stroke="#dadbd2"/><circle cx="647" cy="104" r="6" fill="${accepted ? '#287461' : '#bd4c38'}"/><text x="663" y="109" class="section-svg-label">${accepted ? 'WITHIN WALKING THRESHOLD' : 'OUTSIDE ACCESS THRESHOLD'}</text><text x="122" y="478" class="section-svg-small">3D NETWORK ELEVATION · ${routeSource}</text><text x="840" y="478" text-anchor="end" class="section-svg-label">${gradeText} · ${Math.max(1, Math.round(durationMinutes(place)))} min</text></svg>`;
-  host.innerHTML = `<div class="section-heading"><span><b>ROUTE SECTION</b><small>Cutaway profile to the selected place</small></span><span class="section-place-name">${escapeHtml(place.name)}</span></div>${lines}`;
+  const host=$('section-panel');if(!host)return;
+  const place=state.places.find(p=>p.id===state.sectionPlaceId)||state.places.find(p=>p.id?.startsWith('promenade-')&&accessible(p))||state.places.find(p=>accessible(p)&&p.path?.length);
+  if(!place?.path?.length){host.innerHTML='<div class="section-empty">Select a reached place to view its route plan and measured elevation section.</div>';return;}
+  const path=place.path,dist=[0];
+  for(let i=1;i<path.length;i++){const data=state.localNetworkData,a=data?.toLocal(path[i-1]),b=data?.toLocal(path[i]);dist.push(dist.at(-1)+(data?Math.hypot(b[0]-a[0],b[1]-a[1]):haversineMetres(path[i-1],path[i])));}
+  const total=dist.at(-1)||1,z=path.map(p=>Number(p[2]||0)),low=Math.floor(Math.min(...z))-1,high=Math.ceil(Math.max(...z))+1,span=Math.max(2,high-low);
+  const sx=d=>90+780*d/total,sy=h=>380-190*(h-low)/span;
+  const lon=path.map(p=>p[0]),lat=path.map(p=>p[1]),west=Math.min(...lon),east=Math.max(...lon),south=Math.min(...lat),north=Math.max(...lat),scale=Math.min(780/Math.max(1,(east-west)*102000),100/Math.max(1,(north-south)*111000));
+  const px=p=>100+(p[0]-west)*102000*scale,py=p=>150-(p[1]-south)*111000*scale;
+  const plan=path.map(p=>`${px(p)},${py(p)}`).join(' '),profile=path.map((p,i)=>`${sx(dist[i])},${sy(z[i])}`).join(' ');
+  const segments=(place.route_steps||[]).map(s=>{const i=path.findIndex(p=>Math.abs(p[0]-s.from[0])<1e-8&&Math.abs(p[1]-s.from[1])<1e-8&&Math.abs(p[2]-s.from[2])<.01);if(i<0)return '';return `<line x1="${sx(dist[i])}" y1="${sy(s.from[2])}" x2="${sx(dist[i]+s.horizontal_m)}" y2="${sy(s.to[2])}" stroke="${s.lift?'#397a9a':s.stairs?'#bd5f43':s.location===2?'#81618b':'#176d5a'}" stroke-width="5"><title>${escapeHtml(s.name)} · ${s.sample_grade_deg.toFixed(2)}° · source ${s.source_id}</title></line>`;}).join('');
+  const ticks=[0,.25,.5,.75,1].map(f=>`<line x1="${sx(total*f)}" y1="190" x2="${sx(total*f)}" y2="380" stroke="#ddd"/><text x="${sx(total*f)}" y="405" text-anchor="middle" class="section-svg-small">${Math.round(total*f)} m</text>`).join('');
+  host.innerHTML=`<div class="section-heading"><span><b>ROUTE PLAN / SECTION</b><small>Horizontal distance and HK Principal Datum elevation</small></span><span class="section-place-name">${escapeHtml(place.name)}</span></div><svg viewBox="0 0 960 520" role="img" aria-label="Measured route plan and elevation section"><text x="90" y="32" class="section-svg-label">PLAN · NORTH UP</text><polyline points="${plan}" fill="none" stroke="#176d5a" stroke-width="4"/><circle cx="${px(path[0])}" cy="${py(path[0])}" r="6" fill="#bd5f43"/><circle cx="${px(path.at(-1))}" cy="${py(path.at(-1))}" r="6" fill="#c89040"/>${ticks}<line x1="90" y1="380" x2="870" y2="380" stroke="#809080"/><polyline points="${profile}" fill="none" stroke="#176d5a" stroke-width="3"/>${segments}<text x="30" y="195" class="section-svg-small">${high} m</text><text x="30" y="380" class="section-svg-small">${low} m</text><text x="90" y="440" class="section-svg-label">${formatDistance(place.distance_m)} · ${(place.duration_s/60).toFixed(1)} min · ${stepGrade(place).toFixed(2)}° max sampled grade</text><text x="90" y="463" class="section-svg-small">Green: surface · purple: unpaid passage · rust: coded stairs · blue: lift</text><text x="90" y="486" class="section-svg-small">${(place.stair_m||0).toFixed(1)} m coded stairs. Sample spacing varies; no tread geometry or surface terrain inferred.</text><text x="90" y="507" class="section-svg-small">Lifts estimate 45 s wait per continuous ride + 1 m/s travel; entrances and hours unverified.</text></svg>`;
 }
+
 function renderMapLibreOverlays() {
   const map = state.maplibre; if (!map || !map.getSource('access-routes')) return;
   const buildingBaseFilter = ['!=', ['get', 'hide_3d'], true];
@@ -358,7 +353,7 @@ function renderMapLibreOverlays() {
   if (map.getLayer('reach-mask-fill') && map.getLayer('3d-buildings-context')) map.moveLayer('reach-mask-fill', '3d-buildings-context');
   const boundaryText = $('reach-boundary-status');
   if (boundaryText) boundaryText.textContent = state.localNetwork && state.isochrone
-    ? `${formatDistance(state.isochrone.properties.reachable_network_m)} of walking paths within ${Math.round(state.walkTimeSeconds / 60)} min at 1 m/s; ${state.slope}° route / ${state.stepSlope}° local grade. Snapshot 16 Nov 2026. Filled area is an estimate.`
+    ? `${formatDistance(state.isochrone.properties.reachable_network_m)} of paths within ${(state.walkTimeSeconds / 60).toFixed(1)} min; ${state.slope}° net route / ${state.stepSlope}° local. ${($('include-underground')?.checked??true)?'Unpaid passages included.':'Outdoor only.'} ${($('avoid-stairs')?.checked??false)?'Mapped stairs excluded.':'Stairs screened by grade.'} Filled area is an estimate.`
     : state.isochrone
     ? `${state.isochrone.properties.sample_count}/${state.isochrone.properties.requested_samples} sampled directions pass the ${Math.round(state.walkTimeSeconds / 60)} min walk-time, ${state.slope}° route-grade and ${state.stepSlope}° next-step limits.`
     : 'Waiting for walking-route samples';
@@ -675,7 +670,7 @@ async function runLocalNetworkAnalysis() {
   const version = ++state.localAnalysisVersion;
   $('data-status').textContent = 'CALCULATING REACH ON THE BUNDLED WALKING NETWORK';
   try {
-    const result = await window.BufferNetwork.calculate({origin:[ORIGIN.longitude,ORIGIN.latitude],budget:state.distanceMetres,routeGrade:state.slope,stepGrade:state.stepSlope,places:state.places});
+    const result = await window.BufferNetwork.calculate({origin:[ORIGIN.longitude,ORIGIN.latitude],budget:state.distanceMetres,routeGrade:state.slope,stepGrade:state.stepSlope,places:state.places,includeUnderground:($('include-underground')?.checked??true),avoidStairs:($('avoid-stairs')?.checked??false),useLifts:($('use-lifts')?.checked??true)});
     if (version !== state.localAnalysisVersion || state.google) return;
     state.localNetwork = true;
     state.isochrone = result.feature;
@@ -683,9 +678,11 @@ async function runLocalNetworkAnalysis() {
     state.localBuildingFeatures = result.buildings;
     state.localNetworkLines = result.network;
     state.localNetworkMeta = result.meta;
+    state.localBottlenecks = result.audit;
+    state.maplibre?.getSource('route-bottlenecks')?.setData(result.audit);
     state.reachBlocksSignature = null;
     state.places = result.places;
-    $('data-status').textContent = result.feature ? `LOCAL WALK REACH · ${formatDistance(result.meta.reachable_length_m)} OF PATHS · 16 NOV SNAPSHOT` : 'NO WALKING AREA AT THESE LIMITS · TRY A HIGHER GRADE LIMIT';
+    $('data-status').textContent = result.feature ? `LOCAL WALK REACH · ${formatDistance(result.meta.reachable_length_m)} OF PATHS · ${($('include-underground')?.checked??true)?'UNPAID PASSAGES INCLUDED':'OUTDOOR ONLY'}` : 'NO WALKING AREA AT THESE LIMITS · CHECK REJECTED LINKS';
     render(); applyPresentation(); fitReachView();
   } catch (error) {
     if (version !== state.localAnalysisVersion) return;
@@ -737,6 +734,10 @@ function addMapLibreLayers(map) {
   map.addLayer({ id: 'reach-block-buildings', type: 'fill-extrusion', source: 'reach-block-buildings', layout: { visibility: 'none' }, paint: { 'fill-extrusion-color': ['case', ['boolean', ['get', 'reachable'], false], '#bed8c7', '#f7f7f4'], 'fill-extrusion-height': ['coalesce', ['get', 'render_height'], 15], 'fill-extrusion-base': ['coalesce', ['get', 'render_min_height'], 0], 'fill-extrusion-opacity': .98 } });
   map.addLayer({ id: 'walk-buffer-fill', type: 'fill', source: 'walk-buffer', paint: { 'fill-color': '#cb634c', 'fill-opacity': .24 } });
   map.addLayer({ id: 'walk-buffer-outline', type: 'line', source: 'walk-buffer', paint: { 'line-color': '#c85d45', 'line-width': 2.5, 'line-dasharray': [2, 2], 'line-opacity': .95 } });
+  map.addSource('unpaid-passages',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
+  map.addLayer({id:'unpaid-passages',type:'line',source:'unpaid-passages',paint:{'line-color':'#81618b','line-width':2.5,'line-dasharray':[2,2],'line-opacity':.8}});
+  map.addSource('route-bottlenecks',{type:'geojson',data:state.localBottlenecks||{type:'FeatureCollection',features:[]}});
+  map.addLayer({id:'route-bottlenecks',type:'line',source:'route-bottlenecks',paint:{'line-color':'#bd4c38','line-width':5,'line-opacity':.9}});
   map.addLayer({ id: 'accessible-route-casing', type: 'line', source: 'access-routes', paint: { 'line-color': '#fffdf6', 'line-width': 9, 'line-opacity': .96 } });
   map.addLayer({ id: 'accessible-routes', type: 'line', source: 'access-routes', paint: { 'line-color': '#16755f', 'line-width': 5, 'line-opacity': 1 } });
   map.addLayer({ id: 'access-place-points', type: 'circle', source: 'access-places', paint: { 'circle-radius': 8, 'circle-color': ['match', ['get', 'kind'], 'gym', '#c89040', '#287461'], 'circle-stroke-color': '#f8f7f0', 'circle-stroke-width': 3 } });
@@ -746,9 +747,12 @@ function addMapLibreLayers(map) {
   const firstBuildingFill = map.getLayer('snapshot-building-footprints') || map.getStyle().layers.find(layer => layer.type === 'fill' && layer['source-layer'] === 'building');
   if (firstBuildingFill && map.getLayer('walk-buffer-fill')) map.moveLayer('walk-buffer-fill', firstBuildingFill.id);
   if(window.BufferNetwork) window.BufferNetwork.load().then(data=>{
+    state.localNetworkData=data;
+    map.getSource('unpaid-passages')?.setData({type:'FeatureCollection',features:data.edges.filter(e=>e.metadata.location===2&&!e.lift).map(e=>({type:'Feature',properties:{source_id:e.metadata.source_id,name:e.metadata.name,type:e.type},geometry:{type:'LineString',coordinates:[data.toWorld(data.nodes[e.u]),data.toWorld(data.nodes[e.v])]}}))});
     map.getSource('snapshot-land')?.setData({type:'Feature',properties:{},geometry:{type:data.context.land.type,coordinates:data.context.land.type==='Polygon'?data.context.land.coordinates.map(r=>r.map(data.toWorld)):data.context.land.coordinates.map(p=>p.map(r=>r.map(data.toWorld)))}});
     map.getSource('snapshot-streets')?.setData({type:'FeatureCollection',features:[{type:'Feature',properties:{},geometry:{type:'MultiLineString',coordinates:data.context.streets.map(line=>line.map(data.toWorld))}}]});
   }).catch(error=>console.warn('Local map context unavailable.',error));
+  map.on('click','route-bottlenecks',e=>{const p=e.features?.[0]?.properties;if(p)new maplibregl.Popup().setLngLat(e.lngLat).setHTML(`<b>${escapeHtml(p.name||'Mapped link')}</b><p>${escapeHtml(p.reason)} · ${Number(p.grade_deg).toFixed(2)}°</p><small>LandsD feature ${escapeHtml(p.source_id)} · type ${escapeHtml(p.type)}<br/>Field verification required</small>`).addTo(map);});
   map.on('click', 'access-place-points', e => { const feature = e.features?.[0]; if (feature) focusPlace(feature.properties.id); });
   map.on('mouseenter', 'access-place-points', () => { map.getCanvas().style.cursor = 'pointer'; });
   map.on('mouseleave', 'access-place-points', () => { map.getCanvas().style.cursor = ''; });
@@ -853,6 +857,9 @@ async function runGoogleAnalysis(version) {
 }
 
  $('distance').addEventListener('input', () => setRange(false)); $('slope').addEventListener('input', () => setRange(false)); $('step-slope').addEventListener('input', () => setRange(false));
+for(const id of ['include-underground','avoid-stairs','use-lifts'])$(id)?.addEventListener('change',()=>{state.localAnalysisVersion++;state.isochrone=null;state.expandedReach=null;scheduleLandsDAnalysis();});
+$('include-underground')?.addEventListener('change',()=>{if(state.maplibre?.getLayer('unpaid-passages'))state.maplibre.setLayoutProperty('unpaid-passages','visibility',($('include-underground')?.checked??true)?'visible':'none');});
+$('show-bottlenecks')?.addEventListener('change',()=>{if(state.maplibre?.getLayer('route-bottlenecks'))state.maplibre.setLayoutProperty('route-bottlenecks','visibility',($('show-bottlenecks')?.checked??true)?'visible':'none');});
  $('distance').addEventListener('change', () => setRange()); $('slope').addEventListener('change', () => setRange()); $('step-slope').addEventListener('change', () => setRange());
   document.querySelectorAll('.filter').forEach(b => b.addEventListener('click', () => { state.filter = b.dataset.filter; document.querySelectorAll('.filter').forEach(item => item.classList.toggle('active', item === b)); render(); }));
 document.querySelectorAll('.view-option').forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
@@ -864,4 +871,7 @@ $('locate-origin').addEventListener('click', () => { if (!state.map && !state.ma
 $('zoom-in').addEventListener('click', () => { if (state.view !== 'map' && state.map) state.map.camera.zoomIn(250); else if (state.maplibre) state.maplibre.zoomIn({ duration: 250 }); });
 $('zoom-out').addEventListener('click', () => { if (state.view !== 'map' && state.map) state.map.camera.zoomOut(250); else if (state.maplibre) state.maplibre.zoomOut({ duration: 250 }); });
 $('reset-view').addEventListener('click', () => { if (state.view !== 'map' && state.map) setView(state.view); else if (state.maplibre) state.maplibre.flyTo({ center: [ORIGIN.longitude, ORIGIN.latitude], zoom: state.view === 'reach' ? 17.1 : state.view === 'map' ? 15.6 : 16.7, pitch: state.view === 'map' ? 0 : 48, bearing: state.view === 'map' ? 0 : -12, duration: 700 }); });
+const studyParams=new URLSearchParams(location.search);
+for(const [param,id,min,max] of [['budget','distance',100,2000],['local','step-slope',0,60],['overall','slope',3,80]]){const value=Number(studyParams.get(param));if(studyParams.has(param)&&Number.isFinite(value))$(id).value=Math.max(min,Math.min(max,value));}
+if(studyParams.get('stairs')==='exclude'&&$('avoid-stairs'))$('avoid-stairs').checked=true;
 setRange(); loadAccessPoints().then(initGoogle);

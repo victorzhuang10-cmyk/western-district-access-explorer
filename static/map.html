@@ -4,14 +4,14 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#f4f3ee" />
-  <script>if (location.protocol === 'file:') location.replace('https://victorzhuang10-cmyk.github.io/western-district-access-explorer/map.html?v=local-network-20261125');</script>
+  <script>if (location.protocol === 'file:') location.replace('https://victorzhuang10-cmyk.github.io/western-district-access-explorer/map.html?v=underground-v1');</script>
   <title>Western District · Age-friendly access explorer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link href="https://cesium.com/downloads/cesiumjs/releases/1.147/Build/Cesium/Widgets/widgets.css" rel="stylesheet" />
   <link href="./vendor/maplibre-gl-5.6.2.css" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=local-network-20261125" />
+  <link rel="stylesheet" href="./styles.css?v=underground-v1" />
 </head>
 <body>
   <header class="topbar">
@@ -28,7 +28,7 @@
       <div class="intro">
         <div class="eyebrow"><span>AGE-FRIENDLY ACCESS</span><span class="eyebrow-line"></span><span>01 / 03</span></div>
         <h1>Everyday<br/><em>within reach.</em></h1>
-        <p class="intro-copy">A walking access study around Western District Elderly Community Centre. Find the green and active places older neighbours can reach comfortably.</p>
+        <p class="intro-copy">A walking access study around Western District Elderly Community Centre. Compare routes to green and active places, and locate barriers older neighbours may face.</p>
       </div>
 
       <section class="origin-card">
@@ -38,7 +38,7 @@
       </section>
 
       <section class="controls-section">
-        <div class="section-kicker"><span class="step-no">02</span><span>WALK-TIME REACH</span><span class="kicker-info" title="Reach is calculated locally from a bundled outdoor walking network. The filled envelope and highlighted buildings are a study estimate; entrances remain unverified.">?</span></div>
+        <div class="section-kicker"><span class="step-no">02</span><span>WALK-TIME REACH</span><span class="kicker-info" title="Reach is calculated locally from a bundled outdoor and unpaid indoor walking network. The filled envelope and highlighted buildings are a study estimate; entrances remain unverified.">?</span></div>
         <div class="range-title"><div><strong>Walking-time budget</strong><small>Equivalent distance at a 1 m/s pace</small></div><div class="range-value"><b id="distance-value">300</b><span>m eq.</span></div></div>
         <input id="distance" class="range range-distance" type="range" min="100" max="2000" step="50" value="300" aria-label="Walking-time budget, shown as equivalent metres at one metre per second" />
         <div class="range-scale"><span>100 m</span><span>2 km</span></div>
@@ -53,6 +53,16 @@
           <div class="range-scale"><span>Level · 0°</span><span>Steeper · 60°</span></div>
           <div class="slope-legend"><span><i class="legend-dot accessible"></i>Within limit</span><span><i class="legend-dot steep"></i>Too steep</span></div>
         </div>
+        <fieldset class="route-options">
+          <legend>Route conditions</legend>
+          <label><input id="include-underground" type="checkbox" checked /> Include underpasses & unpaid MTR passages</label>
+          <label><input id="avoid-stairs" type="checkbox" /> Exclude mapped stairs</label>
+          <label><input id="use-lifts" type="checkbox" checked /> Use mapped lifts</label>
+          <small>Lifts: estimated 45 s wait per ride + 1 m/s travel. Opening hours and availability need checking.</small>
+          <label><input id="show-bottlenecks" type="checkbox" checked /> Show rejected links at the reach boundary</label>
+          <small><span class="underground-key">━━</span> Unpaid passages &nbsp; <span class="bottleneck-key">━━</span> Rejected links</small>
+          <a href="./route-study/">Bottleneck map, stair audit & route plan/section ↗</a>
+        </fieldset>
       </section>
 
       <section class="places-section">
@@ -78,7 +88,7 @@
       <div id="reach-legend" class="reach-legend" aria-live="polite">
         <div class="reach-legend-title"><i></i><b>ROUTED WALKING-TIME BUFFER</b></div>
         <p id="reach-boundary-status">Waiting for walking-route samples</p>
-        <div class="reach-legend-items"><span><i class="legend-area"></i><span id="reach-area-label">Reachable area</span></span><span><i class="legend-route"></i>Accessible route</span><span><i class="legend-origin"></i>Centre</span></div>
+        <div class="reach-legend-items"><span><i class="legend-area"></i><span id="reach-area-label">Reachable area</span></span><span><i class="legend-route"></i>Screened route</span><span><i class="legend-origin"></i>Centre</span></div>
       </div>
 
       <div id="section-panel" class="section-panel" aria-label="3D elevation section" hidden></div>
@@ -102,13 +112,13 @@
     </section>
   </main>
 
-  <dialog id="about-dialog"><button class="dialog-close" aria-label="Close">×</button><div class="eyebrow">FIELDNOTES / METHOD</div><h2>Access, measured<br/><em>by the walk.</em></h2><p>The 100 m–2 km slider is a walking-distance budget at an assumed 1 m/s pace (300 m = 5 minutes). The public map calculates routes and reach locally from the bundled Lands Department outdoor pedestrian network snapshot of 16 November 2026. The nearest eligible centre connection is deducted from the budget. Disabled, indoor, paid, and mechanical transport links are excluded. Stairs are screened by grade rather than prohibited; opening hours and wheelchair barriers are not screened.</p><p>A concave envelope is drawn around reachable network segments, clipped to the coastline, then expanded to include whole edge-building footprints from a fixed OSM snapshot. Buildings render once: those intersecting the 3D Reach area are jade, the remainder white. The filled envelope can include unreached interior paths, and highlighted footprints do not establish public or step-free entrance access. A restrictive overall grade can omit longer alternative routes. Destination connections within 40 m are estimates and consume the walking budget.</p><p><a href="./buffer-lab/">Compare the three executed buffer methods ↗</a></p><a href="https://data.gov.hk/en-data/dataset/hk-landsd-openmap-3d-pedestrian-network" target="_blank" rel="noreferrer">3D Pedestrian Network · Lands Department ↗</a><a href="https://data.gov.hk/en-data/dataset/hk-lcsd-facility-facility-ofe" target="_blank" rel="noreferrer">Outdoor Fitness Equipment · DATA.GOV.HK ↗</a><a href="https://data.gov.hk/en-data/dataset/hk-landsd-openmap-public-open-space" target="_blank" rel="noreferrer">Public Open Space · Lands Department ↗</a><div class="dialog-credit">NETWORK: LANDSD · STREETS / BUILDINGS: © OPENSTREETMAP CONTRIBUTORS<br/>SPATIAL PREPARATION: GEOPANDAS · EPSG:2326</div></dialog>
+  <dialog id="about-dialog"><button class="dialog-close" aria-label="Close">×</button><div class="eyebrow">FIELDNOTES / METHOD</div><h2>Access, measured<br/><em>by the walk.</em></h2><p>The 100 m–2 km slider is a walking-distance budget at an assumed 1 m/s pace (300 m = 5 minutes). The public map uses the original Lands Department outdoor snapshot of 16 November 2026, extended with mapped underpasses and the official unpaid MTR indoor network retrieved on 21 December 2026. The fixed nearest outdoor footway connection is deducted from the budget; it does not move to a different street when the grade changes. Paid areas, train journeys, escalators and travelators are excluded. Stairs can be excluded separately. Optional lifts use an estimated 45-second wait per continuous ride plus 1 m/s shaft travel; their vertical travel is not treated as a walking slope. Opening hours, lift availability and wheelchair barriers require field verification. Local grade is calculated between stored 3D samples, not individual footsteps; a low sampled slope does not prove that a link is step-free.</p><p>A concave envelope is drawn around reachable network segments, clipped to the coastline, then expanded to include whole edge-building footprints from a fixed OSM snapshot. Buildings render once: those intersecting the 3D Reach area are jade, the remainder white. The filled envelope can include unreached interior paths, and highlighted footprints do not establish public or step-free entrance access. A restrictive overall grade can omit longer alternative routes. Destination connections within 40 m are estimates and consume the walking budget. Promenade results test all sampled vertices on named source paths and show the first reached contact, not a surveyed entrance. Purple dashed lines show mapped unpaid passages; red lines identify links rejected next to reached nodes. The route section plots network elevations against measured horizontal distance, not terrain or surveyed stair treads.</p><p><a href="./buffer-lab/">Compare the three executed buffer methods ↗</a></p><a href="https://data.gov.hk/en-data/dataset/hk-landsd-openmap-3d-pedestrian-network" target="_blank" rel="noreferrer">3D Pedestrian Network · Lands Department ↗</a><a href="https://data.gov.hk/en-data/dataset/hk-lcsd-facility-facility-ofe" target="_blank" rel="noreferrer">Outdoor Fitness Equipment · DATA.GOV.HK ↗</a><a href="https://data.gov.hk/en-data/dataset/hk-landsd-openmap-public-open-space" target="_blank" rel="noreferrer">Public Open Space · Lands Department ↗</a><div class="dialog-credit">NETWORK: LANDSD · STREETS / BUILDINGS: © OPENSTREETMAP CONTRIBUTORS<br/>SPATIAL PREPARATION: GEOPANDAS · EPSG:2326</div></dialog>
 
   <script async src="https://cesium.com/downloads/cesiumjs/releases/1.147/Build/Cesium/Cesium.js"></script>
   <script src="./vendor/maplibre-gl-5.6.2.js"></script>
   <script src="./vendor/turf-7.2.0.min.js"></script>
   <script src="./vendor/proj4-2.12.1.js"></script>
-  <script src="./network-reach.js?v=local-network-20261125"></script>
-  <script src="./app.js?v=local-network-20261125"></script>
+  <script src="./network-reach.js?v=underground-v1"></script>
+  <script src="./app.js?v=underground-v1"></script>
 </body>
 </html>

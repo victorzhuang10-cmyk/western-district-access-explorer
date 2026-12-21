@@ -1,0 +1,18 @@
+{
+  "base_edges": 42052,
+  "total_edges": 46471,
+  "added_segments_by_type": {
+    "4": 108,
+    "1": 3314,
+    "12": 437,
+    "2": 1,
+    "11": 60,
+    "10": 499
+  },
+  "added_features": 3565,
+  "nodes": 44453,
+  "vertical_lift_segments": 236,
+  "subway_features_included": 26,
+  "paid_edges_included": 0,
+  "sha256": "7789d889306dec1fb88d211b5cfb3a2395cf15200b7fc3bdcd8f7ba74cf87c91"
+}

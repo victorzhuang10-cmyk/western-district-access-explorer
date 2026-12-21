@@ -1,0 +1,2172 @@
+{
+  "route": {
+    "mode": "unpaid_passages",
+    "cap_deg": 12,
+    "search_budget_s": 2000,
+    "destination": "WWFM promenade",
+    "distance_m": 596.0268659031583,
+    "duration_s": 596.02719808433,
+    "minutes": 9.933786634738833,
+    "first_slider_budget_m": 600,
+    "max_sampled_grade": 10.91758857875893,
+    "stair_m": 0,
+    "underground_m": 0,
+    "lift_segments": 0,
+    "snap_gap_m": 7.037334157584007
+  },
+  "critical_samples": [
+    {
+      "edge_id": 2818,
+      "type": 1,
+      "lift": false,
+      "stairs": false,
+      "source_id": 1507,
+      "route_id": 250001677,
+      "location": 1,
+      "name": "Queen's Road West",
+      "street": "Queen's Road West",
+      "terminal": null,
+      "barrier": 2,
+      "access_time_id": null,
+      "level_source": 2,
+      "source": "pedestrian-2026-11-16",
+      "horizontal_m": 1.1317446796870758,
+      "rise_m": -0.21829999999999927,
+      "sample_grade_deg": 10.91758857875893,
+      "from": [
+        114.1353380113498,
+        22.286105006890104,
+        5.9567
+      ],
+      "to": [
+        114.13534096709331,
+        22.286114850128627,
+        5.7384
+      ],
+      "chainage_m": 133.1661803165062,
+      "marker": 1
+    },
+    {
+      "edge_id": 3287,
+      "type": 1,
+      "lift": false,
+      "stairs": false,
+      "source_id": 1906,
+      "route_id": 250002083,
+      "location": 1,
+      "name": "Hill Road",
+      "street": "Hill Road",
+      "terminal": null,
+      "barrier": 2,
+      "access_time_id": null,
+      "level_source": 2,
+      "source": "pedestrian-2026-11-16",
+      "horizontal_m": 3.733104955663584,
+      "rise_m": -0.6985000000000001,
+      "sample_grade_deg": 10.598048490206722,
+      "from": [
+        114.13522140060434,
+        22.285743767208196,
+        7.3394
+      ],
+      "to": [
+        114.13519325957904,
+        22.28576499551952,
+        6.6409
+      ],
+      "chainage_m": 83.4513398474433,
+      "marker": 2
+    }
+  ],
+  "nearby_stair_source_segments": [
+    {
+      "source_id": 1841,
+      "route_id": 250002018,
+      "location": 1,
+      "name": "Staircase",
+      "street": null,
+      "terminal": null,
+      "barrier": 1,
+      "access_time_id": null,
+      "level_source": 2,
+      "source": "pedestrian-2026-11-16",
+      "horizontal_m": 1.0849137338977695,
+      "rise_m": 0.0036000000000004917,
+      "grade_deg": 0.19012023054746505,
+      "distance_from_centre_m": 9.147131828611633,
+      "from": [
+        -8.8695,
+        -4.0571,
+        8.1073
+      ],
+      "to": [
+        -8.6425,
+        -2.9962,
+        8.1109
+      ]
+    },
+    {
+      "source_id": 1820,
+      "route_id": 250001997,
+      "location": 1,
+      "name": "Staircase",
+      "street": null,
+      "terminal": null,
+      "barrier": 1,
+      "access_time_id": null,
+      "level_source": 2,
+      "source": "pedestrian-2026-11-16",
+      "horizontal_m": 2.309796123037703,
+      "rise_m": -0.1579000000000006,
+      "grade_deg": 3.910713147328139,
+      "distance_from_centre_m": 14.521508726368621,
+      "from": [
+        -7.5225,
+        12.4212,
+        8.0164
+      ],
+      "to": [
+        -9.7802,
+        12.909,
+        7.8585
+      ]
+    },
+    {
+      "source_id": 1846,
+      "route_id": 250002023,
+      "location": 1,
+      "name": "Staircase",
+      "street": null,
+      "terminal": null,
+      "barrier": 1,
+      "access_time_id": null,
+      "level_source": 2,
+      "source": "pedestrian-2026-11-16",
+      "horizontal_m": 1.0693806291494192,
+      "rise_m": -0.12790000000000035,
+      "grade_deg": 6.820289071786477,
+      "distance_from_centre_m": 31.31091995215088,
+      "from": [
+        -1.3077,
+        31.2836,
+        5.8009
+      ],
+      "to": [
+        -1.0839,
+        32.3293,
+        5.673
+      ]
+    },
+    {
+      "source_id": 1844,
+      "route_id": 250002021,
+      "location": 1,
+      "name": "Staircase",
+      "street": null,
+      "terminal": null,
+      "barrier": 1,
+      "access_time_id": null,
+      "level_source": 12,
+      "source": "pedestrian-2026-11-16",
+      "horizontal_m": 2.05883531395787,
+      "rise_m": 0.5870000000000006,
+      "grade_deg": 15.913521449200825,
+      "distance_from_centre_m": 36.97795992547452,
+      "from": [
+        24.208,
+        27.9525,
+        5.8351
+      ],
+      "to": [
+        26.2171,
+        27.5027,
+        6.4221
+      ]
+    },
+    {
+      "source_id": 496794,
+      "route_id": 1000550426,
+      "location": 2,
+      "name": "HKU Station Staircase",
+      "street": "",
+      "terminal": 1810000159,
+      "barrier": 2,
+      "access_time_id": null,
+      "level_source": 2,
+      "source": "indoor-2026-12-21",
+      "horizontal_m": 1.0792602883456826,
+      "rise_m": 0.0,
+      "grade_deg": 0.0,
+      "distance_from_centre_m": 38.44983358221462,
+      "from": [
+        37.7436,
+        -11.7351,
+        3.034
+      ],
+      "to": [
+        36.6915,
+        -11.4945,
+        3.034
+      ]
+    },
+    {
+      "source_id": 496791,
+      "route_id": 1000550417,
+      "location": 2,
+      "name": "HKU Station Staircase",
+      "street": "",
+      "terminal": 1810000159,
+      "barrier": 2,
+      "access_time_id": null,
+      "level_source": 2,
+      "source": "indoor-2026-12-21",
+      "horizontal_m": 3.8649255788436587,
+      "rise_m": 0.0,
+      "grade_deg": 0.0,
+      "distance_from_centre_m": 38.48919274809489,
+      "from": [
+        38.8109,
+        -5.3338,
+        3.034
+      ],
+      "to": [
+        37.4352,
+        -8.9456,
+        3.034
+      ]
+    },
+    {
+      "source_id": 518209,
+      "route_id": 1000550438,
+      "location": 2,
+      "name": "HKU Station Staircase",
+      "street": "",
+      "terminal": 1810000159,
+      "barrier": 1,
+      "access_time_id": null,
+      "level_source": 2,
+      "source": "indoor-2026-12-21",
+      "horizontal_m": 14.44794341108796,
+      "rise_m": 4.966,
+      "grade_deg": 18.968703485549625,
+      "distance_from_centre_m": 38.48919274809489,
+      "from": [
+        37.4352,
+        -8.9456,
+        3.034
+      ],
+      "to": [
+        40.8668,
+        5.0889,
+        8
+      ]
+    },
+    {
+      "source_id": 496724,
+      "route_id": 1000550245,
+      "location": 2,
+      "name": "HKU Station Staircase",
+      "street": "",
+      "terminal": 1810000159,
+      "barrier": 2,
+      "access_time_id": null,
+      "level_source": 2,
+      "source": "indoor-2026-12-21",
+      "horizontal_m": 2.33561926049602,
+      "rise_m": 0,
+      "grade_deg": 0.0,
+      "distance_from_centre_m": 39.47262721963158,
+      "from": [
+        38.8629,
+        6.9111,
+        8
+      ],
+      "to": [
+        41.1547,
+        6.4608,
+        8
+      ]
+    },
+    {
+      "source_id": 1819,
+      "route_id": 250001996,
+      "location": 1,
+      "name": "Staircase",
+      "street": null,
+      "terminal": null,
+      "barrier": 1,
+      "access_time_id": null,
+      "level_source": 2,
+      "source": "pedestrian-2026-11-16",
+      "horizontal_m": 1.3416726575435596,
+      "rise_m": -0.09170000000000034,
+      "grade_deg": 3.909943770914899,
+      "distance_from_centre_m": 39.49063502882677,
+      "from": [
+        -34.9677,
+        18.3513,
+        6.0967
+      ],
+      "to": [
+        -36.2791,
+        18.6347,
+        6.005
+      ]
+    },
+    {
+      "source_id": 496793,
+      "route_id": 1000550425,
+      "location": 2,
+      "name": "HKU Station Staircase",
+      "street": "",
+      "terminal": 1810000159,
+      "barrier": 2,
+      "access_time_id": null,
+      "level_source": 2,
+      "source": "indoor-2026-12-21",
+      "horizontal_m": 2.3301910737104805,
+      "rise_m": 0.0,
+      "grade_deg": 0.0,
+      "distance_from_centre_m": 39.52583854860008,
+      "from": [
+        40.0148,
+        -12.2561,
+        3.034
+      ],
+      "to": [
+        37.7436,
+        -11.7351,
+        3.034
+      ]
+    },
+    {
+      "source_id": 496725,
+      "route_id": 1000550246,
+      "location": 2,
+      "name": "HKU Station Staircase",
+      "street": "",
+      "terminal": 1810000159,
+      "barrier": 2,
+      "access_time_id": null,
+      "level_source": 2,
+      "source": "indoor-2026-12-21",
+      "horizontal_m": 6.374562323014812,
+      "rise_m": 0,
+      "grade_deg": 0.0,
+      "distance_from_centre_m": 39.57299862204026,
+      "from": [
+        40.8668,
+        5.0889,
+        8
+      ],
+      "to": [
+        39.5563,
+        -1.1495,
+        8
+      ]
+    },
+    {
+      "source_id": 466050,
+      "route_id": 1000550239,
+      "location": 2,
+      "name": "HKU Station Staircase",
+      "street": "",
+      "terminal": 1810000159,
+      "barrier": 1,
+      "access_time_id": null,
+      "level_source": 2,
+      "source": "indoor-2026-12-21",
+      "horizontal_m": 0.9539334620401999,
+      "rise_m": 0,
+      "grade_deg": 0.0,
+      "distance_from_centre_m": 40.028277803697726,
+      "from": [
+        39.4046,
+        9.13,
+        8
+      ],
+      "to": [
+        39.1787,
+        8.2032,
+        8
+      ]
+    },
+    {
+      "source_id": 1816,
+      "route_id": 250001993,
+      "location": 1,
+      "name": "South Lane Staircase",
+      "street": "South Lane",
+      "terminal": null,
+      "barrier": 1,
+      "access_time_id": null,
+      "level_source": 2,
+      "source": "pedestrian-2026-11-16",
+      "horizontal_m": 2.6203207818891174,
+      "rise_m": 0.5750000000000011,
+      "grade_deg": 12.37674395173506,
+      "distance_from_centre_m": 40.246538880877694,
+      "from": [
+        -39.561,
+        7.3967,
+        8.5125
+      ],
+      "to": [
+        -40.12,
+        4.8367,
+        9.0875
+      ]
+    },
+    {
+      "source_id": 466062,
+      "route_id": 1000551033,
+      "location": 2,
+      "name": "HKU Station Staircase",
+      "street": "",
+      "terminal": 1810000159,
+      "barrier": 1,
+      "access_time_id": null,
+      "level_source": 2,
+      "source": "indoor-2026-12-21",
+      "horizontal_m": 0.20879257649638647,
+      "rise_m": 0,
+      "grade_deg": 0.0,
+      "distance_from_centre_m": 40.44847835407409,
+      "from": [
+        39.4593,
+        9.3315,
+        8
+      ],
+      "to": [
+        39.4046,
+        9.13,
+        8
+      ]
+    },
+    {
+      "source_id": 496809,
+      "route_id": 1000551034,
+      "location": 2,
+      "name": "HKU Station Staircase",
+      "street": "",
+      "terminal": 1810000159,
+      "barrier": 1,
+      "access_time_id": null,
+      "level_source": 2,
+      "source": "indoor-2026-12-21",
+      "horizontal_m": 0.10698009160586495,
+      "rise_m": 0,
+      "grade_deg": 0.0,
+      "distance_from_centre_m": 40.47934268339841,
+      "from": [
+        39.4593,
+        9.3315,
+        8
+      ],
+      "to": [
+        39.3738,
+        9.3958,
+        8
+      ]
+    },
+    {
+      "source_id": 466049,
+      "route_id": 1000550238,
+      "location": 2,
+      "name": "HKU Station Exit B2 Staircase",
+      "street": "",
+      "terminal": 1810000159,
+      "barrier": 1,
+      "access_time_id": null,
+      "level_source": 2,
+      "source": "indoor-2026-12-21",
+      "horizontal_m": 0.6677202183549626,
+      "rise_m": 0,
+      "grade_deg": 0.0,
+      "distance_from_centre_m": 40.547666378473615,
+      "from": [
+        39.4593,
+        9.3315,
+        8
+      ],
+      "to": [
+        39.632,
+        9.9765,
+        8
+      ]
+    },
+    {
+      "source_id": 496470,
+      "route_id": 1000549342,
+      "location": 2,
+      "name": "HKU Station Staircase",
+      "street": "",
+      "terminal": 1810000159,
+      "barrier": 2,
+      "access_time_id": null,
+      "level_source": 2,
+      "source": "indoor-2026-12-21",
+      "horizontal_m": 1.9912636038455576,
+      "rise_m": 0.0,
+      "grade_deg": 0.0,
+      "distance_from_centre_m": 41.84120239620272,
+      "from": [
+        40.1657,
+        -12.3035,
+        -9.86
+      ],
+      "to": [
+        40.5414,
+        -10.348,
+        -9.86
+      ]
+    },
+    {
+      "source_id": 518222,
+      "route_id": 1000550488,
+      "location": 2,
+      "name": "HKU Station Staircase",
+      "street": "",
+      "terminal": 1810000159,
+      "barrier": 1,
+      "access_time_id": null,
+      "level_source": 2,
+      "source": "indoor-2026-12-21",
+      "horizontal_m": 5.049311465932755,
+      "rise_m": 5.334,
+      "grade_deg": 46.57053614787613,
+      "distance_from_centre_m": 41.84968585604915,
+      "from": [
+        45.055,
+        -11.9529,
+        -2.3
+      ],
+      "to": [
+        40.0148,
+        -12.2561,
+        3.034
+      ]
+    },
+    {
+      "source_id": 496469,
+      "route_id": 1000549341,
+      "location": 2,
+      "name": "HKU Station Staircase",
+      "street": "",
+      "terminal": 1810000159,
+      "barrier": 2,
+      "access_time_id": null,
+      "level_source": 2,
+      "source": "indoor-2026-12-21",
+      "horizontal_m": 4.878634818266273,
+      "rise_m": 0.0,
+      "grade_deg": 0.0,
+      "distance_from_centre_m": 42.007851274970015,
+      "from": [
+        39.2462,
+        -17.0947,
+        -9.86
+      ],
+      "to": [
+        40.1657,
+        -12.3035,
+        -9.86
+      ]
+    },
+    {
+      "source_id": 518138,
+      "route_id": 1000549407,
+      "location": 2,
+      "name": "HKU Station Staircase",
+      "street": "",
+      "terminal": 1810000159,
+      "barrier": 1,
+      "access_time_id": null,
+      "level_source": 2,
+      "source": "indoor-2026-12-21",
+      "horizontal_m": 4.139594047729801,
+      "rise_m": 7.56,
+      "grade_deg": 61.29641435797301,
+      "distance_from_centre_m": 42.51963072334942,
+      "from": [
+        41.2442,
+        -10.3361,
+        -9.86
+      ],
+      "to": [
+        45.055,
+        -11.9529,
+        -2.3
+      ]
+    },
+    {
+      "source_id": 2554,
+      "route_id": 250003086,
+      "location": 1,
+      "name": "HKU Station Staircase",
+      "street": "South Lane",
+      "terminal": 1810000159,
+      "barrier": 1,
+      "access_time_id": null,
+      "level_source": 7,
+      "source": "pedestrian-2026-11-16",
+      "horizontal_m": 0.49997104916184554,
+      "rise_m": -0.4250000000000007,
+      "grade_deg": 40.36617372155617,
+      "distance_from_centre_m": 43.33048017331449,
+      "from": [
+        41.1806,
+        -14.9966,
+        8.425
+      ],
+      "to": [
+        40.6927,
+        -14.8874,
+        8
+      ]
+    },
+    {
+      "source_id": 2552,
+      "route_id": 250003084,
+      "location": 1,
+      "name": "Staircase",
+      "street": "",
+      "terminal": null,
+      "barrier": 1,
+      "access_time_id": null,
+      "level_source": 12,
+      "source": "pedestrian-2026-11-16",
+      "horizontal_m": 3.2279713954742477,
+      "rise_m": 1.227500000000001,
+      "grade_deg": 20.82029709476956,
+      "distance_from_centre_m": 51.91506237923634,
+      "from": [
+        50.8678,
+        -10.375,
+        8.4002
+      ],
+      "to": [
+        54.0136,
+        -11.0987,
+        9.6277
+      ]
+    },
+    {
+      "source_id": 2556,
+      "route_id": 250003088,
+      "location": 1,
+      "name": "HKU Station Staircase",
+      "street": "South Lane",
+      "terminal": 1810000159,
+      "barrier": 1,
+      "access_time_id": null,
+      "level_source": 7,
+      "source": "pedestrian-2026-11-16",
+      "horizontal_m": 2.000013872451887,
+      "rise_m": -1.2749999999999986,
+      "grade_deg": 32.5173304738156,
+      "distance_from_centre_m": 52.21222171647171,
+      "from": [
+        51.3739,
+        -17.2761,
+        9.7
+      ],
+      "to": [
+        49.4221,
+        -16.8396,
+        8.425
+      ]
+    },
+    {
+      "source_id": 2559,
+      "route_id": 250003092,
+      "location": 1,
+      "name": "Staircase",
+      "street": "",
+      "terminal": null,
+      "barrier": 1,
+      "access_time_id": null,
+      "level_source": 12,
+      "source": "pedestrian-2026-11-16",
+      "horizontal_m": 2.006143175349158,
+      "rise_m": -0.9281999999999986,
+      "grade_deg": 24.828981985392172,
+      "distance_from_centre_m": 52.87687283538995,
+      "from": [
+        52.9147,
+        -4.2988,
+        9.5141
+      ],
+      "to": [
+        52.5047,
+        -6.2626,
+        8.5859
+      ]
+    },
+    {
+      "source_id": 1216,
+      "route_id": 250001379,
+      "location": 1,
+      "name": "The Belcher's Staircase",
+      "street": null,
+      "terminal": null,
+      "barrier": 1,
+      "access_time_id": null,
+      "level_source": 2,
+      "source": "pedestrian-2026-11-16",
+      "horizontal_m": 14.119222605016184,
+      "rise_m": 4.382199999999999,
+      "grade_deg": 17.24283743593769,
+      "distance_from_centre_m": 55.30007453900944,
+      "from": [
+        -52.9629,
+        -15.9069,
+        9.9578
+      ],
+      "to": [
+        -55.7713,
+        -29.744,
+        14.34
+      ]
+    },
+    {
+      "source_id": 2557,
+      "route_id": 250003089,
+      "location": 1,
+      "name": "HKU Station Staircase",
+      "street": "South Lane",
+      "terminal": 1810000159,
+      "barrier": 1,
+      "access_time_id": null,
+      "level_source": 7,
+      "source": "pedestrian-2026-11-16",
+      "horizontal_m": 3.650455868792281,
+      "rise_m": -1.3000000000000007,
+      "grade_deg": 19.601826608640806,
+      "distance_from_centre_m": 58.72885060717603,
+      "from": [
+        59.3773,
+        -19.0666,
+        11
+      ],
+      "to": [
+        55.815,
+        -18.2692,
+        9.7
+      ]
+    },
+    {
+      "source_id": 1214,
+      "route_id": 250001377,
+      "location": 1,
+      "name": "Hill Road Staircase",
+      "street": "Hill Road",
+      "terminal": null,
+      "barrier": 1,
+      "access_time_id": null,
+      "level_source": 2,
+      "source": "pedestrian-2026-11-16",
+      "horizontal_m": 4.609275105697207,
+      "rise_m": 0.025800000000000267,
+      "grade_deg": 0.3207045879625096,
+      "distance_from_centre_m": 62.457923302732375,
+      "from": [
+        61.74,
+        9.4427,
+        6.052
+      ],
+      "to": [
+        62.7766,
+        13.9339,
+        6.0778
+      ]
+    },
+    {
+      "source_id": 1349,
+      "route_id": 250001514,
+      "location": 1,
+      "name": "The Belcher's Staircase",
+      "street": null,
+      "terminal": null,
+      "barrier": 1,
+      "access_time_id": null,
+      "level_source": 2,
+      "source": "pedestrian-2026-11-16",
+      "horizontal_m": 14.55849195109164,
+      "rise_m": 3.7078999999999986,
+      "grade_deg": 14.288864799987302,
+      "distance_from_centre_m": 63.20714706178408,
+      "from": [
+        -55.7713,
+        -29.744,
+        14.34
+      ],
+      "to": [
+        -53.1171,
+        -44.0585,
+        18.0479
+      ]
+    },
+    {
+      "source_id": 1807,
+      "route_id": 250001984,
+      "location": 1,
+      "name": "Woo Hop Street Staircase",
+      "street": "Woo Hop Street",
+      "terminal": null,
+      "barrier": 1,
+      "access_time_id": null,
+      "level_source": 2,
+      "source": "pedestrian-2026-11-16",
+      "horizontal_m": 0.9505859087952019,
+      "rise_m": 2.5088,
+      "grade_deg": 69.24827020332361,
+      "distance_from_centre_m": 66.62637012024592,
+      "from": [
+        -64.4857,
+        16.9188,
+        7.3296
+      ],
+      "to": [
+        -64.6796,
+        15.9882,
+        9.8384
+      ]
+    },
+    {
+      "source_id": 1803,
+      "route_id": 250001980,
+      "location": 1,
+      "name": "Woo Hop Street Staircase",
+      "street": "Woo Hop Street",
+      "terminal": null,
+      "barrier": 1,
+      "access_time_id": null,
+      "level_source": 2,
+      "source": "pedestrian-2026-11-16",
+      "horizontal_m": 1.4012204466107392,
+      "rise_m": 0.06519999999999992,
+      "grade_deg": 2.6641006130317324,
+      "distance_from_centre_m": 67.10249131746153,
+      "from": [
+        -63.2395,
+        22.9008,
+        7.0467
+      ],
+      "to": [
+        -63.553,
+        21.5351,
+        7.1119
+      ]
+    },
+    {
+      "source_id": 1805,
+      "route_id": 250001982,
+      "location": 1,
+      "name": "Woo Hop Street Staircase",
+      "street": "Woo Hop Street",
+      "terminal": null,
+      "barrier": 1,
+      "access_time_id": null,
+      "level_source": 2,
+      "source": "pedestrian-2026-11-16",
+      "horizontal_m": 0.8849381899319279,
+      "rise_m": 0.04049999999999976,
+      "grade_deg": 2.620364941049795,
+      "distance_from_centre_m": 68.08165680541272,
+      "from": [
+        -62.1279,
+        28.3678,
+        6.7888
+      ],
+      "to": [
+        -62.2821,
+        27.4964,
+        6.8293
+      ]
+    },
+    {
+      "source_id": 1834,
+      "route_id": 250002011,
+      "location": 1,
+      "name": "Woo Hop Street Staircase",
+      "street": "Woo Hop Street",
+      "terminal": null,
+      "barrier": 1,
+      "access_time_id": null,
+      "level_source": 2,
+      "source": "pedestrian-2026-11-16",
+      "horizontal_m": 8.460030452072855,
+      "rise_m": 0.7256,
+      "grade_deg": 4.902148322995744,
+      "distance_from_centre_m": 68.5152778304226,
+      "from": [
+        -70.2082,
+        31.0699,
+        6.0192
+      ],
+      "to": [
+        -61.9363,
+        29.2957,
+        6.7448
+      ]
+    },
+    {
+      "source_id": 1852,
+      "route_id": 250002029,
+      "location": 1,
+      "name": "Woo Hop Street Staircase",
+      "street": "Woo Hop Street",
+      "terminal": null,
+      "barrier": 1,
+      "access_time_id": null,
+      "level_source": 2,
+      "source": "pedestrian-2026-11-16",
+      "horizontal_m": 0.7248688846957068,
+      "rise_m": 0.03479999999999972,
+      "grade_deg": 2.748584495915422,
+      "distance_from_centre_m": 69.2796817124617,
+      "from": [
+        -61.1474,
+        32.943,
+        6.5674
+      ],
+      "to": [
+        -61.3213,
+        32.2393,
+        6.6022
+      ]
+    },
+    {
+      "source_id": 1850,
+      "route_id": 250002027,
+      "location": 1,
+      "name": "Woo Hop Street Staircase",
+      "street": "Woo Hop Street",
+      "terminal": null,
+      "barrier": 1,
+      "access_time_id": null,
+      "level_source": 2,
+      "source": "pedestrian-2026-11-16",
+      "horizontal_m": 0.9998667961283689,
+      "rise_m": 0.0472999999999999,
+      "grade_deg": 2.7084322302264607,
+      "distance_from_centre_m": 70.18254599685025,
+      "from": [
+        -60.452,
+        36.2807,
+        6.4057
+      ],
+      "to": [
+        -60.6576,
+        35.3022,
+        6.453
+      ]
+    },
+    {
+      "source_id": 470510,
+      "route_id": 250019185,
+      "location": 1,
+      "name": "Staircase",
+      "street": "SOUTH LANE",
+      "terminal": null,
+      "barrier": 1,
+      "access_time_id": null,
+      "level_source": 12,
+      "source": "pedestrian-2026-11-16",
+      "horizontal_m": 3.0112547716857225,
+      "rise_m": -1.3775999999999993,
+      "grade_deg": 24.583322811935982,
+      "distance_from_centre_m": 70.43442377027017,
+      "from": [
+        70.4778,
+        -20.6577,
+        12.4628
+      ],
+      "to": [
+        67.5551,
+        -19.9328,
+        11.0852
+      ]
+    },
+    {
+      "source_id": 1848,
+      "route_id": 250002025,
+      "location": 1,
+      "name": "Woo Hop Street Staircase",
+      "street": "Woo Hop Street",
+      "terminal": null,
+      "barrier": 1,
+      "access_time_id": null,
+      "level_source": 2,
+      "source": "pedestrian-2026-11-16",
+      "horizontal_m": 1.1354063942042998,
+      "rise_m": 0.05370000000000008,
+      "grade_deg": 2.7078342177771737,
+      "distance_from_centre_m": 72.15942241627215,
+      "from": [
+        -59.2767,
+        41.9224,
+        6.1323
+      ],
+      "to": [
+        -59.5099,
+        40.8112,
+        6.186
+      ]
+    },
+    {
+      "source_id": 1145,
+      "route_id": 250001306,
+      "location": 1,
+      "name": "The Belcher's Staircase",
+      "street": null,
+      "terminal": null,
+      "barrier": 1,
+      "access_time_id": null,
+      "level_source": 2,
+      "source": "pedestrian-2026-11-16",
+      "horizontal_m": 6.044574686444034,
+      "rise_m": 2.2109999999999985,
+      "grade_deg": 20.091638325875227,
+      "distance_from_centre_m": 73.64380054566712,
+      "from": [
+        -59.8286,
+        -49.0397,
+        21.5
+      ],
+      "to": [
+        -53.8941,
+        -50.188,
+        23.711
+      ]
+    },
+    {
+      "source_id": 470513,
+      "route_id": 250019188,
+      "location": 1,
+      "name": "South Lane Staircase",
+      "street": "South Lane",
+      "terminal": null,
+      "barrier": 1,
+      "access_time_id": null,
+      "level_source": 2,
+      "source": "pedestrian-2026-11-16",
+      "horizontal_m": 2.906611422257883,
+      "rise_m": -1.4000000000000004,
+      "grade_deg": 25.718281301203685,
+      "distance_from_centre_m": 74.3524571720397,
+      "from": [
+        70.8624,
+        -22.5124,
+        12.5
+      ],
+      "to": [
+        70.2274,
+        -25.3488,
+        11.1
+      ]
+    },
+    {
+      "source_id": 470516,
+      "route_id": 250019191,
+      "location": 1,
+      "name": "Staircase",
+      "street": "HILL ROAD",
+      "terminal": null,
+      "barrier": 1,
+      "access_time_id": null,
+      "level_source": 2,
+      "source": "pedestrian-2026-11-16",
+      "horizontal_m": 1.3577188000466094,
+      "rise_m": 0.5412999999999997,
+      "grade_deg": 21.736351180811244,
+      "distance_from_centre_m": 75.8986807797079,
+      "from": [
+        73.2106,
+        -20.3958,
+        12.6667
+      ],
+      "to": [
+        73.4659,
+        -19.0623,
+        13.208
+      ]
+    },
+    {
+      "source_id": 1356,
+      "route_id": 250001522,
+      "location": 1,
+      "name": "Hill Road Staircase",
+      "street": "Hill Road",
+      "terminal": null,
+      "barrier": 1,
+      "access_time_id": null,
+      "level_source": 2,
+      "source": "pedestrian-2026-11-16",
+      "horizontal_m": 0.5947276687694985,
+      "rise_m": -0.057800000000000296,
+      "grade_deg": 5.5509911219925625,
+      "distance_from_centre_m": 77.90307384699271,
+      "from": [
+        34.2932,
+        -70.4689,
+        30.6916
+      ],
+      "to": [
+        34.4184,
+        -69.8875,
+        30.6338
+      ]
+    },
+    {
+      "source_id": 1357,
+      "route_id": 250001523,
+      "location": 1,
+      "name": "Hillview Garden Staircase",
+      "street": "",
+      "terminal": null,
+      "barrier": 1,
+      "access_time_id": null,
+      "level_source": 2,
+      "source": "pedestrian-2026-11-16",
+      "horizontal_m": 11.37167632013855,
+      "rise_m": -1.5538999999999987,
+      "grade_deg": 7.781077587980151,
+      "distance_from_centre_m": 78.37020756288706,
+      "from": [
+        31.8009,
+        -81.5641,
+        32.2455
+      ],
+      "to": [
+        34.2932,
+        -70.4689,
+        30.6916
+      ]
+    },
+    {
+      "source_id": 1840,
+      "route_id": 250002017,
+      "location": 1,
+      "name": "Woo Hop Street Staircase",
+      "street": "Woo Hop Street",
+      "terminal": null,
+      "barrier": 1,
+      "access_time_id": null,
+      "level_source": 2,
+      "source": "pedestrian-2026-11-16",
+      "horizontal_m": 3.787133566432528,
+      "rise_m": -0.17110000000000003,
+      "grade_deg": 2.586823462472722,
+      "distance_from_centre_m": 79.96246094818493,
+      "from": [
+        -58.1867,
+        54.848,
+        5.4488
+      ],
+      "to": [
+        -61.91,
+        55.5404,
+        5.2777
+      ]
+    },
+    {
+      "source_id": 1352,
+      "route_id": 250001517,
+      "location": 1,
+      "name": "Hill Road Staircase",
+      "street": "Hill Road",
+      "terminal": null,
+      "barrier": 1,
+      "access_time_id": null,
+      "level_source": 2,
+      "source": "pedestrian-2026-11-16",
+      "horizontal_m": 0.79887111601309,
+      "rise_m": -0.20140000000000313,
+      "grade_deg": 14.149740454087828,
+      "distance_from_centre_m": 81.77445089470183,
+      "from": [
+        40.5037,
+        -71.0388,
+        29.9338
+      ],
+      "to": [
+        40.3428,
+        -71.8213,
+        29.7324
+      ]
+    },
+    {
+      "source_id": 1353,
+      "route_id": 250001518,
+      "location": 1,
+      "name": "Hillview Garden Staircase",
+      "street": "",
+      "terminal": null,
+      "barrier": 1,
+      "access_time_id": null,
+      "level_source": 2,
+      "source": "pedestrian-2026-11-16",
+      "horizontal_m": 11.364971648006875,
+      "rise_m": 2.594700000000003,
+      "grade_deg": 12.860589962245966,
+      "distance_from_centre_m": 82.37621407621255,
+      "from": [
+        40.3428,
+        -71.8213,
+        29.7324
+      ],
+      "to": [
+        37.8894,
+        -82.9183,
+        32.3271
+      ]
+    },
+    {
+      "source_id": 1293,
+      "route_id": 250001456,
+      "location": 1,
+      "name": "The Belcher's Staircase",
+      "street": null,
+      "terminal": null,
+      "barrier": 1,
+      "access_time_id": null,
+      "level_source": 2,
+      "source": "pedestrian-2026-11-16",
+      "horizontal_m": 1.8680773137105438,
+      "rise_m": 0.0,
+      "grade_deg": 0.0,
+      "distance_from_centre_m": 83.15674427976361,
+      "from": [
+        -58.2295,
+        -59.3664,
+        34.969
+      ],
+      "to": [
+        -57.2381,
+        -60.9497,
+        34.969
+      ]
+    },
+    {
+      "source_id": 1712,
+      "route_id": 250001883,
+      "location": 1,
+      "name": "Hill Road Staircase",
+      "street": "Hill Road",
+      "terminal": null,
+      "barrier": 1,
+      "access_time_id": null,
+      "level_source": 2,
+      "source": "pedestrian-2026-11-16",
+      "horizontal_m": 4.227495629802582,
+      "rise_m": 0.8841000000000001,
+      "grade_deg": 11.812078715994813,
+      "distance_from_centre_m": 83.35672671980349,
+      "from": [
+        82.6312,
+        -10.974,
+        13.4731
+      ],
+      "to": [
+        85.7961,
+        -13.7767,
+        14.3572
+      ]
+    },
+    {
+      "source_id": 1148,
+      "route_id": 250001309,
+      "location": 1,
+      "name": "The Belcher's Staircase",
+      "street": null,
+      "terminal": null,
+      "barrier": 1,
+      "access_time_id": null,
+      "level_source": 2,
+      "source": "pedestrian-2026-11-16",
+      "horizontal_m": 1.5419382153640258,
+      "rise_m": 0.0,
+      "grade_deg": 0.0,
+      "distance_from_centre_m": 83.61259487481536,
+      "from": [
+        -57.2381,
+        -60.9497,
+        34.969
+      ],
+      "to": [
+        -58.6242,
+        -61.6252,
+        34.969
+      ]
+    },
+    {
+      "source_id": 1272,
+      "route_id": 250001435,
+      "location": 1,
+      "name": "The Belcher's Staircase",
+      "street": null,
+      "terminal": null,
+      "barrier": 1,
+      "access_time_id": null,
+      "level_source": 2,
+      "source": "pedestrian-2026-11-16",
+      "horizontal_m": 0.8341355884986599,
+      "rise_m": 0.0,
+      "grade_deg": 0.0,
+      "distance_from_centre_m": 83.61259487481536,
+      "from": [
+        -57.2381,
+        -60.9497,
+        34.969
+      ],
+      "to": [
+        -56.8024,
+        -61.661,
+        34.969
+      ]
+    },
+    {
+      "source_id": 1833,
+      "route_id": 250002010,
+      "location": 1,
+      "name": "Yat Fu Lane Staircase",
+      "street": "Yat Fu Lane",
+      "terminal": null,
+      "barrier": 1,
+      "access_time_id": null,
+      "level_source": 2,
+      "source": "pedestrian-2026-11-16",
+      "horizontal_m": 7.561600022482015,
+      "rise_m": 4.111400000000001,
+      "grade_deg": 28.53384992437158,
+      "distance_from_centre_m": 86.79980480699398,
+      "from": [
+        -84.297,
+        20.7952,
+        6.4235
+      ],
+      "to": [
+        -85.9339,
+        13.4129,
+        10.5349
+      ]
+    },
+    {
+      "source_id": 1185,
+      "route_id": 250001347,
+      "location": 1,
+      "name": "The Belcher's Staircase",
+      "street": null,
+      "terminal": null,
+      "barrier": 1,
+      "access_time_id": null,
+      "level_source": 2,
+      "source": "pedestrian-2026-11-16",
+      "horizontal_m": 2.8305616969075307,
+      "rise_m": 0.0,
+      "grade_deg": 0.0,
+      "distance_from_centre_m": 90.24125017230203,
+      "from": [
+        -61.1965,
+        -69.7369,
+        43.698
+      ],
+      "to": [
+        -60.4429,
+        -67.0085,
+        43.698
+      ]
+    },
+    {
+      "source_id": 1180,
+      "route_id": 250001342,
+      "location": 1,
+      "name": "Hillview Garden Staircase",
+      "street": "",
+      "terminal": null,
+      "barrier": 1,
+      "access_time_id": null,
+      "level_source": 2,
+      "source": "pedestrian-2026-11-16",
+      "horizontal_m": 5.00502909581953,
+      "rise_m": 0.31450000000000244,
+      "grade_deg": 3.5955559632022105,
+      "distance_from_centre_m": 92.83450606994147,
+      "from": [
+        30.4566,
+        -87.6963,
+        32.3786
+      ],
+      "to": [
+        29.3462,
+        -92.5766,
+        32.6931
+      ]
+    },
+    {
+      "source_id": 1267,
+      "route_id": 250001430,
+      "location": 1,
+      "name": "The Belcher's Staircase",
+      "street": null,
+      "terminal": null,
+      "barrier": 1,
+      "access_time_id": null,
+      "level_source": 2,
+      "source": "pedestrian-2026-11-16",
+      "horizontal_m": 1.0190637369664308,
+      "rise_m": -0.6263000000000005,
+      "grade_deg": 31.5742075498123,
+      "distance_from_centre_m": 94.16669467455041,
+      "from": [
+        -58.8745,
+        -74.7624,
+        43.698
+      ],
+      "to": [
+        -58.0848,
+        -74.1183,
+        43.0717
+      ]
+    },
+    {
+      "source_id": 470479,
+      "route_id": 250001323,
+      "location": 1,
+      "name": "Staircase",
+      "street": "HILL ROAD",
+      "terminal": null,
+      "barrier": 1,
+      "access_time_id": null,
+      "level_source": 12,
+      "source": "pedestrian-2026-11-16",
+      "horizontal_m": 6.493563622541941,
+      "rise_m": -0.9971999999999994,
+      "grade_deg": 8.730562210814933,
+      "distance_from_centre_m": 95.8977662592826,
+      "from": [
+        96.9342,
+        -32.156,
+        18.3769
+      ],
+      "to": [
+        91.5626,
+        -28.5074,
+        17.3797
+      ]
+    },
+    {
+      "source_id": 1115,
+      "route_id": 250001276,
+      "location": 1,
+      "name": "Hillview Garden Staircase",
+      "street": "",
+      "terminal": null,
+      "barrier": 1,
+      "access_time_id": null,
+      "level_source": 2,
+      "source": "pedestrian-2026-11-16",
+      "horizontal_m": 5.110237468063493,
+      "rise_m": 0.7652000000000001,
+      "grade_deg": 8.51611964946301,
+      "distance_from_centre_m": 96.19553083943141,
+      "from": [
+        36.5732,
+        -88.9718,
+        30.9665
+      ],
+      "to": [
+        35.4169,
+        -93.9495,
+        31.7317
+      ]
+    },
+    {
+      "source_id": 1128,
+      "route_id": 250001289,
+      "location": 1,
+      "name": "The Belcher's Staircase",
+      "street": null,
+      "terminal": null,
+      "barrier": 1,
+      "access_time_id": null,
+      "level_source": 2,
+      "source": "pedestrian-2026-11-16",
+      "horizontal_m": 17.174640784889785,
+      "rise_m": 9.499000000000002,
+      "grade_deg": 28.94623078273682,
+      "distance_from_centre_m": 98.55876007438405,
+      "from": [
+        -58.1284,
+        -79.5922,
+        43.698
+      ],
+      "to": [
+        -62.7037,
+        -96.1462,
+        53.197
+      ]
+    },
+    {
+      "source_id": 1838,
+      "route_id": 250002015,
+      "location": 1,
+      "name": "Yat Fu Lane Staircase",
+      "street": "Yat Fu Lane",
+      "terminal": null,
+      "barrier": 1,
+      "access_time_id": null,
+      "level_source": 2,
+      "source": "pedestrian-2026-11-16",
+      "horizontal_m": 1.2103542993685765,
+      "rise_m": 0.07090000000000085,
+      "grade_deg": 3.352434843932261,
+      "distance_from_centre_m": 102.13209364122523,
+      "from": [
+        -100.9053,
+        20.487,
+        6.4152
+      ],
+      "to": [
+        -100.2605,
+        19.4627,
+        6.4861
+      ]
+    },
+    {
+      "source_id": 1203,
+      "route_id": 250001365,
+      "location": 1,
+      "name": "Hill Road Staircase",
+      "street": "Hill Road",
+      "terminal": null,
+      "barrier": 1,
+      "access_time_id": null,
+      "level_source": 12,
+      "source": "pedestrian-2026-11-16",
+      "horizontal_m": 3.303451407240605,
+      "rise_m": 1.0610999999999997,
+      "grade_deg": 17.807512093836802,
+      "distance_from_centre_m": 103.80550216578118,
+      "from": [
+        73.903,
+        -72.8967,
+        27.7801
+      ],
+      "to": [
+        77.2058,
+        -72.8311,
+        28.8412
+      ]
+    },
+    {
+      "source_id": 1836,
+      "route_id": 250002013,
+      "location": 1,
+      "name": "Yat Fu Lane Staircase",
+      "street": "Yat Fu Lane",
+      "terminal": null,
+      "barrier": 1,
+      "access_time_id": null,
+      "level_source": 2,
+      "source": "pedestrian-2026-11-16",
+      "horizontal_m": 0.9983142040460015,
+      "rise_m": 0.08780000000000054,
+      "grade_deg": 5.026132026067853,
+      "distance_from_centre_m": 105.54585912199494,
+      "from": [
+        -101.9811,
+        27.5672,
+        5.8919
+      ],
+      "to": [
+        -102.1436,
+        26.5822,
+        5.9797
+      ]
+    },
+    {
+      "source_id": 1131,
+      "route_id": 250001292,
+      "location": 1,
+      "name": "Staircase",
+      "street": "",
+      "terminal": null,
+      "barrier": 1,
+      "access_time_id": null,
+      "level_source": 2,
+      "source": "pedestrian-2026-11-16",
+      "horizontal_m": 0.9008041296530559,
+      "rise_m": 0.1999999999999993,
+      "grade_deg": 12.51797617034544,
+      "distance_from_centre_m": 108.61042794893132,
+      "from": [
+        108.5087,
+        -6.8532,
+        12.3
+      ],
+      "to": [
+        108.3345,
+        -7.737,
+        12.5
+      ]
+    },
+    {
+      "source_id": 1125,
+      "route_id": 250001286,
+      "location": 1,
+      "name": "Staircase",
+      "street": null,
+      "terminal": null,
+      "barrier": 1,
+      "access_time_id": null,
+      "level_source": 2,
+      "source": "pedestrian-2026-11-16",
+      "horizontal_m": 2.695056400151952,
+      "rise_m": 1.2999999999999998,
+      "grade_deg": 25.751019448843834,
+      "distance_from_centre_m": 110.50534313498149,
+      "from": [
+        111.1483,
+        4.0287,
+        7.7
+      ],
+      "to": [
+        110.4963,
+        1.4137,
+        9
+      ]
+    },
+    {
+      "source_id": 466040,
+      "route_id": 1000549411,
+      "location": 2,
+      "name": "HKU Station Staircase",
+      "street": "",
+      "terminal": 1810000159,
+      "barrier": 2,
+      "access_time_id": null,
+      "level_source": 2,
+      "source": "indoor-2026-12-21",
+      "horizontal_m": 0.48815132899542374,
+      "rise_m": 0.7040999999999968,
+      "grade_deg": 55.26649631104576,
+      "distance_from_centre_m": 110.61397137455106,
+      "from": [
+        -17.4218,
+        -109.5427,
+        55.2409
+      ],
+      "to": [
+        -16.9982,
+        -109.3001,
+        55.945
+      ]
+    },
+    {
+      "source_id": 496493,
+      "route_id": 1000549425,
+      "location": 2,
+      "name": "HKU Station Staircase",
+      "street": "",
+      "terminal": 1810000159,
+      "barrier": 1,
+      "access_time_id": null,
+      "level_source": 2,
+      "source": "indoor-2026-12-21",
+      "horizontal_m": 0.5456369214046974,
+      "rise_m": 2.75,
+      "grade_deg": 78.77750182377268,
+      "distance_from_centre_m": 112.70184921025033,
+      "from": [
+        -12.3295,
+        -112.0254,
+        56.1
+      ],
+      "to": [
+        -11.7977,
+        -112.1475,
+        58.85
+      ]
+    },
+    {
+      "source_id": 1284,
+      "route_id": 250001447,
+      "location": 1,
+      "name": "Hill Road Garden Staircase",
+      "street": null,
+      "terminal": null,
+      "barrier": 1,
+      "access_time_id": 250000008,
+      "level_source": 12,
+      "source": "pedestrian-2026-11-16",
+      "horizontal_m": 3.4062404495278904,
+      "rise_m": 1.7410999999999994,
+      "grade_deg": 27.07384945765022,
+      "distance_from_centre_m": 112.84825603495165,
+      "from": [
+        77.2617,
+        -82.2518,
+        28.7984
+      ],
+      "to": [
+        76.8679,
+        -85.6352,
+        30.5395
+      ]
+    },
+    {
+      "source_id": 1912,
+      "route_id": 250002089,
+      "location": 1,
+      "name": "Yat Fu Lane Staircase",
+      "street": "Yat Fu Lane",
+      "terminal": null,
+      "barrier": 1,
+      "access_time_id": null,
+      "level_source": 2,
+      "source": "pedestrian-2026-11-16",
+      "horizontal_m": 2.1283237535675874,
+      "rise_m": 0.4620999999999995,
+      "grade_deg": 12.249887262924517,
+      "distance_from_centre_m": 112.90045587689184,
+      "from": [
+        -113.6085,
+        15.4826,
+        6.2788
+      ],
+      "to": [
+        -111.6995,
+        16.4236,
+        6.7409
+      ]
+    },
+    {
+      "source_id": 2341,
+      "route_id": 250002668,
+      "location": 1,
+      "name": "Staircase",
+      "street": "",
+      "terminal": null,
+      "barrier": 1,
+      "access_time_id": null,
+      "level_source": 12,
+      "source": "pedestrian-2026-11-16",
+      "horizontal_m": 3.6599986256828054,
+      "rise_m": -1.300699999999999,
+      "grade_deg": 19.564330294797994,
+      "distance_from_centre_m": 113.14394567474655,
+      "from": [
+        -12.9074,
+        -112.4053,
+        58.6828
+      ],
+      "to": [
+        -9.4011,
+        -113.4548,
+        57.3821
+      ]
+    },
+    {
+      "source_id": 1380,
+      "route_id": 250001547,
+      "location": 1,
+      "name": "Hill Road Staircase",
+      "street": "Hill Road",
+      "terminal": null,
+      "barrier": 1,
+      "access_time_id": null,
+      "level_source": 12,
+      "source": "pedestrian-2026-11-16",
+      "horizontal_m": 1.065300530366897,
+      "rise_m": -0.03359999999999985,
+      "grade_deg": 1.806532658094175,
+      "distance_from_centre_m": 114.57501727396773,
+      "from": [
+        105.1293,
+        -47.4824,
+        21.6572
+      ],
+      "to": [
+        104.7142,
+        -46.5013,
+        21.6236
+      ]
+    },
+    {
+      "source_id": 496766,
+      "route_id": 1000550324,
+      "location": 2,
+      "name": "HKU Station Staircase",
+      "street": "",
+      "terminal": 1810000159,
+      "barrier": 2,
+      "access_time_id": null,
+      "level_source": 2,
+      "source": "indoor-2026-12-21",
+      "horizontal_m": 5.9186538038645224,
+      "rise_m": 0.0,
+      "grade_deg": 0.0,
+      "distance_from_centre_m": 120.67752982461151,
+      "from": [
+        -15.8931,
+        -119.6264,
+        58.85
+      ],
+      "to": [
+        -18.5472,
+        -124.9166,
+        58.85
+      ]
+    },
+    {
+      "source_id": 466054,
+      "route_id": 1000550323,
+      "location": 2,
+      "name": "HKU Station Staircase",
+      "street": "",
+      "terminal": 1810000159,
+      "barrier": 1,
+      "access_time_id": null,
+      "level_source": 2,
+      "source": "indoor-2026-12-21",
+      "horizontal_m": 0.37901707085566333,
+      "rise_m": 0.0,
+      "grade_deg": 0.0,
+      "distance_from_centre_m": 122.3593151816812,
+      "from": [
+        -14.1902,
+        -121.5337,
+        58.85
+      ],
+      "to": [
+        -14.2057,
+        -121.9124,
+        58.85
+      ]
+    },
+    {
+      "source_id": 1992,
+      "route_id": 250002192,
+      "location": 1,
+      "name": "Hill Road Garden Staircase",
+      "street": null,
+      "terminal": null,
+      "barrier": 1,
+      "access_time_id": 250000008,
+      "level_source": 12,
+      "source": "pedestrian-2026-11-16",
+      "horizontal_m": 5.747146308386454,
+      "rise_m": -2.0671000000000035,
+      "grade_deg": 19.78234713777642,
+      "distance_from_centre_m": 125.39611526502725,
+      "from": [
+        76.007,
+        -105.6303,
+        39.173
+      ],
+      "to": [
+        75.808,
+        -99.8866,
+        37.1059
+      ]
+    },
+    {
+      "source_id": 2382,
+      "route_id": 250002718,
+      "location": 1,
+      "name": "Pok Fu Lam Road Staircase",
+      "street": "Pok Fu Lam Road",
+      "terminal": null,
+      "barrier": 1,
+      "access_time_id": null,
+      "level_source": 2,
+      "source": "pedestrian-2026-11-16",
+      "horizontal_m": 5.306213783857566,
+      "rise_m": -0.6721000000000004,
+      "grade_deg": 7.218803892587955,
+      "distance_from_centre_m": 125.80924178060211,
+      "from": [
+        7.7954,
+        -125.5675,
+        58.2343
+      ],
+      "to": [
+        12.8728,
+        -127.1089,
+        57.5622
+      ]
+    },
+    {
+      "source_id": 1195,
+      "route_id": 250001357,
+      "location": 1,
+      "name": "Hill Road Garden Staircase",
+      "street": null,
+      "terminal": null,
+      "barrier": 1,
+      "access_time_id": 250000008,
+      "level_source": 12,
+      "source": "pedestrian-2026-11-16",
+      "horizontal_m": 7.74190238248972,
+      "rise_m": -3.8209000000000017,
+      "grade_deg": 26.26795299810183,
+      "distance_from_centre_m": 125.82289152932387,
+      "from": [
+        86.9023,
+        -96.3547,
+        32.6563
+      ],
+      "to": [
+        89.0296,
+        -88.9108,
+        28.8354
+      ]
+    },
+    {
+      "source_id": 2017,
+      "route_id": 250002229,
+      "location": 1,
+      "name": "Hill Road Garden Staircase",
+      "street": null,
+      "terminal": null,
+      "barrier": 1,
+      "access_time_id": 250000008,
+      "level_source": 12,
+      "source": "pedestrian-2026-11-16",
+      "horizontal_m": 6.128983143230207,
+      "rise_m": -3.393900000000002,
+      "grade_deg": 28.975316867702197,
+      "distance_from_centre_m": 126.4239112266742,
+      "from": [
+        80.3531,
+        -97.6032,
+        36.3585
+      ],
+      "to": [
+        85.6785,
+        -100.6371,
+        32.9646
+      ]
+    },
+    {
+      "source_id": 466055,
+      "route_id": 1000550325,
+      "location": 2,
+      "name": "HKU Station Staircase",
+      "street": "",
+      "terminal": 1810000159,
+      "barrier": 1,
+      "access_time_id": null,
+      "level_source": 2,
+      "source": "indoor-2026-12-21",
+      "horizontal_m": 0.35880503062247404,
+      "rise_m": 0.0,
+      "grade_deg": 0.0,
+      "distance_from_centre_m": 126.5776444287458,
+      "from": [
+        -17.9167,
+        -125.3032,
+        58.85
+      ],
+      "to": [
+        -17.6106,
+        -125.4904,
+        58.85
+      ]
+    },
+    {
+      "source_id": 2585,
+      "route_id": 250003204,
+      "location": 1,
+      "name": "Staircase",
+      "street": null,
+      "terminal": null,
+      "barrier": 1,
+      "access_time_id": null,
+      "level_source": 9,
+      "source": "pedestrian-2026-11-16",
+      "horizontal_m": 1.327397830343263,
+      "rise_m": -0.17099999999999937,
+      "grade_deg": 7.340612512358389,
+      "distance_from_centre_m": 128.0526610812911,
+      "from": [
+        125.6996,
+        27.1642,
+        5.991
+      ],
+      "to": [
+        125.4126,
+        25.8682,
+        5.82
+      ]
+    },
+    {
+      "source_id": 1317,
+      "route_id": 250001481,
+      "location": 1,
+      "name": "Staircase",
+      "street": null,
+      "terminal": null,
+      "barrier": 1,
+      "access_time_id": null,
+      "level_source": 2,
+      "source": "pedestrian-2026-11-16",
+      "horizontal_m": 5.4224589883188585,
+      "rise_m": -0.24560000000000048,
+      "grade_deg": 2.5933313046504014,
+      "distance_from_centre_m": 129.4480815589787,
+      "from": [
+        69.2291,
+        109.3807,
+        4.3265
+      ],
+      "to": [
+        74.4683,
+        107.9829,
+        4.0809
+      ]
+    },
+    {
+      "source_id": 2290,
+      "route_id": 250002601,
+      "location": 1,
+      "name": "Hill Road Staircase",
+      "street": "Hill Road",
+      "terminal": null,
+      "barrier": 1,
+      "access_time_id": 250000008,
+      "level_source": 12,
+      "source": "pedestrian-2026-11-16",
+      "horizontal_m": 8.667567887821825,
+      "rise_m": -2.279200000000003,
+      "grade_deg": 14.732811912712679,
+      "distance_from_centre_m": 129.7545296218209,
+      "from": [
+        86.9023,
+        -96.3547,
+        32.6563
+      ],
+      "to": [
+        95.4148,
+        -97.9869,
+        30.3771
+      ]
+    },
+    {
+      "source_id": 1181,
+      "route_id": 250001343,
+      "location": 1,
+      "name": "Staircase",
+      "street": "",
+      "terminal": null,
+      "barrier": 1,
+      "access_time_id": null,
+      "level_source": 2,
+      "source": "pedestrian-2026-11-16",
+      "horizontal_m": 1.2001233311622612,
+      "rise_m": -0.2303999999999995,
+      "grade_deg": 10.867435028657392,
+      "distance_from_centre_m": 140.1356080098488,
+      "from": [
+        130.599,
+        -50.8123,
+        21.2833
+      ],
+      "to": [
+        130.3215,
+        -51.9799,
+        21.0529
+      ]
+    },
+    {
+      "source_id": 1903,
+      "route_id": 250002080,
+      "location": 1,
+      "name": "Hill Road Staircase",
+      "street": "Hill Road",
+      "terminal": null,
+      "barrier": 1,
+      "access_time_id": null,
+      "level_source": 2,
+      "source": "pedestrian-2026-11-16",
+      "horizontal_m": 1.486185240809496,
+      "rise_m": -0.0602999999999998,
+      "grade_deg": 2.3234260542751,
+      "distance_from_centre_m": 142.03144063400188,
+      "from": [
+        62.1011,
+        127.7356,
+        4.2798
+      ],
+      "to": [
+        61.6362,
+        129.1472,
+        4.2195
+      ]
+    },
+    {
+      "source_id": 2030,
+      "route_id": 250002246,
+      "location": 1,
+      "name": "Hill Road Staircase",
+      "street": "Hill Road",
+      "terminal": null,
+      "barrier": 1,
+      "access_time_id": 250000008,
+      "level_source": 2,
+      "source": "pedestrian-2026-11-16",
+      "horizontal_m": 2.7477998635271823,
+      "rise_m": 4.392299999999999,
+      "grade_deg": 57.97011836972063,
+      "distance_from_centre_m": 148.88959916814204,
+      "from": [
+        85.8663,
+        -124.9191,
+        34.7522
+      ],
+      "to": [
+        83.9003,
+        -122.9994,
+        39.1445
+      ]
+    }
+  ],
+  "station_topology": [
+    {
+      "station": "HKU",
+      "mapped_nodes": 754,
+      "nodes_connected_to_outdoor": 740,
+      "isolated_nodes": 14
+    },
+    {
+      "station": "Sai Ying Pun",
+      "mapped_nodes": 750,
+      "nodes_connected_to_outdoor": 750,
+      "isolated_nodes": 0
+    },
+    {
+      "station": "Kennedy Town",
+      "mapped_nodes": 380,
+      "nodes_connected_to_outdoor": 355,
+      "isolated_nodes": 25
+    }
+  ],
+  "interpretation": "At 12\u00b0 and 15\u00b0, the nearest tested promenade is reached in 596.03 m / 9.93 min at 1 m/s. Outdoor-only and added-unpaid-network results agree. No coded stairs, underground passages or lifts occur on that chosen route. This does not certify step-free access. At 4.76\u00b0 and 8\u00b0, neither tested promenade is reached within 2000 seconds. Short-sample grades are field-audit targets, not measured footstep slopes.",
+  "source_precision_correction": {
+    "old_route_m": 656.2212561312489,
+    "new_route_m": 596.0268659031583,
+    "source_id": 1507,
+    "old_rounded_grade_deg": 14.861608876621553,
+    "source_precision_grade_deg": 10.91758857875893
+  },
+  "field_checks": [
+    "Public centre entrance and 7.04 m origin connector",
+    "Level survey over the Hill Road and Queen's Road West samples",
+    "Stair tread/riser, width, landing, handrail and lighting observations",
+    "Underpass and unpaid MTR entrance continuity, paid gates, lift operating hours and reliability",
+    "Time outward and return walks at an observed participant pace; verify actual promenade entrance and fitness equipment"
+  ]
+}

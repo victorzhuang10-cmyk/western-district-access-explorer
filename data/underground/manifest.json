@@ -1,0 +1,12 @@
+{
+  "retrieved_utc": "2026-12-21T19:18:05.089276+00:00",
+  "source": "https://portal.csdi.gov.hk/server/rest/services/common/landsd_rcd_1742809197336_78665/MapServer/0",
+  "extent_wgs84": [
+    114.11,
+    22.265,
+    114.16,
+    22.3
+  ],
+  "features": 5779,
+  "sha256": "18b498bc523357fa8bbfa8ab83e5bd0fac9e73ad0560bfa9d45655b4e0aca663"
+}
