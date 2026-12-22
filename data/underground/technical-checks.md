@@ -54,6 +54,6 @@ For the maps and historical diagnostic, install the pinned `data/underground/req
 
 ## Remaining human evidence
 
-No systematic route visit, participant walking times, entrance audit, stair dimensions, lift availability test, playground suitability check, physical prototype or product benefit has been recorded. The author's informal slope observations remain qualitative and unlocated. Product mechanism and centre decision-maker remain unconfirmed. The author owns the provisional proposal. The full personal Reflection Note remains an author task.
+No systematic route visit, participant walking times, entrance audit, stair dimensions, lift availability test, playground suitability check, physical prototype or product benefit has been recorded. The author's informal slope observations remain qualitative and unlocated. Product mechanism and centre decision-maker remain unconfirmed. The author owns the provisional proposal. The Reflection Note now records the author’s studio account and its unresolved access and product questions.
 
 A restrictive net-grade cap may omit longer alternatives because the engine retains one best-time label per vertex and lift state. The polygon and whole highlighted buildings remain an estimated study envelope. No interior access, safe grade, clinical outcome or probability of access is certified.

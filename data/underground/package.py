@@ -3,7 +3,7 @@ from pathlib import Path
 import json,hashlib,zipfile,shutil
 R=Path(__file__).resolve().parents[2]
 study=R/'static/route-study'
-for source,name in [(R/'reproducibility/AI_PROMPT_LOG.md','AI_PROMPT_LOG.md'),*[(R/'data/underground'/n,n) for n in ['design-brief.md','technical-checks.md','parameters.json']]]:
+for source,name in [(R/'reproducibility/AI_PROMPT_LOG.md','AI_PROMPT_LOG.md'),*[(R/'data/underground'/n,n) for n in ['design-brief.md','technical-checks.md','parameters.json','reflection-note.md']]]:
     (study/name).write_bytes(source.read_bytes())
 files={}
 def add(path,arc=None):
@@ -43,6 +43,8 @@ The current documented result is 596.0269 m / 9.9338 minutes at a 12° local cap
 The physical-product user profile, qualitative author observations and proposed design questions are in data/underground/design-brief.md. AI assistance and computational checks are disclosed in reproducibility/AI_PROMPT_LOG.md. No participant walking times or physical product tests are recorded. The optional product-context script independently routes the outward and return trips; its slower-pace examples are hypothetical and exclude pauses.
 
 The completed crit-sheet audit is in data/underground/technical-checks.md and its exact parameter dictionary in parameters.json. The optional Python technical_figures.py reconstructs the archived rounded Whitty diagnostic and overlays all six saved provider responses in data/underground/external. It uses the pinned GIS environment and makes no route-service requests. The strict zero is sensitive to a coherent height change of only 4.9 mm on a fixed path. This is a sensitivity witness, not measured accuracy or probability. A duplicate origin-edge branch counting issue is repaired; the selected 596 m route is unchanged.
+
+The author's one-page Reflection Note is included as static/route-study/Reflection_Note.pdf, with editable text in data/underground/reflection-note.md. It connects site knowledge with the author's exploration of upcycled cushions and mattresses and states the remaining access and product-testing limits.
 ''').encode()
 files['launch_product.py']=b'''from pathlib import Path
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler

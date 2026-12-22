@@ -8,6 +8,8 @@ Working design question: **How could a physical product help older adults stay a
 
 The product mechanism remains open. Compare two physical-product directions: a journey-support product with a walking or pause/rest function, and a compact exercise product usable at or near the centre. Neither is established as the solution by the map or informal observation. The evidence does not yet show whether members avoid exercise, prefer travel support or prefer a nearby activity option.
 
+The author has since begun exploring cushions and mattresses for older adults using an upcycled material. The site study informed the users and context for this studio work. It does not establish that those products improve route access, or that the material provides suitable comfort, durability or hygiene. The current reflection records that distinction in `reflection-note.md`.
+
 ## Intended users
 
 - Older adults who generally walk without an escort, sometimes using a cane.
@@ -70,6 +72,6 @@ The computational follow-ups now locate the eight-link outgoing frontier of the 
 
 The current branch-length calculation also merges overlapping origin-edge intervals. This repairs duplicate counting while leaving the selected 596 m promenade route unchanged. Denser linear subdivisions preserve the repaired path totals and route times without adding observed heights.
 
-Entrance, lift, equipment and route-condition verification, participant walking times and physical product evaluation remain undocumented. See `technical-checks.md` for completed computational tests and exact remaining field questions. A full author Reflection Note remains separate from these technical results.
+Entrance, lift, equipment and route-condition verification, participant walking times and physical product evaluation remain undocumented. See `technical-checks.md` for completed computational tests and exact remaining field questions. The author’s Reflection Note is now included separately from these technical results.
 
 Evidence source: the author's clarification in this conversation; model script `data/underground/product_context.mjs`; outputs `output/a4/underground-rerun/product-context.json`. Product concepts and evaluation questions are proposed design hypotheses.
