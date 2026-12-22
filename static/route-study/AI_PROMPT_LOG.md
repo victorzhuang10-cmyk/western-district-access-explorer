@@ -40,4 +40,14 @@ AI assistance translated that clarification into `data/underground/design-brief.
 
 AI-assisted analysis also rerouted the exercise trip independently in both directions. Source-sample cumulative ascent is about 2.30 m outward and 5.83 m on return. Fixed-path timing examples at slower assumed paces are illustrations, not observed elder speeds or newly optimised reach calculations. Journey-support functions and compact exercise products usable near the centre remain alternative physical-product hypotheses requiring evidence; the clarification does not select a mechanism.
 
-The current capsule now includes this log. The physical-product clarification does not resolve the outstanding strict-threshold blocking-link test, elevation-error and current-model sampling sensitivity, original-destination stair inventory, external route-distance comparison, field checks, or author reflection.
+The current capsule includes this log. The physical-product clarification itself did not resolve the remaining technical tests. Their later completion is recorded below. Field checks and the author reflection remain separate.
+
+## Crit-sheet technical audit and physical-product slides, 22 December 2026
+
+The author requested updated slides and Object Card plus the remaining computational checks. AI-assisted code located the complete eight-link outgoing frontier of the strict stair-excluded origin component, bisected the local caps needed for four destinations, applied ±0.1/0.2 m elevation scenarios, and constructed a coherent bounded-height witness on one fixed Rest Garden path. A maximum source-vertex adjustment of 0.0048834 m suffices to flip that path at 1:12. This does not establish actual elevation accuracy, a global minimum over routes, probability or user comfort.
+
+The current-engine subdivision check exposed duplicate counting on the origin edge. AI assistance repaired the interval merge and added regression fixtures for overlapping and short partial reach. Finer 2.5 m / 1.25 m subdivisions then preserve route times and branch totals to numerical tolerance. Source heights and original topology remain intact. The 596 m promenade route does not change.
+
+AI assistance also inventoried coded stairs per route with a separate stair-excluded rerun, reconstructed and located the historical 16.5 m Whitty difficult-length diagnostic, and overlaid all six frozen LandsD/Valhalla geometries. The saved LandsD times equal metres at 1 m/s, so distance and timing-profile differences are reported separately. No provider prediction is relabelled as a field observation.
+
+The PowerPoint fallback starts from the author-supplied PPTX because native Slides editing is unavailable in this session. The saved online deck is left intact. Qualitative author observations, physical-product alternatives and unresolved field/product evidence remain explicit. AI did not observe the routes, interview members, choose a clinically safe cap or test a physical product.

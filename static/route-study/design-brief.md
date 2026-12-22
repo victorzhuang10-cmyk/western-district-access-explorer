@@ -66,6 +66,10 @@ The project author currently owns the design proposal. A centre staff reviewer o
 
 ## Open work
 
-The strict 4.76° blocking links, elevation-error sensitivity, current-model sampling sensitivity, route-specific stair inventory and route-distance comparison remain separate technical follow-ups. This clarification does not close those items. Entrance, lift, equipment and route-condition verification and observed participant walking times remain undocumented.
+The computational follow-ups now locate the eight-link outgoing frontier of the strict, stair-excluded origin component, test source-height changes, test subdivision in the current engine, inventory coded stairs by route, and overlay the six saved provider routes. The strict zero is fragile: a coherent height adjustment of at most 0.004884 m per vertex on one fixed Rest Garden path changes zero to one at 1:12. This is a reproducible sensitivity witness, not an estimate of source accuracy or a safe slope. The Rest Garden first appears at approximately 5.31° in the unperturbed stair-excluded graph.
+
+The current branch-length calculation also merges overlapping origin-edge intervals. This repairs duplicate counting while leaving the selected 596 m promenade route unchanged. Denser linear subdivisions preserve the repaired path totals and route times without adding observed heights.
+
+Entrance, lift, equipment and route-condition verification, participant walking times and physical product evaluation remain undocumented. See `technical-checks.md` for completed computational tests and exact remaining field questions. A full author Reflection Note remains separate from these technical results.
 
 Evidence source: the author's clarification in this conversation; model script `data/underground/product_context.mjs`; outputs `output/a4/underground-rerun/product-context.json`. Product concepts and evaluation questions are proposed design hypotheses.

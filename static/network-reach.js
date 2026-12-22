@@ -20,7 +20,7 @@
     if(!loading)loading=(async()=>{
       if(!root.turf||!root.proj4)throw Error('Local GIS libraries could not load. Reload the page.');
       const [network,context,hullModule]=await Promise.all([
-        fetch(new URL('data/walking-network.json?v=underground-v1',typeof document==='undefined'?root.location.href:document.baseURI)).then(r=>{if(!r.ok)throw Error('Bundled pedestrian network unavailable');return r.json();}),
+        fetch(new URL('data/walking-network.json?v=crit-check-v2',typeof document==='undefined'?root.location.href:document.baseURI)).then(r=>{if(!r.ok)throw Error('Bundled pedestrian network unavailable');return r.json();}),
         fetch(new URL('data/walking-context.json',typeof document==='undefined'?root.location.href:document.baseURI)).then(r=>{if(!r.ok)throw Error('Bundled building context unavailable');return r.json();}),
         import('./vendor/concaveman-1.2.1.mjs')
       ]);
@@ -69,10 +69,18 @@
       const x=edge.direction!==-1?acceptedInterval(a,b,horizontal[bestLabel[edge.u]],budget-dist[edge.u]):null;
       const y=edge.direction!==1?acceptedInterval(b,a,horizontal[bestLabel[edge.v]],budget-dist[edge.v]):null;
       const interpolate=(p,q,f)=>[p[0]+(q[0]-p[0])*f,p[1]+(q[1]-p[1])*f,p[2]+(q[2]-p[2])*f];
-      const intervals=[x,y?[L-y[1],L-y[0]]:null].filter(Boolean).sort((p,q)=>p[0]-q[0]);if(intervals.length===2&&intervals[0][1]>=intervals[1][0]){intervals[0][1]=Math.max(intervals[0][1],intervals[1][1]);intervals.pop();}for(const [low,high] of intervals)addSegment(interpolate(a,b,low/L),interpolate(a,b,high/L));
+      const intervals=[x,y?[L-y[1],L-y[0]]:null].filter(Boolean);
+      // Merge partial origin-edge reach with endpoint-based reach before adding
+      // geometry. Counting them separately duplicated this street's length and
+      // made reported branch totals depend on linear subdivision.
+      if(edge===best.edge&&remaining>0)for(const [endpoint,allowed,sign] of [[b,edge.direction!==-1,1],[a,edge.direction!==1,-1]]){
+        if(!allowed)continue;const seedInterval=acceptedInterval(start,endpoint,best.gap,remaining);
+        if(seedInterval)intervals.push(sign===1?[best.t*L+seedInterval[0],best.t*L+seedInterval[1]]:[best.t*L-seedInterval[1],best.t*L-seedInterval[0]]);
+      }
+      intervals.sort((p,q)=>p[0]-q[0]);const merged=[];
+      for(const interval of intervals){const last=merged[merged.length-1];if(last&&last[1]>=interval[0])last[1]=Math.max(last[1],interval[1]);else merged.push(interval.slice());}
+      for(const [low,high] of merged)addSegment(interpolate(a,b,low/L),interpolate(a,b,high/L));
     }
-    // Include partial start-edge pieces even when a very short budget reaches no vertex.
-    for(const [endpoint,allowed] of [[nodes[best.edge.v],best.edge.direction!==-1],[nodes[best.edge.u],best.edge.direction!==1]])if(eligible(best.edge)&&allowed&&remaining>0){const interval=acceptedInterval(start,endpoint,best.gap,remaining),L=length(start,endpoint);if(L&&interval){const point=d=>[start[0]+(endpoint[0]-start[0])*d/L,start[1]+(endpoint[1]-start[1])*d/L,start[2]+(endpoint[2]-start[2])*d/L];addSegment(point(interval[0]),point(interval[1]));}}
     const computedPlaces=places.map(place=>{if(!place.target_coordinates)return routeTo(place);const choices=place.target_coordinates.map(coordinates=>routeTo({...place,coordinates}));return choices.filter(p=>p.route_exists).sort((a,b)=>a.duration_s-b.duration_s)[0]||choices[0]||routeTo(place);});
     const auditFeatures=data.edges.filter(edge=>!eligible(edge)&&(edge===best.edge||Number.isFinite(dist[edge.u])||Number.isFinite(dist[edge.v]))).map(edge=>t.feature({type:'LineString',coordinates:[[...data.toWorld(nodes[edge.u]),nodes[edge.u][2]],[...data.toWorld(nodes[edge.v]),nodes[edge.v][2]]]}, {edge_id:edge.id,type:edge.type,...edge.metadata,grade_deg:edge.grade,reason:edge.metadata.location===3?'paid area':avoidStairs&&edge.stairs?'stairs excluded':edge.lift&&!useLifts?'lift disabled':!includeUnderground&&edge.metadata.location===2?'indoor excluded':'local grade limit'}));
     const audit={type:'FeatureCollection',features:auditFeatures};
@@ -145,7 +153,7 @@
     if(typeof window==='undefined'||!root.Worker)return analyze(options);
     if(pending){worker.terminate();worker=null;pending.reject(new DOMException('Superseded by newer limits','AbortError'));pending=null;}
     if(!worker){
-      worker=new Worker(new URL('network-worker.js?v=underground-v1',document.baseURI));
+      worker=new Worker(new URL('network-worker.js?v=crit-check-v2',document.baseURI));
       worker.onmessage=event=>{if(!pending||event.data.id!==pending.id)return;const task=pending;pending=null;event.data.error?task.reject(Error(event.data.error)):task.resolve(event.data.result);};
       worker.onerror=event=>{if(pending){pending.reject(Error(event.message||'Local network worker failed'));pending=null;}worker.terminate();worker=null;};
     }

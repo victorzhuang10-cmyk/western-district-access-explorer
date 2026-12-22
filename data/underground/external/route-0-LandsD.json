@@ -1,0 +1,409 @@
+{
+  "messages": [],
+  "checksum": "JwcBAIWBAAA.",
+  "routes": {
+    "hasZ": true,
+    "hasM": true,
+    "fieldAliases": {
+      "ObjectID": "ObjectID",
+      "Name": "Name",
+      "FirstStopID": "FirstStopID",
+      "LastStopID": "LastStopID",
+      "StopCount": "StopCount",
+      "StartTime": "StartTime",
+      "EndTime": "EndTime",
+      "StartTimeUTC": "StartTimeUTC",
+      "EndTimeUTC": "EndTimeUTC",
+      "TotalWait_Time": "TotalWait_Time",
+      "TotalViolation_Time": "TotalViolation_Time",
+      "Total_Time": "Total_Time",
+      "Total_Length": "Total_Length",
+      "Shape_Length": "Shape_Length"
+    },
+    "geometryType": "esriGeometryPolyline",
+    "spatialReference": {
+      "wkid": 4326,
+      "latestWkid": 4326
+    },
+    "features": [
+      {
+        "attributes": {
+          "ObjectID": 1,
+          "Name": "Hill Court - Hill Road Rest Garden",
+          "FirstStopID": 1,
+          "LastStopID": 2,
+          "StopCount": 2,
+          "StartTime": null,
+          "EndTime": null,
+          "StartTimeUTC": null,
+          "EndTimeUTC": null,
+          "TotalWait_Time": null,
+          "TotalViolation_Time": null,
+          "Total_Time": 1.9096175433512845,
+          "Total_Length": 114.57705260107706,
+          "Shape_Length": 0.0010700401346865859
+        },
+        "geometry": {
+          "hasZ": true,
+          "hasM": true,
+          "paths": [
+            [
+              [
+                114.13473489300009,
+                22.285505142000034,
+                7.9539999999979045,
+                0
+              ],
+              [
+                114.1349709750001,
+                22.285452907000035,
+                7.589500000001863,
+                25.006419752025604
+              ],
+              [
+                114.13500565000004,
+                22.285611354000025,
+                6.970000000001164,
+                42.91178268227577
+              ],
+              [
+                114.13502661300004,
+                22.28570714400007,
+                6.942399999999907,
+                53.73652866342068
+              ],
+              [
+                114.13503410200008,
+                22.285705438000036,
+                6.961599999995087,
+                54.53102777392864
+              ],
+              [
+                114.135101899,
+                22.285690465000073,
+                7.163799999994808,
+                61.71154482736588
+              ],
+              [
+                114.1351107800001,
+                22.285686489000057,
+                7.258199999996577,
+                62.7271095821619
+              ],
+              [
+                114.13512565500002,
+                22.28570647500004,
+                7.328200000003562,
+                65.41924728147984
+              ],
+              [
+                114.13515386400002,
+                22.285703959000045,
+                7.381599999993341,
+                68.3791572864771
+              ],
+              [
+                114.135165271,
+                22.285692527000037,
+                7.442599999994854,
+                70.06700231351853
+              ],
+              [
+                114.13516765500003,
+                22.285690138000064,
+                7.4553000000014435,
+                70.42800796000958
+              ],
+              [
+                114.13516765000008,
+                22.285690140000042,
+                7.4553000000014435,
+                70.42800796000958
+              ],
+              [
+                114.13515615000006,
+                22.285655320000046,
+                8,
+                74.46179299521447
+              ],
+              [
+                114.13515545000007,
+                22.285652690000063,
+                8,
+                74.76182507898808
+              ],
+              [
+                114.1351537700001,
+                22.28564687000005,
+                8,
+                75.42914763731956
+              ],
+              [
+                114.13515324000002,
+                22.285645050000028,
+                8,
+                75.6379538126707
+              ],
+              [
+                114.1351510500001,
+                22.28563668000004,
+                8,
+                76.59188073132039
+              ],
+              [
+                114.13514799000006,
+                22.285625010000047,
+                8,
+                77.9220679608345
+              ],
+              [
+                114.1351448900001,
+                22.285613400000045,
+                8,
+                79.24678953371048
+              ],
+              [
+                114.1351016100001,
+                22.285450410000067,
+                3.0339999999996508,
+                97.83828492963315
+              ],
+              [
+                114.13509923000004,
+                22.28544246000007,
+                3.0339999999996508,
+                98.75214989235401
+              ],
+              [
+                114.13509681000005,
+                22.285424360000036,
+                3.0339999999996508,
+                100.77189404609203
+              ],
+              [
+                114.13511629000004,
+                22.285414650000064,
+                3.0339999999996508,
+                103.04920800096988
+              ],
+              [
+                114.1351195200001,
+                22.285413840000047,
+                3.0339999999996508,
+                103.39394613103866
+              ],
+              [
+                114.13522424000007,
+                22.285387360000072,
+                3.0339999999996508,
+                114.57705260107517
+              ]
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "directions": [
+    {
+      "routeId": 1,
+      "routeName": "Hill Court - Hill Road Rest Garden",
+      "hasZ": true,
+      "hasM": true,
+      "summary": {
+        "totalLength": 114.57705260107706,
+        "totalTime": 1.9096175433512845,
+        "totalDriveTime": 1.9096175433512845,
+        "envelope": {
+          "xmin": 114.13473489300009,
+          "ymin": 22.285387360000072,
+          "xmax": 114.1352242400001,
+          "ymax": 22.28570714400007,
+          "zmin": 3.0339999999996508,
+          "zmax": 8,
+          "mmin": 0,
+          "mmax": 114.57705260107706,
+          "spatialReference": {
+            "wkid": 4326,
+            "latestWkid": 4326
+          }
+        }
+      },
+      "features": [
+        {
+          "attributes": {
+            "length": 0,
+            "time": 0,
+            "text": "Start at Hill Court",
+            "ETA": -2209161600000,
+            "arriveTimeUTC": -2209161600000,
+            "maneuverType": "esriDMTDepart"
+          },
+          "compressedGeometry": "+0+1+3+hu6ba+1vvvvuv+cfs9o0+0+0|+81fc1e+1vvvvvt+0|+1vvvvvv+0+0",
+          "strings": [
+            {
+              "string": "Hill Court",
+              "stringType": "esriDSTStreetName"
+            }
+          ]
+        },
+        {
+          "attributes": {
+            "length": 25.006419752018385,
+            "time": 0.41677366253363973,
+            "text": "Go forward on South Lane",
+            "ETA": -2209161600000,
+            "arriveTimeUTC": -2209161600000,
+            "maneuverType": "esriDMTStraight"
+          },
+          "compressedGeometry": "+0+1+3+hu6a3+1vvvrjr+cfs8sr+4aq-un|+81fc1e+1vvvvvt-2tr82o|+2hsohc+0+1vvvvur",
+          "strings": [
+            {
+              "string": "South Lane",
+              "stringType": "esriDSTStreetName"
+            },
+            {
+              "string": "Footway / Hill Road",
+              "stringType": "esriDSTCrossStreet"
+            }
+          ]
+        },
+        {
+          "attributes": {
+            "length": 28.73010891141261,
+            "time": 0.47883514852354364,
+            "text": "Turn left and go on Footway",
+            "ETA": -2209161600000,
+            "arriveTimeUTC": -2209161600000,
+            "maneuverType": "esriDMTTurnLeft"
+          },
+          "compressedGeometry": "+0+1+3+hu69q+1vvvuui+cfs7nr+kc+2t5+cb+1ob|+8dr2q1+1vvvvvp-575dvf-7eaga|+163ii0+tp1aja+lacvpc+cshlj4",
+          "strings": [
+            {
+              "string": "Footway",
+              "stringType": "esriDSTStreetName"
+            }
+          ]
+        },
+        {
+          "attributes": {
+            "length": 0.7944991105061163,
+            "time": 0.01324165184176862,
+            "text": "Turn right and go on Footway",
+            "ETA": -2209161600000,
+            "arriveTimeUTC": -2209161600000,
+            "maneuverType": "esriDMTTurnRight"
+          },
+          "compressedGeometry": "+0+1+3+hu69o+1vvvvo5+cfscbu+4d-10|+965tm3+1vqb82j+5kntb|+15hpuk+1v2553h+tqqq0",
+          "strings": [
+            {
+              "string": "Footway",
+              "stringType": "esriDSTStreetName"
+            }
+          ]
+        },
+        {
+          "attributes": {
+            "length": 7.180517053435764,
+            "time": 0.11967528422392948,
+            "text": "Continue forward and go on Crossing",
+            "ETA": -2209161600000,
+            "arriveTimeUTC": -2209161600000,
+            "maneuverType": "esriDMTStraight"
+          },
+          "compressedGeometry": "+0+1+3+hu69d+1vvvula+cfsc39+17s-8q|+8ts6uk+1u667br+1ppok0|+115v4e+1ohmffa+7e9gg7",
+          "strings": [
+            {
+              "string": "Crossing",
+              "stringType": "esriDSTStreetName"
+            }
+          ]
+        },
+        {
+          "attributes": {
+            "length": 1.015564754786709,
+            "time": 0.01692607924644518,
+            "text": "Keep right and go on Hill Road",
+            "ETA": -2209161600000,
+            "arriveTimeUTC": -2209161600000,
+            "maneuverType": "esriDMTStraight"
+          },
+          "compressedGeometry": "+0+1+3+hu69c+1vvvvpk+cfsbpp+57-2b|+8q57hh+1v5bkf9+qkbgg|+10kou7+1uuqukj+1151a7",
+          "strings": [
+            {
+              "string": "Hill Road",
+              "stringType": "esriDSTStreetName"
+            }
+          ]
+        },
+        {
+          "attributes": {
+            "length": 7.700898377839039,
+            "time": 0.12834830629731742,
+            "text": "Turn left and go on Hill Road",
+            "ETA": -2209161600000,
+            "arriveTimeUTC": -2209161600000,
+            "maneuverType": "esriDMTTurnLeft"
+          },
+          "compressedGeometry": "+0+1+3+hu692+1vvvur5+cfsbgf+8o+bo+gj-1f+6n-6n+1c-1d|+8imgpe+1u9rccm+j7aor+eld7v+go73b+3fkf0|+t2h7q+1p020ej+2clnls+2n59ao+1hmhlo+accqk",
+          "strings": [
+            {
+              "string": "Hill Road",
+              "stringType": "esriDSTStreetName"
+            }
+          ]
+        },
+        {
+          "attributes": {
+            "length": 8.818781573714062,
+            "time": 0.14697969289523427,
+            "text": "Take the stairs",
+            "ETA": -2209161600000,
+            "arriveTimeUTC": -2209161600000,
+            "maneuverType": ""
+          },
+          "compressedGeometry": "+0+1+3+hu692+1vvvvsj+cfsbik-6o-kf-d-1i-10-3d-a-12-19-4u-1q-6r-1q-6r|+7vvvvv+1rkhq50+4be5qo+0+0+0+0+0+0|+pqvhr+1os2vkm+38a3l2+7nntk+h7dsg+5chsj+ojik9+12burb+127jf9"
+        },
+        {
+          "attributes": {
+            "length": 24.147156597318627,
+            "time": 0.4024526099553105,
+            "text": "Take the escalator",
+            "ETA": -2209161600000,
+            "arriveTimeUTC": -2209161600000,
+            "maneuverType": ""
+          },
+          "compressedGeometry": "+0+1+3+hu696+1vvvvtg+cfsa89-pf-2vq-1d-4m-1d-al+be-5m+1t-g|+7vvvvv+1vvvvvo-17n9f36+0+0+0+0|+jpr3s+1h1mc7a+bg85hm+hlnaj+16ssad+1ebq34+730ck"
+        },
+        {
+          "attributes": {
+            "length": 11.183106470045743,
+            "time": 0.18638510783409568,
+            "text": "Take the escalator",
+            "ETA": -2209161600000,
+            "arriveTimeUTC": -2209161600000,
+            "maneuverType": ""
+          },
+          "compressedGeometry": "+0+1+3+hu68p+1vvvu06+cfs69t+1tj-fi|+l30gs0+1vvvvvv+0|+hrvde+1po3eq1+67sh30"
+        },
+        {
+          "attributes": {
+            "length": 0,
+            "time": 0,
+            "text": "Finish at Hill Road Rest Garden, on the right",
+            "ETA": -2209161600000,
+            "arriveTimeUTC": -2209161600000,
+            "maneuverType": "esriDMTStop"
+          },
+          "compressedGeometry": "+0+1+3+hu68p+1vvvvtp+cfs5qb+0+0|+l30gs0+1vvvvvv+0|+hrvde+1vvvvt1+0",
+          "strings": [
+            {
+              "string": "Hill Road Rest Garden",
+              "stringType": "esriDSTStreetName"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

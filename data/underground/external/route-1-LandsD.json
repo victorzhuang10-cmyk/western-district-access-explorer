@@ -1,0 +1,638 @@
+{
+  "messages": [],
+  "checksum": "JwcBAKgHAQA.",
+  "routes": {
+    "hasZ": true,
+    "hasM": true,
+    "fieldAliases": {
+      "ObjectID": "ObjectID",
+      "Name": "Name",
+      "FirstStopID": "FirstStopID",
+      "LastStopID": "LastStopID",
+      "StopCount": "StopCount",
+      "StartTime": "StartTime",
+      "EndTime": "EndTime",
+      "StartTimeUTC": "StartTimeUTC",
+      "EndTimeUTC": "EndTimeUTC",
+      "TotalWait_Time": "TotalWait_Time",
+      "TotalViolation_Time": "TotalViolation_Time",
+      "Total_Time": "Total_Time",
+      "Total_Length": "Total_Length",
+      "Shape_Length": "Shape_Length"
+    },
+    "geometryType": "esriGeometryPolyline",
+    "spatialReference": {
+      "wkid": 4326,
+      "latestWkid": 4326
+    },
+    "features": [
+      {
+        "attributes": {
+          "ObjectID": 1,
+          "Name": "Hill Court - Whitty Street Children's Playground",
+          "FirstStopID": 1,
+          "LastStopID": 2,
+          "StopCount": 2,
+          "StartTime": null,
+          "EndTime": null,
+          "StartTimeUTC": null,
+          "EndTimeUTC": null,
+          "TotalWait_Time": null,
+          "TotalViolation_Time": null,
+          "Total_Time": 4.445913555318336,
+          "Total_Length": 266.75481331910015,
+          "Shape_Length": 0.002500308741043376
+        },
+        "geometry": {
+          "hasZ": true,
+          "hasM": true,
+          "paths": [
+            [
+              [
+                114.13473489300009,
+                22.285505142000034,
+                7.9539999999979045,
+                0
+              ],
+              [
+                114.1349709750001,
+                22.285452907000035,
+                7.589500000001863,
+                25.006419752025604
+              ],
+              [
+                114.13500565000004,
+                22.285611354000025,
+                6.970000000001164,
+                42.91178268227577
+              ],
+              [
+                114.13502661300004,
+                22.28570714400007,
+                6.942399999999907,
+                53.73652866342068
+              ],
+              [
+                114.13504822300001,
+                22.285806145000038,
+                6.754100000005565,
+                64.92304588418007
+              ],
+              [
+                114.13504823400001,
+                22.285806198000046,
+                6.754100000005565,
+                64.92906657009125
+              ],
+              [
+                114.1350982890001,
+                22.286035518000062,
+                5.499100000000908,
+                90.84075556914806
+              ],
+              [
+                114.13510594800005,
+                22.286033532000033,
+                5.884200000000419,
+                91.66004005753994
+              ],
+              [
+                114.13513951400012,
+                22.28602489700006,
+                5.874400000000605,
+                95.24870285770893
+              ],
+              [
+                114.13519915900008,
+                22.286009254000078,
+                6.21129999999539,
+                101.63454124443531
+              ],
+              [
+                114.13523771300004,
+                22.285999400000037,
+                6.199099999997998,
+                105.75467216022015
+              ],
+              [
+                114.13524136000001,
+                22.285998805000077,
+                6.1723000000056345,
+                106.13620816454888
+              ],
+              [
+                114.13525180200008,
+                22.285996126000043,
+                6.097999999998137,
+                107.25240056495666
+              ],
+              [
+                114.13525700600007,
+                22.28601989400005,
+                6.021500000002561,
+                109.93837845366001
+              ],
+              [
+                114.13531336000005,
+                22.28600806700007,
+                6.021500000002561,
+                109.93837845366001
+              ],
+              [
+                114.13531336000005,
+                22.28600806700007,
+                6.022100000001956,
+                115.89144898016453
+              ],
+              [
+                114.13531746100011,
+                22.286023930000056,
+                6.0160999999934575,
+                117.6981544068098
+              ],
+              [
+                114.13533800900007,
+                22.28610500600007,
+                5.95669999999518,
+                126.9222307418108
+              ],
+              [
+                114.13534096500007,
+                22.286114849000057,
+                5.738400000002002,
+                128.05395389363767
+              ],
+              [
+                114.13549388800004,
+                22.286079247000032,
+                5.71140000000014,
+                144.29821684405803
+              ],
+              [
+                114.13577577400008,
+                22.28601287500004,
+                5.494800000000396,
+                174.26175391657353
+              ],
+              [
+                114.13581676800004,
+                22.286178522000057,
+                5.4496000000071945,
+                193.08446310949324
+              ],
+              [
+                114.13583145900009,
+                22.28623546800003,
+                4.315400000006775,
+                199.56945455622673
+              ],
+              [
+                114.13610038800005,
+                22.28617275700003,
+                4.754899999999907,
+                228.13925407991408
+              ],
+              [
+                114.1361103480001,
+                22.286211098000024,
+                3.951600000000326,
+                232.50714464132787
+              ],
+              [
+                114.13611565600002,
+                22.286231529000077,
+                3.9073999999964144,
+                234.8347325750351
+              ],
+              [
+                114.13615290900009,
+                22.286374942000066,
+                3.9033999999955995,
+                251.17262319214345
+              ],
+              [
+                114.13623848000009,
+                22.286399327000026,
+                3.86699999999837,
+                260.39476613447664
+              ],
+              [
+                114.13629749400002,
+                22.286416143000054,
+                3.8445000000065193,
+                266.7548133191109
+              ],
+              [
+                114.13629749400002,
+                22.286416143000054,
+                3.8445000000065193,
+                266.7548133191109
+              ]
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "directions": [
+    {
+      "routeId": 1,
+      "routeName": "Hill Court - Whitty Street Children's Playground",
+      "hasZ": true,
+      "hasM": true,
+      "summary": {
+        "totalLength": 266.75481331910015,
+        "totalTime": 4.445913555318336,
+        "totalDriveTime": 4.445913555318336,
+        "envelope": {
+          "xmin": 114.13473489300009,
+          "ymin": 22.285452907000035,
+          "xmax": 114.13629749400002,
+          "ymax": 22.286416143000054,
+          "zmin": 3.8445000000065193,
+          "zmax": 7.9539999999979045,
+          "mmin": 0,
+          "mmax": 266.75481331910015,
+          "spatialReference": {
+            "wkid": 4326,
+            "latestWkid": 4326
+          }
+        }
+      },
+      "features": [
+        {
+          "attributes": {
+            "length": 0,
+            "time": 0,
+            "text": "Start at Hill Court",
+            "ETA": -2209161600000,
+            "arriveTimeUTC": -2209161600000,
+            "maneuverType": "esriDMTDepart"
+          },
+          "compressedGeometry": "+0+1+3+hu6ba+1vvvvuv+cfs9o0+0+0|+81fc1e+1vvvvvt+0|+1vvvvvv+0+0",
+          "strings": [
+            {
+              "string": "Hill Court",
+              "stringType": "esriDSTStreetName"
+            }
+          ]
+        },
+        {
+          "attributes": {
+            "length": 25.006419752018385,
+            "time": 0.41677366253363973,
+            "text": "Go forward on South Lane",
+            "ETA": -2209161600000,
+            "arriveTimeUTC": -2209161600000,
+            "maneuverType": "esriDMTStraight"
+          },
+          "compressedGeometry": "+0+1+3+hu6a3+1vvvrjr+cfs8sr+4aq-un|+81fc1e+1vvvvvt-2tr82o|+2hsohc+0+1vvvvur",
+          "strings": [
+            {
+              "string": "South Lane",
+              "stringType": "esriDSTStreetName"
+            },
+            {
+              "string": "Hill Road / Footway",
+              "stringType": "esriDSTCrossStreet"
+            }
+          ]
+        },
+        {
+          "attributes": {
+            "length": 28.73010891141261,
+            "time": 0.47883514852354364,
+            "text": "Turn left and go on Footway",
+            "ETA": -2209161600000,
+            "arriveTimeUTC": -2209161600000,
+            "maneuverType": "esriDMTTurnLeft"
+          },
+          "compressedGeometry": "+0+1+3+hu69q+1vvvuui+cfs7nr+kc+2t5+cb+1ob|+8dr2q1+1vvvvvp-575dvf-7eaga|+163ii0+tp1aja+lacvpc+cshlj4",
+          "strings": [
+            {
+              "string": "Footway",
+              "stringType": "esriDSTStreetName"
+            }
+          ]
+        },
+        {
+          "attributes": {
+            "length": 37.10422690571175,
+            "time": 0.6184037817618622,
+            "text": "Continue forward and go on Hill Road",
+            "ETA": -2209161600000,
+            "arriveTimeUTC": -2209161600000,
+            "maneuverType": "esriDMTStraight"
+          },
+          "compressedGeometry": "+0+1+3+hu69e+1vvvukf+cfsc4v+cn+1q7+0+1+te+46r|+96vuq7+1vvvvvr-1nhhe4+0-bi74tc|+mhe0q+15rfirm+7s6c2l+49ug+i85n2q",
+          "strings": [
+            {
+              "string": "Hill Road",
+              "stringType": "esriDSTStreetName"
+            }
+          ]
+        },
+        {
+          "attributes": {
+            "length": 0.8192844883976562,
+            "time": 0.013654741473294152,
+            "text": "Turn right and go on Hill Road",
+            "ETA": -2209161600000,
+            "arriveTimeUTC": -2209161600000,
+            "maneuverType": "esriDMTTurnRight"
+          },
+          "compressedGeometry": "+0+1+3+hu69d+1vvvvr2+cfsi5c+4g-16|+as1jtm+1rpusqr+46134s|+mavlk+1vdm714+i9our",
+          "strings": [
+            {
+              "string": "Hill Road",
+              "stringType": "esriDSTStreetName"
+            }
+          ]
+        },
+        {
+          "attributes": {
+            "length": 3.5886628001741343,
+            "time": 0.059811046669568935,
+            "text": "Continue forward and go on Hill Road Crossing",
+            "ETA": -2209161600000,
+            "arriveTimeUTC": -2209161600000,
+            "maneuverType": "esriDMTStraight"
+          },
+          "compressedGeometry": "+0+1+3+hu697+1vvvva5+cfsi00+jo-52|+as1jtm+1vvvvvn-3d4o8|+lg1ki+1tiqq01+2d55sk",
+          "strings": [
+            {
+              "string": "Hill Road Crossing",
+              "stringType": "esriDSTStreetName"
+            }
+          ]
+        },
+        {
+          "attributes": {
+            "length": 6.385838386717694,
+            "time": 0.10643063977862832,
+            "text": "Continue forward and go on Hill Road Traffic Island",
+            "ETA": -2209161600000,
+            "arriveTimeUTC": -2209161600000,
+            "maneuverType": "esriDMTStraight"
+          },
+          "compressedGeometry": "+0+1+3+hu68t+1vvvuq7+cfshjv+132-96|+a9n2ui+1sgtaov+3f2l6t|+k4q7q+1rva8vl+40lmub",
+          "strings": [
+            {
+              "string": "Hill Road Traffic Island",
+              "stringType": "esriDSTStreetName"
+            }
+          ]
+        },
+        {
+          "attributes": {
+            "length": 4.120130915798896,
+            "time": 0.06866884859664846,
+            "text": "Continue forward and go on Hill Road Crossing",
+            "ETA": -2209161600000,
+            "arriveTimeUTC": -2209161600000,
+            "maneuverType": "esriDMTStraight"
+          },
+          "compressedGeometry": "+0+1+3+hu68n+1vvvv7t+cfsh6j+ml-5p|+a9n2ui+1vvvvvs-40n4m|+jbmb4+1tg6o96+2fp7k3",
+          "strings": [
+            {
+              "string": "Hill Road Crossing",
+              "stringType": "esriDSTStreetName"
+            }
+          ]
+        },
+        {
+          "attributes": {
+            "length": 1.497728404724171,
+            "time": 0.024962140078736317,
+            "text": "Keep left and go on Hill Road",
+            "ETA": -2209161600000,
+            "arriveTimeUTC": -2209161600000,
+            "maneuverType": "esriDMTStraight"
+          },
+          "compressedGeometry": "+0+1+3+hu68l+1vvvvne+cfsgvd+24-b+65-1j|+aabrdo+1vvvvvq-8radi-ohfko|+j31dl+1v3cq7i+79jtq+l9hpa",
+          "strings": [
+            {
+              "string": "Hill Road",
+              "stringType": "esriDSTStreetName"
+            }
+          ]
+        },
+        {
+          "attributes": {
+            "length": 8.639048415207213,
+            "time": 0.14398414025345363,
+            "text": "Turn left and go on Queen's Road West",
+            "ETA": -2209161600000,
+            "arriveTimeUTC": -2209161600000,
+            "maneuverType": "esriDMTTurnLeft"
+          },
+          "compressedGeometry": "+0+1+3+hu68a+1vvvuof+cfsglq+147+71+0+0|+afr45a+1vvvvvs-pm4v6+6eb1|+hlfqi+1r7al6t+4olao2+0",
+          "strings": [
+            {
+              "string": "Queen's Road West",
+              "stringType": "esriDSTStreetName"
+            }
+          ]
+        },
+        {
+          "attributes": {
+            "length": 1.8067054266394962,
+            "time": 0.030111757110658166,
+            "text": "Turn left and go on Queen's Road West",
+            "ETA": -2209161600000,
+            "arriveTimeUTC": -2209161600000,
+            "maneuverType": "esriDMTTurnLeft"
+          },
+          "compressedGeometry": "+0+1+3+hu68a+1vvvvsm+cfsgsr+2d+9a|+ak2ike+1vvvvvq-219ej|+hcq1m+1v0hvuc+vdvv4",
+          "strings": [
+            {
+              "string": "Queen's Road West",
+              "stringType": "esriDSTStreetName"
+            }
+          ]
+        },
+        {
+          "attributes": {
+            "length": 9.224076335011276,
+            "time": 0.15373460558352114,
+            "text": "Continue forward and go on Queen's Road West Crossing",
+            "ETA": -2209161600000,
+            "arriveTimeUTC": -2209161600000,
+            "maneuverType": "esriDMTStraight"
+          },
+          "compressedGeometry": "+0+1+3+hu686+1vvvvgq+cfsh3c+c3+1fm|+akdduc+1vvvvvp-k727o|+g4b40+1rb55a5+4kqqi4",
+          "strings": [
+            {
+              "string": "Queen's Road West Crossing",
+              "stringType": "esriDSTStreetName"
+            }
+          ]
+        },
+        {
+          "attributes": {
+            "length": 1.1317231518229676,
+            "time": 0.01886205253038309,
+            "text": "Continue forward and go on Queen's Road West",
+            "ETA": -2209161600000,
+            "arriveTimeUTC": -2209161600000,
+            "maneuverType": "esriDMTStraight"
+          },
+          "compressedGeometry": "+0+1+3+hu686+1vvvvst+cfsij2+1n+5p|+anq22e+1vvvvvs-2b1o0p|+fvp33+1vdspkj+i36as",
+          "strings": [
+            {
+              "string": "Queen's Road West",
+              "stringType": "esriDSTStreetName"
+            }
+          ]
+        },
+        {
+          "attributes": {
+            "length": 46.2078000229279,
+            "time": 0.7701300003821321,
+            "text": "Turn right and go on Queen's Road West",
+            "ETA": -2209161600000,
+            "arriveTimeUTC": -2209161600000,
+            "maneuverType": "esriDMTTurnRight"
+          },
+          "compressedGeometry": "+0+1+3+hu65u+1vvvntr+cfsh6m+2pt-kt+55o-171|+b4sjbh+1vvvvvp-9kbcs-2d9mfu|+bo2fp+1f0u8dr+5uteam+b0493r",
+          "strings": [
+            {
+              "string": "Queen's Road West",
+              "stringType": "esriDSTStreetName"
+            }
+          ]
+        },
+        {
+          "attributes": {
+            "length": 18.8227091929341,
+            "time": 0.31371181988223507,
+            "text": "Turn left and go on Lane between Sang Cheong Building and Wing Wah Mansion Block Z",
+            "ETA": -2209161600000,
+            "arriveTimeUTC": -2209161600000,
+            "maneuverType": "esriDMTTurnLeft"
+          },
+          "compressedGeometry": "+0+1+3+hu65n+1vvvv4h+cfsf5s+o3+31c|+bkmt6j+1vvvvvr-gr32p|+ajda6+1pob8cc+67kne0",
+          "strings": [
+            {
+              "string": "Lane between Sang Cheong Building and Wing Wah Mansion Block Z",
+              "stringType": "esriDSTStreetName"
+            }
+          ]
+        },
+        {
+          "attributes": {
+            "length": 6.484991446716606,
+            "time": 0.10808319077860995,
+            "text": "Continue forward and go on Lane between Wing Wah Mansion Block Z and",
+            "ETA": -2209161600000,
+            "arriveTimeUTC": -2209161600000,
+            "maneuverType": "esriDMTStraight"
+          },
+          "compressedGeometry": "+0+1+3+hu65l+1vvvvlg+cfsi5s+8k+11f|+bnpqoq+1vvvvvr-da7mgt|+a8cc6+1tted2e+22hioa",
+          "strings": [
+            {
+              "string": "Lane between Wing Wah Mansion Block Z and",
+              "stringType": "esriDSTStreetName"
+            }
+          ]
+        },
+        {
+          "attributes": {
+            "length": 28.569799523694797,
+            "time": 0.47616332539491335,
+            "text": "Turn right and go on Footway",
+            "ETA": -2209161600000,
+            "arriveTimeUTC": -2209161600000,
+            "maneuverType": "esriDMTTurnRight"
+          },
+          "compressedGeometry": "+0+1+3+hu649+1vvvr16+cfsi8n+4u4-14s|+demqmi+1q2me6q+5t9hp4|+8v8de+1nvgu7b+80f1j1",
+          "strings": [
+            {
+              "string": "Footway",
+              "stringType": "esriDSTStreetName"
+            }
+          ]
+        },
+        {
+          "attributes": {
+            "length": 4.367890561423877,
+            "time": 0.07279817602373129,
+            "text": "Turn left and go on Footway",
+            "ETA": -2209161600000,
+            "arriveTimeUTC": -2209161600000,
+            "maneuverType": "esriDMTTurnLeft"
+          },
+          "compressedGeometry": "+0+1+3+hu647+1vvvvo6+cfsh2e+5r+mi|+demqmi+1vvvvvu-apvo11|+8prnc+1upgqij+16f568",
+          "strings": [
+            {
+              "string": "Footway",
+              "stringType": "esriDSTStreetName"
+            }
+          ]
+        },
+        {
+          "attributes": {
+            "length": 18.665478550821717,
+            "time": 0.311091309180362,
+            "text": "Take the stairs",
+            "ETA": -2209161600000,
+            "arriveTimeUTC": -2209161600000,
+            "maneuverType": ""
+          },
+          "compressedGeometry": "+0+1+3+hu640+1vvvv52+cfshk4+34+c0+lt+2ka|+g68lin+1vvvvvs-mt1bl-22aqq|+84te7+1r7ppep+iva23+456s9s"
+        },
+        {
+          "attributes": {
+            "length": 15.582190126944909,
+            "time": 0.25970316878241473,
+            "text": "Turn right and go on Lane beside",
+            "ETA": -2209161600000,
+            "arriveTimeUTC": -2209161600000,
+            "maneuverType": "esriDMTTurnRight"
+          },
+          "compressedGeometry": "+0+1+3+hu638+1vvvt8g+cfsk3n+1ia+eb+12m+9t|+gcleso+1vvvvvu-j34br-bpod9|+7lln2+1s8bp0c+26pm1u+1gqgoh",
+          "strings": [
+            {
+              "string": "Lane beside",
+              "stringType": "esriDSTStreetName"
+            }
+          ]
+        },
+        {
+          "attributes": {
+            "length": 0,
+            "time": 0,
+            "text": "Continue forward and go on Lane between   and",
+            "ETA": -2209161600000,
+            "arriveTimeUTC": -2209161600000,
+            "maneuverType": "esriDMTStraight"
+          },
+          "compressedGeometry": "+0+1+3+hu638+1vvvvtg+cfskrv+0+0|+gkmm2k+1vvvvvu+0|+7lln2+1vvvvqr+0",
+          "strings": [
+            {
+              "string": "Lane between   and",
+              "stringType": "esriDSTStreetName"
+            }
+          ]
+        },
+        {
+          "attributes": {
+            "length": 0,
+            "time": 0,
+            "text": "Finish at Whitty Street Children's Playground",
+            "ETA": -2209161600000,
+            "arriveTimeUTC": -2209161600000,
+            "maneuverType": "esriDMTStop"
+          },
+          "compressedGeometry": "+0+1+3+hu638+1vvvvtg+cfskrv+0+0|+gkmm2k+1vvvvvu+0|+7lln2+1vvvvqr+0",
+          "strings": [
+            {
+              "string": "Whitty Street Children's Playground",
+              "stringType": "esriDSTStreetName"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

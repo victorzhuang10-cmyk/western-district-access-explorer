@@ -1,0 +1,876 @@
+{
+  "messages": [],
+  "checksum": "JwcBAMUMAQA.",
+  "routes": {
+    "hasZ": true,
+    "hasM": true,
+    "fieldAliases": {
+      "ObjectID": "ObjectID",
+      "Name": "Name",
+      "FirstStopID": "FirstStopID",
+      "LastStopID": "LastStopID",
+      "StopCount": "StopCount",
+      "StartTime": "StartTime",
+      "EndTime": "EndTime",
+      "StartTimeUTC": "StartTimeUTC",
+      "EndTimeUTC": "EndTimeUTC",
+      "TotalWait_Time": "TotalWait_Time",
+      "TotalViolation_Time": "TotalViolation_Time",
+      "Total_Time": "Total_Time",
+      "Total_Length": "Total_Length",
+      "Shape_Length": "Shape_Length"
+    },
+    "geometryType": "esriGeometryPolyline",
+    "spatialReference": {
+      "wkid": 4326,
+      "latestWkid": 4326
+    },
+    "features": [
+      {
+        "attributes": {
+          "ObjectID": 1,
+          "Name": "Hill Court - Sai On Lane Children's Playground",
+          "FirstStopID": 1,
+          "LastStopID": 2,
+          "StopCount": 2,
+          "StartTime": null,
+          "EndTime": null,
+          "StartTimeUTC": null,
+          "EndTimeUTC": null,
+          "TotalWait_Time": null,
+          "TotalViolation_Time": null,
+          "Total_Time": 7.793039086122519,
+          "Total_Length": 467.58234516735115,
+          "Shape_Length": 0.004521726749209293
+        },
+        "geometry": {
+          "hasZ": true,
+          "hasM": true,
+          "paths": [
+            [
+              [
+                114.13473489300009,
+                22.285505142000034,
+                7.9539999999979045,
+                0
+              ],
+              [
+                114.1349709750001,
+                22.285452907000035,
+                7.589500000001863,
+                25.006419752025604
+              ],
+              [
+                114.13500565000004,
+                22.285611354000025,
+                6.970000000001164,
+                42.91178268227577
+              ],
+              [
+                114.13502661300004,
+                22.28570714400007,
+                6.942399999999907,
+                53.73652866342068
+              ],
+              [
+                114.13504822300001,
+                22.285806145000038,
+                6.754100000005565,
+                64.92304588418007
+              ],
+              [
+                114.13504823400001,
+                22.285806198000046,
+                6.754100000005565,
+                64.92906657009125
+              ],
+              [
+                114.1350982890001,
+                22.286035518000062,
+                5.499100000000908,
+                90.84075556914806
+              ],
+              [
+                114.13510594800005,
+                22.286033532000033,
+                5.884200000000419,
+                91.66004005753994
+              ],
+              [
+                114.13513951400012,
+                22.28602489700006,
+                5.874400000000605,
+                95.24870285770893
+              ],
+              [
+                114.13519915900008,
+                22.286009254000078,
+                6.21129999999539,
+                101.63454124443531
+              ],
+              [
+                114.13523771300004,
+                22.285999400000037,
+                6.199099999997998,
+                105.75467216022015
+              ],
+              [
+                114.13524136000001,
+                22.285998805000077,
+                6.1723000000056345,
+                106.13620816454888
+              ],
+              [
+                114.13525180200008,
+                22.285996126000043,
+                6.097999999998137,
+                107.25240056495666
+              ],
+              [
+                114.13525700600007,
+                22.28601989400005,
+                6.021500000002561,
+                109.93837845366001
+              ],
+              [
+                114.13531336000005,
+                22.28600806700007,
+                6.021500000002561,
+                109.93837845366001
+              ],
+              [
+                114.13531336000005,
+                22.28600806700007,
+                6.022100000001956,
+                115.89144898016453
+              ],
+              [
+                114.13531746100011,
+                22.286023930000056,
+                6.0160999999934575,
+                117.6981544068098
+              ],
+              [
+                114.13533800900007,
+                22.28610500600007,
+                5.95669999999518,
+                126.9222307418108
+              ],
+              [
+                114.13534096500007,
+                22.286114849000057,
+                5.738400000002002,
+                128.05395389363767
+              ],
+              [
+                114.13549388800004,
+                22.286079247000032,
+                5.71140000000014,
+                144.29821684405803
+              ],
+              [
+                114.13577577400008,
+                22.28601287500004,
+                5.494800000000396,
+                174.26175391657353
+              ],
+              [
+                114.13581676800004,
+                22.286178522000057,
+                5.4496000000071945,
+                193.08446310949324
+              ],
+              [
+                114.13583145900009,
+                22.28623546800003,
+                4.315400000006775,
+                199.56945455622673
+              ],
+              [
+                114.13588443600008,
+                22.28644081300007,
+                3.832399999999325,
+                222.95390939948558
+              ],
+              [
+                114.13593220500002,
+                22.28662708400003,
+                3.781700000006822,
+                244.1593640492916
+              ],
+              [
+                114.13594508400001,
+                22.286623939000037,
+                3.781700000006822,
+                244.1593640492916
+              ],
+              [
+                114.13594508400001,
+                22.286623939000037,
+                3.782099999996717,
+                245.53143017139436
+              ],
+              [
+                114.1359944190001,
+                22.286611893000043,
+                3.7783999999955995,
+                250.78745849564075
+              ],
+              [
+                114.1360154140001,
+                22.286606766000034,
+                3.7749000000039814,
+                253.02416665227412
+              ],
+              [
+                114.13604437600009,
+                22.286599694000074,
+                3.7749000000039814,
+                253.02416665227412
+              ],
+              [
+                114.13604437600009,
+                22.286599694000074,
+                3.774600000004284,
+                253.02416665227412
+              ],
+              [
+                114.13609793400008,
+                22.28661477000003,
+                3.7630000000062864,
+                261.8758346254587
+              ],
+              [
+                114.13611246200003,
+                22.286618859000043,
+                3.764100000000326,
+                263.4398294549704
+              ],
+              [
+                114.13620525300007,
+                22.286644977000037,
+                3.8052000000025146,
+                273.42975384545326
+              ],
+              [
+                114.13621768700011,
+                22.28664847700003,
+                3.806299999996554,
+                274.7683231807709
+              ],
+              [
+                114.13631002000011,
+                22.286674466000022,
+                3.812900000004447,
+                284.70886409728524
+              ],
+              [
+                114.13632428900007,
+                22.28667848300006,
+                3.783400000000256,
+                286.2450830828428
+              ],
+              [
+                114.1364215640001,
+                22.286705864000055,
+                3.7388999999966472,
+                296.71764776833055
+              ],
+              [
+                114.13643451500002,
+                22.286709509000048,
+                3.657999999995809,
+                298.111989165616
+              ],
+              [
+                114.13648520100003,
+                22.28671686200005,
+                3.756200000003446,
+                303.39823030245304
+              ],
+              [
+                114.13649688100008,
+                22.286718791000055,
+                3.782900000005611,
+                304.62063298916814
+              ],
+              [
+                114.13655484600008,
+                22.286725516000047,
+                3.750499999994645,
+                310.6401261621475
+              ],
+              [
+                114.13656376400002,
+                22.28672702800003,
+                3.7660000000032596,
+                311.574272475028
+              ],
+              [
+                114.13657702900002,
+                22.28673072600003,
+                3.7789000000047963,
+                313.0012145858526
+              ],
+              [
+                114.13659418200007,
+                22.28673550700006,
+                3.7954999999928987,
+                314.846394230032
+              ],
+              [
+                114.1368468710001,
+                22.28681047200007,
+                3.7973000000056345,
+                342.1768152809858
+              ],
+              [
+                114.13699922600006,
+                22.286855670000023,
+                3.7991999999940163,
+                358.65529855127335
+              ],
+              [
+                114.13701564000007,
+                22.286860540000077,
+                3.7991999999940163,
+                360.4306593634367
+              ],
+              [
+                114.13710503400011,
+                22.286887060000026,
+                3.856499999994412,
+                370.0993395331383
+              ],
+              [
+                114.13717052600009,
+                22.286906489000046,
+                3.856499999994412,
+                370.0993395331383
+              ],
+              [
+                114.13717052600009,
+                22.286906489000046,
+                3.85559999999532,
+                370.0993395331383
+              ],
+              [
+                114.13744906200009,
+                22.286983624000072,
+                3.9888000000064494,
+                407.1296017776966
+              ],
+              [
+                114.13747475600007,
+                22.286990739000032,
+                4.019499999994878,
+                409.892120957613
+              ],
+              [
+                114.13751352000008,
+                22.287001473000032,
+                4.065400000006775,
+                414.05973913452624
+              ],
+              [
+                114.13753431600003,
+                22.287007233000054,
+                4.068799999993644,
+                416.2956645039797
+              ],
+              [
+                114.13755557600007,
+                22.28701312000004,
+                4.044999999998254,
+                418.581452511692
+              ],
+              [
+                114.13760672600006,
+                22.286837443000024,
+                4.29309999999532,
+                438.73609439694883
+              ],
+              [
+                114.13761538000006,
+                22.286807719000024,
+                4.39770000000135,
+                442.1461868244648
+              ],
+              [
+                114.13767197900006,
+                22.286794687000054,
+                4.320000000006985,
+                448.1544884063482
+              ],
+              [
+                114.13774487700005,
+                22.28681268400004,
+                4.232999999992899,
+                453.0676814661741
+              ],
+              [
+                114.13775033800005,
+                22.286792078000076,
+                4.232999999992899,
+                454.46255319900513
+              ],
+              [
+                114.13792555400005,
+                22.28683901100004,
+                4.232999999992899,
+                466.3317402011156
+              ],
+              [
+                114.13791977200003,
+                22.28685722800003,
+                4.232999999992899,
+                467.58234516735075
+              ]
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "directions": [
+    {
+      "routeId": 1,
+      "routeName": "Hill Court - Sai On Lane Children's Playground",
+      "hasZ": true,
+      "hasM": true,
+      "summary": {
+        "totalLength": 467.58234516735115,
+        "totalTime": 7.793039086122519,
+        "totalDriveTime": 7.793039086122519,
+        "envelope": {
+          "xmin": 114.13473489300009,
+          "ymin": 22.285452907000035,
+          "xmax": 114.13792555400005,
+          "ymax": 22.28701312000004,
+          "zmin": 3.657999999995809,
+          "zmax": 7.9539999999979045,
+          "mmin": 0,
+          "mmax": 467.58234516735115,
+          "spatialReference": {
+            "wkid": 4326,
+            "latestWkid": 4326
+          }
+        }
+      },
+      "features": [
+        {
+          "attributes": {
+            "length": 0,
+            "time": 0,
+            "text": "Start at Hill Court",
+            "ETA": -2209161600000,
+            "arriveTimeUTC": -2209161600000,
+            "maneuverType": "esriDMTDepart"
+          },
+          "compressedGeometry": "+0+1+3+hu6ba+1vvvvuv+cfs9o0+0+0|+81fc1e+1vvvvvt+0|+1vvvvvv+0+0",
+          "strings": [
+            {
+              "string": "Hill Court",
+              "stringType": "esriDSTStreetName"
+            }
+          ]
+        },
+        {
+          "attributes": {
+            "length": 25.006419752018385,
+            "time": 0.41677366253363973,
+            "text": "Go forward on South Lane",
+            "ETA": -2209161600000,
+            "arriveTimeUTC": -2209161600000,
+            "maneuverType": "esriDMTStraight"
+          },
+          "compressedGeometry": "+0+1+3+hu6a3+1vvvrjr+cfs8sr+4aq-un|+81fc1e+1vvvvvt-2tr82o|+2hsohc+0+1vvvvur",
+          "strings": [
+            {
+              "string": "South Lane",
+              "stringType": "esriDSTStreetName"
+            },
+            {
+              "string": "Hill Road / Footway",
+              "stringType": "esriDSTCrossStreet"
+            }
+          ]
+        },
+        {
+          "attributes": {
+            "length": 28.73010891141261,
+            "time": 0.47883514852354364,
+            "text": "Turn left and go on Footway",
+            "ETA": -2209161600000,
+            "arriveTimeUTC": -2209161600000,
+            "maneuverType": "esriDMTTurnLeft"
+          },
+          "compressedGeometry": "+0+1+3+hu69q+1vvvuui+cfs7nr+kc+2t5+cb+1ob|+8dr2q1+1vvvvvp-575dvf-7eaga|+163ii0+tp1aja+lacvpc+cshlj4",
+          "strings": [
+            {
+              "string": "Footway",
+              "stringType": "esriDSTStreetName"
+            }
+          ]
+        },
+        {
+          "attributes": {
+            "length": 37.10422690571175,
+            "time": 0.6184037817618622,
+            "text": "Continue forward and go on Hill Road",
+            "ETA": -2209161600000,
+            "arriveTimeUTC": -2209161600000,
+            "maneuverType": "esriDMTStraight"
+          },
+          "compressedGeometry": "+0+1+3+hu69e+1vvvukf+cfsc4v+cn+1q7+0+1+te+46r|+96vuq7+1vvvvvr-1nhhe4+0-bi74tc|+mhe0q+15rfirm+7s6c2l+49ug+i85n2q",
+          "strings": [
+            {
+              "string": "Hill Road",
+              "stringType": "esriDSTStreetName"
+            }
+          ]
+        },
+        {
+          "attributes": {
+            "length": 0.8192844883976562,
+            "time": 0.013654741473294152,
+            "text": "Turn right and go on Hill Road",
+            "ETA": -2209161600000,
+            "arriveTimeUTC": -2209161600000,
+            "maneuverType": "esriDMTTurnRight"
+          },
+          "compressedGeometry": "+0+1+3+hu69d+1vvvvr2+cfsi5c+4g-16|+as1jtm+1rpusqr+46134s|+mavlk+1vdm714+i9our",
+          "strings": [
+            {
+              "string": "Hill Road",
+              "stringType": "esriDSTStreetName"
+            }
+          ]
+        },
+        {
+          "attributes": {
+            "length": 3.5886628001741343,
+            "time": 0.059811046669568935,
+            "text": "Continue forward and go on Hill Road Crossing",
+            "ETA": -2209161600000,
+            "arriveTimeUTC": -2209161600000,
+            "maneuverType": "esriDMTStraight"
+          },
+          "compressedGeometry": "+0+1+3+hu697+1vvvva5+cfsi00+jo-52|+as1jtm+1vvvvvn-3d4o8|+lg1ki+1tiqq01+2d55sk",
+          "strings": [
+            {
+              "string": "Hill Road Crossing",
+              "stringType": "esriDSTStreetName"
+            }
+          ]
+        },
+        {
+          "attributes": {
+            "length": 6.385838386717694,
+            "time": 0.10643063977862832,
+            "text": "Continue forward and go on Hill Road Traffic Island",
+            "ETA": -2209161600000,
+            "arriveTimeUTC": -2209161600000,
+            "maneuverType": "esriDMTStraight"
+          },
+          "compressedGeometry": "+0+1+3+hu68t+1vvvuq7+cfshjv+132-96|+a9n2ui+1sgtaov+3f2l6t|+k4q7q+1rva8vl+40lmub",
+          "strings": [
+            {
+              "string": "Hill Road Traffic Island",
+              "stringType": "esriDSTStreetName"
+            }
+          ]
+        },
+        {
+          "attributes": {
+            "length": 4.120130915798896,
+            "time": 0.06866884859664846,
+            "text": "Continue forward and go on Hill Road Crossing",
+            "ETA": -2209161600000,
+            "arriveTimeUTC": -2209161600000,
+            "maneuverType": "esriDMTStraight"
+          },
+          "compressedGeometry": "+0+1+3+hu68n+1vvvv7t+cfsh6j+ml-5p|+a9n2ui+1vvvvvs-40n4m|+jbmb4+1tg6o96+2fp7k3",
+          "strings": [
+            {
+              "string": "Hill Road Crossing",
+              "stringType": "esriDSTStreetName"
+            }
+          ]
+        },
+        {
+          "attributes": {
+            "length": 1.497728404724171,
+            "time": 0.024962140078736317,
+            "text": "Keep left and go on Hill Road",
+            "ETA": -2209161600000,
+            "arriveTimeUTC": -2209161600000,
+            "maneuverType": "esriDMTStraight"
+          },
+          "compressedGeometry": "+0+1+3+hu68l+1vvvvne+cfsgvd+24-b+65-1j|+aabrdo+1vvvvvq-8radi-ohfko|+j31dl+1v3cq7i+79jtq+l9hpa",
+          "strings": [
+            {
+              "string": "Hill Road",
+              "stringType": "esriDSTStreetName"
+            }
+          ]
+        },
+        {
+          "attributes": {
+            "length": 8.639048415207213,
+            "time": 0.14398414025345363,
+            "text": "Turn left and go on Queen's Road West",
+            "ETA": -2209161600000,
+            "arriveTimeUTC": -2209161600000,
+            "maneuverType": "esriDMTTurnLeft"
+          },
+          "compressedGeometry": "+0+1+3+hu68a+1vvvuof+cfsglq+147+71+0+0|+afr45a+1vvvvvs-pm4v6+6eb1|+hlfqi+1r7al6t+4olao2+0",
+          "strings": [
+            {
+              "string": "Queen's Road West",
+              "stringType": "esriDSTStreetName"
+            }
+          ]
+        },
+        {
+          "attributes": {
+            "length": 1.8067054266394962,
+            "time": 0.030111757110658166,
+            "text": "Turn left and go on Queen's Road West",
+            "ETA": -2209161600000,
+            "arriveTimeUTC": -2209161600000,
+            "maneuverType": "esriDMTTurnLeft"
+          },
+          "compressedGeometry": "+0+1+3+hu68a+1vvvvsm+cfsgsr+2d+9a|+ak2ike+1vvvvvq-219ej|+hcq1m+1v0hvuc+vdvv4",
+          "strings": [
+            {
+              "string": "Queen's Road West",
+              "stringType": "esriDSTStreetName"
+            }
+          ]
+        },
+        {
+          "attributes": {
+            "length": 9.224076335011276,
+            "time": 0.15373460558352114,
+            "text": "Continue forward and go on Queen's Road West Crossing",
+            "ETA": -2209161600000,
+            "arriveTimeUTC": -2209161600000,
+            "maneuverType": "esriDMTStraight"
+          },
+          "compressedGeometry": "+0+1+3+hu686+1vvvvgq+cfsh3c+c3+1fm|+akdduc+1vvvvvp-k727o|+g4b40+1rb55a5+4kqqi4",
+          "strings": [
+            {
+              "string": "Queen's Road West Crossing",
+              "stringType": "esriDSTStreetName"
+            }
+          ]
+        },
+        {
+          "attributes": {
+            "length": 1.1317231518229676,
+            "time": 0.01886205253038309,
+            "text": "Continue forward and go on Queen's Road West",
+            "ETA": -2209161600000,
+            "arriveTimeUTC": -2209161600000,
+            "maneuverType": "esriDMTStraight"
+          },
+          "compressedGeometry": "+0+1+3+hu686+1vvvvst+cfsij2+1n+5p|+anq22e+1vvvvvs-2b1o0p|+fvp33+1vdspkj+i36as",
+          "strings": [
+            {
+              "string": "Queen's Road West",
+              "stringType": "esriDSTStreetName"
+            }
+          ]
+        },
+        {
+          "attributes": {
+            "length": 46.2078000229279,
+            "time": 0.7701300003821321,
+            "text": "Turn right and go on Queen's Road West",
+            "ETA": -2209161600000,
+            "arriveTimeUTC": -2209161600000,
+            "maneuverType": "esriDMTTurnRight"
+          },
+          "compressedGeometry": "+0+1+3+hu65u+1vvvntr+cfsh6m+2pt-kt+55o-171|+b4sjbh+1vvvvvp-9kbcs-2d9mfu|+bo2fp+1f0u8dr+5uteam+b0493r",
+          "strings": [
+            {
+              "string": "Queen's Road West",
+              "stringType": "esriDSTStreetName"
+            }
+          ]
+        },
+        {
+          "attributes": {
+            "length": 18.8227091929341,
+            "time": 0.31371181988223507,
+            "text": "Turn left and go on Lane between Sang Cheong Building and Wing Wah Mansion Block Z",
+            "ETA": -2209161600000,
+            "arriveTimeUTC": -2209161600000,
+            "maneuverType": "esriDMTTurnLeft"
+          },
+          "compressedGeometry": "+0+1+3+hu65n+1vvvv4h+cfsf5s+o3+31c|+bkmt6j+1vvvvvr-gr32p|+ajda6+1pob8cc+67kne0",
+          "strings": [
+            {
+              "string": "Lane between Sang Cheong Building and Wing Wah Mansion Block Z",
+              "stringType": "esriDSTStreetName"
+            }
+          ]
+        },
+        {
+          "attributes": {
+            "length": 6.484991446716606,
+            "time": 0.10808319077860995,
+            "text": "Continue forward and go on Lane between Wing Wah Mansion Block Z and",
+            "ETA": -2209161600000,
+            "arriveTimeUTC": -2209161600000,
+            "maneuverType": "esriDMTStraight"
+          },
+          "compressedGeometry": "+0+1+3+hu65l+1vvvvlg+cfsi5s+8k+11f|+bnpqoq+1vvvvvr-da7mgt|+a8cc6+1tted2e+22hioa",
+          "strings": [
+            {
+              "string": "Lane between Wing Wah Mansion Block Z and",
+              "stringType": "esriDSTStreetName"
+            }
+          ]
+        },
+        {
+          "attributes": {
+            "length": 23.384454843262574,
+            "time": 0.3897409140543764,
+            "text": "Continue forward and go on Lane between Kam Ling Court and",
+            "ETA": -2209161600000,
+            "arriveTimeUTC": -2209161600000,
+            "maneuverType": "esriDMTStraight"
+          },
+          "compressedGeometry": "+0+1+3+hu65c+1vvvuu1+cfsj13+v5+3on|+eqiha6+1vvvvvs-75735p|+95u6q+1p968or+6mpn54",
+          "strings": [
+            {
+              "string": "Lane between Kam Ling Court and",
+              "stringType": "esriDSTStreetName"
+            }
+          ]
+        },
+        {
+          "attributes": {
+            "length": 21.205454649823338,
+            "time": 0.35342424416372253,
+            "text": "Continue forward and go on Lane between   and Pacific Plaza",
+            "ETA": -2209161600000,
+            "arriveTimeUTC": -2209161600000,
+            "maneuverType": "esriDMTStraight"
+          },
+          "compressedGeometry": "+0+1+3+hu654+1vvvv0l+cfsmk8+s2+3dh|+gmcgbm+1vvvvvu-r2vrr|+8cd8p+1qe449t+5hrrf0",
+          "strings": [
+            {
+              "string": "Lane between   and Pacific Plaza",
+              "stringType": "esriDSTStreetName"
+            }
+          ]
+        },
+        {
+          "attributes": {
+            "length": 60.46126893987187,
+            "time": 1.0076878156645313,
+            "text": "Turn right and go on Des Voeux Road West",
+            "ETA": -2209161600000,
+            "arriveTimeUTC": -2209161600000,
+            "maneuverType": "esriDMTTurnRight"
+          },
+          "compressedGeometry": "+0+1+3+hu627+1vvvloj+cfsnv5+0+0+t0-73+tc-75+0+0+vg+8r+8h+2d+1mi+fc+7a+22+1m9+f9+8d+2b+1p6+g3+7k+25+tp+4a+6s+15|+gp3uub+1vf7ngu+6s07-1vj1p-1s51m-5504-67c5i+it0h+m2djl+it0h+3he35-fr1e3-nsrla-1beg6m+1knrev+eatcp|+6n4f2+1j9gbvk+0+165jam+g7rqm+0+19qchg+bb1em+28epgm+9mn1g+283b89+b4ih2+2burck+a3kbl+16g01k+8sofn",
+          "strings": [
+            {
+              "string": "Des Voeux Road West",
+              "stringType": "esriDSTStreetName"
+            }
+          ]
+        },
+        {
+          "attributes": {
+            "length": 6.019493172984653,
+            "time": 0.100324886216411,
+            "text": "Continue forward and go on Whitty Street Crossing",
+            "ETA": -2209161600000,
+            "arriveTimeUTC": -2209161600000,
+            "maneuverType": "esriDMTStraight"
+          },
+          "compressedGeometry": "+0+1+3+hu61u+1vvvusu+cfspgl+123+3u|+gtc8pj+1vvvvvs-hh9ps|+6iv23+1uoa1qc+17ltvo",
+          "strings": [
+            {
+              "string": "Whitty Street Crossing",
+              "stringType": "esriDSTStreetName"
+            }
+          ]
+        },
+        {
+          "attributes": {
+            "length": 107.94132634952507,
+            "time": 1.7990221058254177,
+            "text": "Continue forward and go on Des Voeux Road West",
+            "ETA": -2209161600000,
+            "arriveTimeUTC": -2209161600000,
+            "maneuverType": "esriDMTStraight"
+          },
+          "compressedGeometry": "+0+1+3+hu5sp+1vvvdig+cfsm1m+58+t+7p+25+a3+2q+4ki+1c3+2pj+qi+9l+2s+2r2+r0+0+0+53p+1db+f3+46+mp+6a+c8+3d+cg+3e|+fnauna+1qvp4u6+7pl1l+6fouh+8bc0h+svob+uj9n+0+sqtn4-efs6+231e9r+feff9+n39st+1moe0-bvb1v|+4si4g+1ffrumt+4t3a0+7f5o0+9l8u9+4f1t9n+2m85o6+99bsd+1ijgvn+0+4srrcb+ef204+lqjic+bmpf1+bv4r0",
+          "strings": [
+            {
+              "string": "Des Voeux Road West",
+              "stringType": "esriDSTStreetName"
+            }
+          ]
+        },
+        {
+          "attributes": {
+            "length": 23.564734312791018,
+            "time": 0.3927455718798498,
+            "text": "Turn right and go on Sai On Lane",
+            "ETA": -2209161600000,
+            "arriveTimeUTC": -2209161600000,
+            "maneuverType": "esriDMTTurnRight"
+          },
+          "compressedGeometry": "+0+1+3+hu5sf+1vvvur7+cfsr3r+u3-37a+53-hf|+ehmana+1qrnu8r+3jh8js+1gmp32|+4k73p+1sir59a+2tbbrg+fpeen",
+          "strings": [
+            {
+              "string": "Sai On Lane",
+              "stringType": "esriDSTStreetName"
+            }
+          ]
+        },
+        {
+          "attributes": {
+            "length": 25.436158342877775,
+            "time": 0.42393597238129566,
+            "text": "Turn left and go on Sai On Lane",
+            "ETA": -2209161600000,
+            "arriveTimeUTC": -2209161600000,
+            "maneuverType": "esriDMTTurnLeft"
+          },
+          "compressedGeometry": "+0+1+3+hu5qs+1vvvq8g+cfsm7h+118-7l+1as+aj+37-c4+370+rj-3c+an|+ehmana+1vvvvvp-145t5a-18gg38+0+0+0|+4c532+1sgiruq+i798b+ni2nv+6m2pj+1otmhj+5vu7r",
+          "strings": [
+            {
+              "string": "Sai On Lane",
+              "stringType": "esriDSTStreetName"
+            }
+          ]
+        },
+        {
+          "attributes": {
+            "length": 0,
+            "time": 0,
+            "text": "Finish at Sai On Lane Children's Playground, on the left",
+            "ETA": -2209161600000,
+            "arriveTimeUTC": -2209161600000,
+            "maneuverType": "esriDMTStop"
+          },
+          "compressedGeometry": "+0+1+3+hu5qt+1vvvvv1+cfsn5b+0+0|+f3q57s+1vvvvvv+0|+4c532+1vvvvi5+0",
+          "strings": [
+            {
+              "string": "Sai On Lane Children's Playground",
+              "stringType": "esriDSTStreetName"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

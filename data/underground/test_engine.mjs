@@ -21,4 +21,8 @@ r=await BufferNetwork.calculate({...base,avoidStairs:true,budget:139});assert.eq
 r=await BufferNetwork.calculate({...base,avoidStairs:true,routeGrade:3});assert.equal(r.places[0].route_exists,true);assert.ok(Math.abs(r.places[0].duration_s-140)<.001);
 // A group must choose a reached contact, even when its first vertex is unreachable.
 r=await BufferNetwork.calculate({...base,avoidStairs:true,places:[{...place,target_coordinates:[data.toWorld([500,500,0]),place.coordinates]}]});assert.equal(r.places[0].route_exists,true);
+// An origin inside a link must not count overlapping seed/endpoint intervals twice.
+const middle=data.toWorld([5,0,0]);
+r=await BufferNetwork.calculate({...base,origin:middle,places:[],avoidStairs:true,includeUnderground:false,useLifts:false,budget:100});assert.ok(Math.abs(r.meta.reachable_length_m-10)<1e-5);
+r=await BufferNetwork.calculate({...base,origin:middle,places:[],avoidStairs:true,includeUnderground:false,useLifts:false,budget:2});assert.ok(Math.abs(r.meta.reachable_length_m-2*(2-r.meta.snap_gap_m))<1e-5);
 console.log('Passed: paid exclusion, coded-stair exclusion, underground toggle, lift toggle, continuous-ride wait, vertical lift grade, walking/time units, budget cutoff and grouped promenade contacts.');

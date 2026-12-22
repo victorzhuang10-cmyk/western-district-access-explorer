@@ -3,7 +3,7 @@ from pathlib import Path
 import json,hashlib,zipfile,shutil
 R=Path(__file__).resolve().parents[2]
 study=R/'static/route-study'
-for source,name in [(R/'reproducibility/AI_PROMPT_LOG.md','AI_PROMPT_LOG.md'),(R/'data/underground/design-brief.md','design-brief.md')]:
+for source,name in [(R/'reproducibility/AI_PROMPT_LOG.md','AI_PROMPT_LOG.md'),*[(R/'data/underground'/n,n) for n in ['design-brief.md','technical-checks.md','parameters.json']]]:
     (study/name).write_bytes(source.read_bytes())
 files={}
 def add(path,arc=None):
@@ -34,12 +34,15 @@ To repeat the actual promenade computations, install Node.js 22+ and run:
     node data/underground/rerun.mjs
     node data/underground/facility_sensitivity.mjs
     node data/underground/product_context.mjs
+    node data/underground/technical_checks.mjs
 
 Run from the extracted folder. No API key or paid data is required. Read data/underground/README.md for definitions, source dates, field limitations and optional Python source rebuild instructions. The snapshot is frozen; do not delete the cached inputs when reproducing it.
 
 The current documented result is 596.0269 m / 9.9338 minutes at a 12° local cap and 30° net cap, with first budget tick 600 m. That is an exploratory model result, not an accessibility certificate.
 
 The physical-product user profile, qualitative author observations and proposed design questions are in data/underground/design-brief.md. AI assistance and computational checks are disclosed in reproducibility/AI_PROMPT_LOG.md. No participant walking times or physical product tests are recorded. The optional product-context script independently routes the outward and return trips; its slower-pace examples are hypothetical and exclude pauses.
+
+The completed crit-sheet audit is in data/underground/technical-checks.md and its exact parameter dictionary in parameters.json. The optional Python technical_figures.py reconstructs the archived rounded Whitty diagnostic and overlays all six saved provider responses in data/underground/external. It uses the pinned GIS environment and makes no route-service requests. The strict zero is sensitive to a coherent height change of only 4.9 mm on a fixed path. This is a sensitivity witness, not measured accuracy or probability. A duplicate origin-edge branch counting issue is repaired; the selected 596 m route is unchanged.
 ''').encode()
 files['launch_product.py']=b'''from pathlib import Path
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler

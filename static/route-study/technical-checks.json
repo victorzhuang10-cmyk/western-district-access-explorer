@@ -1,0 +1,1659 @@
+{
+  "model": "Original browser network engine, frozen source-precision XYZ and unchanged topology",
+  "strict_cap_deg": 4.763641690726177,
+  "scenario_budget_s": 600,
+  "stairs_excluded": true,
+  "strict": {
+    "reached": [],
+    "network_m": 178.733015295475,
+    "component_vertices": 15,
+    "frontier_edges": [
+      {
+        "edge_id": 2788,
+        "source_id": 1482,
+        "route_id": 250001652,
+        "location": 1,
+        "name": "South Lane",
+        "street": "South Lane",
+        "terminal": null,
+        "barrier": 2,
+        "access_time_id": null,
+        "level_source": 2,
+        "source": "pedestrian-2026-11-16",
+        "type": 1,
+        "reason": "sample grade",
+        "horizontal_m": 0.6809987958873344,
+        "signed_rise_m": -0.7807000000000004,
+        "sample_grade_deg": 48.90205138646491,
+        "reachable_end_chainage_m": 9.178620989945735,
+        "grade_bounds_0_1m": [
+          40.4548279969624,
+          55.22385842998257
+        ],
+        "grade_bounds_0_2m": [
+          29.206579678356164,
+          60.02470637962015
+        ],
+        "from_reachable": false,
+        "to_reachable": true
+      },
+      {
+        "edge_id": 2839,
+        "source_id": 1526,
+        "route_id": 250001696,
+        "location": 1,
+        "name": "Hill Road",
+        "street": "Hill Road",
+        "terminal": null,
+        "barrier": 2,
+        "access_time_id": null,
+        "level_source": 12,
+        "source": "pedestrian-2026-11-16",
+        "type": 1,
+        "reason": "sample grade",
+        "horizontal_m": 1.015602412364211,
+        "signed_rise_m": 0.09440000000000026,
+        "sample_grade_deg": 5.310370741134733,
+        "reachable_end_chainage_m": 66.60944710724674,
+        "grade_bounds_0_1m": [
+          0,
+          16.165669551636555
+        ],
+        "grade_bounds_0_2m": [
+          0,
+          25.957035445939923
+        ],
+        "from_reachable": true,
+        "to_reachable": false
+      },
+      {
+        "edge_id": 2876,
+        "source_id": 1553,
+        "route_id": 250001723,
+        "location": 1,
+        "name": "South Lane",
+        "street": "South Lane",
+        "terminal": null,
+        "barrier": 2,
+        "access_time_id": null,
+        "level_source": 12,
+        "source": "pedestrian-2026-11-16",
+        "type": 1,
+        "reason": "sample grade",
+        "horizontal_m": 0.8544374991770888,
+        "signed_rise_m": 0.08589999999999876,
+        "sample_grade_deg": 5.74088325190189,
+        "reachable_end_chainage_m": 73.66212428671216,
+        "grade_bounds_0_1m": [
+          0,
+          18.500555528731446
+        ],
+        "grade_bounds_0_2m": [
+          0,
+          29.62594701660717
+        ],
+        "from_reachable": true,
+        "to_reachable": false
+      },
+      {
+        "edge_id": 2886,
+        "source_id": 1563,
+        "route_id": 250001733,
+        "location": 1,
+        "name": "Woo Hop Street",
+        "street": "Woo Hop Street",
+        "terminal": null,
+        "barrier": 2,
+        "access_time_id": null,
+        "level_source": 12,
+        "source": "pedestrian-2026-11-16",
+        "type": 1,
+        "reason": "sample grade",
+        "horizontal_m": 0.9026325775197845,
+        "signed_rise_m": 0.17719999999999914,
+        "sample_grade_deg": 11.106755764108426,
+        "reachable_end_chainage_m": 66.85361066476531,
+        "grade_bounds_0_1m": [
+          0,
+          22.679501274117822
+        ],
+        "grade_bounds_0_2m": [
+          0,
+          32.597404274813385
+        ],
+        "from_reachable": false,
+        "to_reachable": true
+      },
+      {
+        "edge_id": 3176,
+        "source_id": 1801,
+        "route_id": 250001978,
+        "location": 1,
+        "name": "Woo Hop Street RunIn",
+        "street": "Woo Hop Street",
+        "terminal": null,
+        "barrier": 2,
+        "access_time_id": null,
+        "level_source": 2,
+        "source": "pedestrian-2026-11-16",
+        "type": 7,
+        "reason": "sample grade",
+        "horizontal_m": 5.821231612811846,
+        "signed_rise_m": 1.2350000000000003,
+        "sample_grade_deg": 11.977953022592581,
+        "reachable_end_chainage_m": 105.78712069006357,
+        "grade_bounds_0_1m": [
+          10.081689284016136,
+          13.847965730375536
+        ],
+        "grade_bounds_0_2m": [
+          8.162851501083859,
+          15.688374367393259
+        ],
+        "from_reachable": false,
+        "to_reachable": true
+      },
+      {
+        "edge_id": 3193,
+        "source_id": 1817,
+        "route_id": 250001994,
+        "location": 1,
+        "name": "Lane between Kam Ling Court Block B and EIGHT SOUTH LANE",
+        "street": "South Lane",
+        "terminal": null,
+        "barrier": 2,
+        "access_time_id": null,
+        "level_source": 2,
+        "source": "pedestrian-2026-11-16",
+        "type": 5,
+        "reason": "sample grade",
+        "horizontal_m": 2.360297873150761,
+        "signed_rise_m": 0.2492000000000001,
+        "sample_grade_deg": 6.026954146712621,
+        "reachable_end_chainage_m": 47.17138189960495,
+        "grade_bounds_0_1m": [
+          1.1941476564719784,
+          10.7753833123152
+        ],
+        "grade_bounds_0_2m": [
+          0,
+          15.378916165781709
+        ],
+        "from_reachable": false,
+        "to_reachable": true
+      },
+      {
+        "edge_id": 3220,
+        "source_id": 1841,
+        "route_id": 250002018,
+        "location": 1,
+        "name": "Staircase",
+        "street": null,
+        "terminal": null,
+        "barrier": 1,
+        "access_time_id": null,
+        "level_source": 2,
+        "source": "pedestrian-2026-11-16",
+        "type": 12,
+        "reason": "coded stairs",
+        "horizontal_m": 1.0849137338977695,
+        "signed_rise_m": 0.0036000000000004917,
+        "sample_grade_deg": 0.1901202305474651,
+        "reachable_end_chainage_m": 15.754461841363543,
+        "grade_bounds_0_1m": [
+          0,
+          10.628770599767112
+        ],
+        "grade_bounds_0_2m": [
+          0,
+          20.40576195849242
+        ],
+        "from_reachable": true,
+        "to_reachable": false
+      },
+      {
+        "edge_id": 3222,
+        "source_id": 1843,
+        "route_id": 250002020,
+        "location": 1,
+        "name": "Footway",
+        "street": null,
+        "terminal": null,
+        "barrier": 2,
+        "access_time_id": null,
+        "level_source": 2,
+        "source": "pedestrian-2026-11-16",
+        "type": 1,
+        "reason": "sample grade",
+        "horizontal_m": 2.428062315921898,
+        "signed_rise_m": 0.33199999999999985,
+        "sample_grade_deg": 7.786028615288979,
+        "reachable_end_chainage_m": 69.82083018502023,
+        "grade_bounds_0_1m": [
+          3.1117839193659966,
+          12.358483618443625
+        ],
+        "grade_bounds_0_2m": [
+          0,
+          16.77674412817414
+        ],
+        "from_reachable": false,
+        "to_reachable": true
+      }
+    ]
+  },
+  "thresholds": [
+    {
+      "destination": "Hill Road Rest Garden",
+      "budget_s": 2000,
+      "stairs_excluded": true,
+      "first_cap_deg_upper": 5.310401916503906,
+      "bisection_interval_deg": 0.000057220458984375
+    },
+    {
+      "destination": "Sai On Lane Children's Playground",
+      "budget_s": 2000,
+      "stairs_excluded": true,
+      "first_cap_deg_upper": 10.917606353759766,
+      "bisection_interval_deg": 0.000057220458984375
+    },
+    {
+      "destination": "Whitty Street Children's Playground",
+      "budget_s": 2000,
+      "stairs_excluded": true,
+      "first_cap_deg_upper": 10.917606353759766,
+      "bisection_interval_deg": 0.000057220458984375
+    },
+    {
+      "destination": "WWFM promenade",
+      "budget_s": 2000,
+      "stairs_excluded": true,
+      "first_cap_deg_upper": 10.917606353759766,
+      "bisection_interval_deg": 0.000057220458984375
+    }
+  ],
+  "elevation_scenarios": [
+    {
+      "epsilon_m": 0.1,
+      "scenario": "optimistic_edge_bound",
+      "reached": [
+        "Hill Road Rest Garden"
+      ],
+      "network_m": 594.4534753415132
+    },
+    {
+      "epsilon_m": 0.1,
+      "scenario": "pessimistic_edge_bound",
+      "reached": [],
+      "network_m": 121.20707318084443
+    },
+    {
+      "epsilon_m": 0.2,
+      "scenario": "optimistic_edge_bound",
+      "reached": [
+        "Hill Road Rest Garden",
+        "Sai On Lane Children's Playground",
+        "Whitty Street Children's Playground"
+      ],
+      "network_m": 10327.480762280791
+    },
+    {
+      "epsilon_m": 0.2,
+      "scenario": "pessimistic_edge_bound",
+      "reached": [],
+      "network_m": 64.92478285979794
+    },
+    {
+      "epsilon_m": 0.1,
+      "scenario": "coherent_vertex_scenario",
+      "seed": 17,
+      "reached": [],
+      "network_m": 131.54270907044764
+    },
+    {
+      "epsilon_m": 0.1,
+      "scenario": "coherent_vertex_scenario",
+      "seed": 71,
+      "reached": [],
+      "network_m": 222.03152826004498
+    },
+    {
+      "epsilon_m": 0.1,
+      "scenario": "coherent_vertex_scenario",
+      "seed": 241,
+      "reached": [],
+      "network_m": 230.00686627649748
+    },
+    {
+      "epsilon_m": 0.2,
+      "scenario": "coherent_vertex_scenario",
+      "seed": 17,
+      "reached": [],
+      "network_m": 133.97077138636956
+    },
+    {
+      "epsilon_m": 0.2,
+      "scenario": "coherent_vertex_scenario",
+      "seed": 71,
+      "reached": [],
+      "network_m": 129.40828615656437
+    },
+    {
+      "epsilon_m": 0.2,
+      "scenario": "coherent_vertex_scenario",
+      "seed": 241,
+      "reached": [],
+      "network_m": 122.2302549242312
+    }
+  ],
+  "fixed_path_height_witness": {
+    "definition": "Minimum uniform per-vertex error bound for this fixed, full-edge Rest Garden path to satisfy 1:12. Coherent witness, not a global minimum over all routes or a measurement-error estimate.",
+    "epsilon_m": 0.004883332817860517,
+    "reached": [
+      "Hill Road Rest Garden"
+    ],
+    "network_m": 400.72478519884174,
+    "vertices": [
+      {
+        "node_id": 2130,
+        "source_z": 7.954,
+        "witness_z": 7.954,
+        "delta_z": 0
+      },
+      {
+        "node_id": 2218,
+        "source_z": 7.5895,
+        "witness_z": 7.5895,
+        "delta_z": 0
+      },
+      {
+        "node_id": 2366,
+        "source_z": 6.97,
+        "witness_z": 6.97,
+        "delta_z": 0
+      },
+      {
+        "node_id": 2868,
+        "source_z": 6.9424,
+        "witness_z": 6.9424,
+        "delta_z": 0
+      },
+      {
+        "node_id": 2869,
+        "source_z": 6.9616,
+        "witness_z": 6.9616,
+        "delta_z": 0
+      },
+      {
+        "node_id": 2870,
+        "source_z": 7.1638,
+        "witness_z": 7.168683332817861,
+        "delta_z": 0.004883332817860797
+      },
+      {
+        "node_id": 2871,
+        "source_z": 7.2582,
+        "witness_z": 7.253316867181545,
+        "delta_z": -0.004883132818455316
+      },
+      {
+        "node_id": 24428,
+        "source_z": 7.2641,
+        "witness_z": 7.2641,
+        "delta_z": 0
+      },
+      {
+        "node_id": 2350,
+        "source_z": 7.4654,
+        "witness_z": 7.4654,
+        "delta_z": 0
+      },
+      {
+        "node_id": 2351,
+        "source_z": 7.7222,
+        "witness_z": 7.7222,
+        "delta_z": 0
+      },
+      {
+        "node_id": 2352,
+        "source_z": 8.0415,
+        "witness_z": 8.0415,
+        "delta_z": 0
+      },
+      {
+        "node_id": 37051,
+        "source_z": 8.2571,
+        "witness_z": 8.2571,
+        "delta_z": 0
+      },
+      {
+        "node_id": 2884,
+        "source_z": 8.2489,
+        "witness_z": 8.2489,
+        "delta_z": 0
+      },
+      {
+        "node_id": 2885,
+        "source_z": 8.2336,
+        "witness_z": 8.2336,
+        "delta_z": 0
+      },
+      {
+        "node_id": 2886,
+        "source_z": 8.3024,
+        "witness_z": 8.3024,
+        "delta_z": 0
+      },
+      {
+        "node_id": 2330,
+        "source_z": 8.2669,
+        "witness_z": 8.2669,
+        "delta_z": 0
+      },
+      {
+        "node_id": 2329,
+        "source_z": 10.4345,
+        "witness_z": 10.4345,
+        "delta_z": 0
+      }
+    ]
+  },
+  "route_inventory": [
+    {
+      "destination": "Hill Road Rest Garden",
+      "cap_deg": 8,
+      "stairs_excluded": false,
+      "reached": true,
+      "distance_m": 134.07274047102993,
+      "seconds": 134.07274047102993,
+      "stair_horizontal_m": 0,
+      "stair_sample_count": 0,
+      "stair_source_ids": [],
+      "max_grade_deg": 5.310370741134733,
+      "steepest_sample": {
+        "edge_id": 2839,
+        "type": 1,
+        "lift": false,
+        "stairs": false,
+        "source_id": 1526,
+        "route_id": 250001696,
+        "location": 1,
+        "name": "Hill Road",
+        "street": "Hill Road",
+        "terminal": null,
+        "barrier": 2,
+        "access_time_id": null,
+        "level_source": 12,
+        "source": "pedestrian-2026-11-16",
+        "horizontal_m": 1.015602412364211,
+        "rise_m": 0.09440000000000026,
+        "sample_grade_deg": 5.310370741134733,
+        "from": [
+          114.13510190054755,
+          22.28569046575385,
+          7.1638
+        ],
+        "to": [
+          114.13511078152645,
+          22.2856864900438,
+          7.2582
+        ]
+      }
+    },
+    {
+      "destination": "Sai On Lane Children's Playground",
+      "cap_deg": 8,
+      "stairs_excluded": false,
+      "reached": false,
+      "distance_m": null,
+      "seconds": null,
+      "stair_horizontal_m": null,
+      "stair_sample_count": 0,
+      "stair_source_ids": [],
+      "max_grade_deg": null,
+      "steepest_sample": null
+    },
+    {
+      "destination": "Whitty Street Children's Playground",
+      "cap_deg": 8,
+      "stairs_excluded": false,
+      "reached": false,
+      "distance_m": null,
+      "seconds": null,
+      "stair_horizontal_m": null,
+      "stair_sample_count": 0,
+      "stair_source_ids": [],
+      "max_grade_deg": null,
+      "steepest_sample": null
+    },
+    {
+      "destination": "WWFM promenade",
+      "cap_deg": 8,
+      "stairs_excluded": false,
+      "reached": false,
+      "distance_m": null,
+      "seconds": null,
+      "stair_horizontal_m": null,
+      "stair_sample_count": 0,
+      "stair_source_ids": [],
+      "max_grade_deg": null,
+      "steepest_sample": null
+    },
+    {
+      "destination": "Hill Road Rest Garden",
+      "cap_deg": 12,
+      "stairs_excluded": false,
+      "reached": true,
+      "distance_m": 134.07274047102993,
+      "seconds": 134.07274047102993,
+      "stair_horizontal_m": 0,
+      "stair_sample_count": 0,
+      "stair_source_ids": [],
+      "max_grade_deg": 5.310370741134733,
+      "steepest_sample": {
+        "edge_id": 2839,
+        "type": 1,
+        "lift": false,
+        "stairs": false,
+        "source_id": 1526,
+        "route_id": 250001696,
+        "location": 1,
+        "name": "Hill Road",
+        "street": "Hill Road",
+        "terminal": null,
+        "barrier": 2,
+        "access_time_id": null,
+        "level_source": 12,
+        "source": "pedestrian-2026-11-16",
+        "horizontal_m": 1.015602412364211,
+        "rise_m": 0.09440000000000026,
+        "sample_grade_deg": 5.310370741134733,
+        "from": [
+          114.13510190054755,
+          22.28569046575385,
+          7.1638
+        ],
+        "to": [
+          114.13511078152645,
+          22.2856864900438,
+          7.2582
+        ]
+      }
+    },
+    {
+      "destination": "Sai On Lane Children's Playground",
+      "cap_deg": 12,
+      "stairs_excluded": false,
+      "reached": true,
+      "distance_m": 494.38676164126474,
+      "seconds": 494.3867616412648,
+      "stair_horizontal_m": 0,
+      "stair_sample_count": 0,
+      "stair_source_ids": [],
+      "max_grade_deg": 10.91758857875893,
+      "steepest_sample": {
+        "edge_id": 2818,
+        "type": 1,
+        "lift": false,
+        "stairs": false,
+        "source_id": 1507,
+        "route_id": 250001677,
+        "location": 1,
+        "name": "Queen's Road West",
+        "street": "Queen's Road West",
+        "terminal": null,
+        "barrier": 2,
+        "access_time_id": null,
+        "level_source": 2,
+        "source": "pedestrian-2026-11-16",
+        "horizontal_m": 1.1317446796870758,
+        "rise_m": -0.21829999999999927,
+        "sample_grade_deg": 10.91758857875893,
+        "from": [
+          114.1353380113498,
+          22.286105006890104,
+          5.9567
+        ],
+        "to": [
+          114.13534096709331,
+          22.286114850128627,
+          5.7384
+        ]
+      }
+    },
+    {
+      "destination": "Whitty Street Children's Playground",
+      "cap_deg": 12,
+      "stairs_excluded": false,
+      "reached": true,
+      "distance_m": 286.77713150572333,
+      "seconds": 286.7771315057234,
+      "stair_horizontal_m": 2.327631210050259,
+      "stair_sample_count": 1,
+      "stair_source_ids": [
+        1308
+      ],
+      "max_grade_deg": 10.91758857875893,
+      "steepest_sample": {
+        "edge_id": 2818,
+        "type": 1,
+        "lift": false,
+        "stairs": false,
+        "source_id": 1507,
+        "route_id": 250001677,
+        "location": 1,
+        "name": "Queen's Road West",
+        "street": "Queen's Road West",
+        "terminal": null,
+        "barrier": 2,
+        "access_time_id": null,
+        "level_source": 2,
+        "source": "pedestrian-2026-11-16",
+        "horizontal_m": 1.1317446796870758,
+        "rise_m": -0.21829999999999927,
+        "sample_grade_deg": 10.91758857875893,
+        "from": [
+          114.1353380113498,
+          22.286105006890104,
+          5.9567
+        ],
+        "to": [
+          114.13534096709331,
+          22.286114850128627,
+          5.7384
+        ]
+      }
+    },
+    {
+      "destination": "WWFM promenade",
+      "cap_deg": 12,
+      "stairs_excluded": false,
+      "reached": true,
+      "distance_m": 596.0268659031583,
+      "seconds": 596.02719808433,
+      "stair_horizontal_m": 0,
+      "stair_sample_count": 0,
+      "stair_source_ids": [],
+      "max_grade_deg": 10.91758857875893,
+      "steepest_sample": {
+        "edge_id": 2818,
+        "type": 1,
+        "lift": false,
+        "stairs": false,
+        "source_id": 1507,
+        "route_id": 250001677,
+        "location": 1,
+        "name": "Queen's Road West",
+        "street": "Queen's Road West",
+        "terminal": null,
+        "barrier": 2,
+        "access_time_id": null,
+        "level_source": 2,
+        "source": "pedestrian-2026-11-16",
+        "horizontal_m": 1.1317446796870758,
+        "rise_m": -0.21829999999999927,
+        "sample_grade_deg": 10.91758857875893,
+        "from": [
+          114.1353380113498,
+          22.286105006890104,
+          5.9567
+        ],
+        "to": [
+          114.13534096709331,
+          22.286114850128627,
+          5.7384
+        ]
+      }
+    },
+    {
+      "destination": "Hill Road Rest Garden",
+      "cap_deg": 15,
+      "stairs_excluded": false,
+      "reached": true,
+      "distance_m": 134.07274047102993,
+      "seconds": 134.07274047102993,
+      "stair_horizontal_m": 0,
+      "stair_sample_count": 0,
+      "stair_source_ids": [],
+      "max_grade_deg": 5.310370741134733,
+      "steepest_sample": {
+        "edge_id": 2839,
+        "type": 1,
+        "lift": false,
+        "stairs": false,
+        "source_id": 1526,
+        "route_id": 250001696,
+        "location": 1,
+        "name": "Hill Road",
+        "street": "Hill Road",
+        "terminal": null,
+        "barrier": 2,
+        "access_time_id": null,
+        "level_source": 12,
+        "source": "pedestrian-2026-11-16",
+        "horizontal_m": 1.015602412364211,
+        "rise_m": 0.09440000000000026,
+        "sample_grade_deg": 5.310370741134733,
+        "from": [
+          114.13510190054755,
+          22.28569046575385,
+          7.1638
+        ],
+        "to": [
+          114.13511078152645,
+          22.2856864900438,
+          7.2582
+        ]
+      }
+    },
+    {
+      "destination": "Sai On Lane Children's Playground",
+      "cap_deg": 15,
+      "stairs_excluded": false,
+      "reached": true,
+      "distance_m": 494.38676164126474,
+      "seconds": 494.3867616412648,
+      "stair_horizontal_m": 0,
+      "stair_sample_count": 0,
+      "stair_source_ids": [],
+      "max_grade_deg": 10.91758857875893,
+      "steepest_sample": {
+        "edge_id": 2818,
+        "type": 1,
+        "lift": false,
+        "stairs": false,
+        "source_id": 1507,
+        "route_id": 250001677,
+        "location": 1,
+        "name": "Queen's Road West",
+        "street": "Queen's Road West",
+        "terminal": null,
+        "barrier": 2,
+        "access_time_id": null,
+        "level_source": 2,
+        "source": "pedestrian-2026-11-16",
+        "horizontal_m": 1.1317446796870758,
+        "rise_m": -0.21829999999999927,
+        "sample_grade_deg": 10.91758857875893,
+        "from": [
+          114.1353380113498,
+          22.286105006890104,
+          5.9567
+        ],
+        "to": [
+          114.13534096709331,
+          22.286114850128627,
+          5.7384
+        ]
+      }
+    },
+    {
+      "destination": "Whitty Street Children's Playground",
+      "cap_deg": 15,
+      "stairs_excluded": false,
+      "reached": true,
+      "distance_m": 286.77713150572333,
+      "seconds": 286.7771315057234,
+      "stair_horizontal_m": 2.327631210050259,
+      "stair_sample_count": 1,
+      "stair_source_ids": [
+        1308
+      ],
+      "max_grade_deg": 10.91758857875893,
+      "steepest_sample": {
+        "edge_id": 2818,
+        "type": 1,
+        "lift": false,
+        "stairs": false,
+        "source_id": 1507,
+        "route_id": 250001677,
+        "location": 1,
+        "name": "Queen's Road West",
+        "street": "Queen's Road West",
+        "terminal": null,
+        "barrier": 2,
+        "access_time_id": null,
+        "level_source": 2,
+        "source": "pedestrian-2026-11-16",
+        "horizontal_m": 1.1317446796870758,
+        "rise_m": -0.21829999999999927,
+        "sample_grade_deg": 10.91758857875893,
+        "from": [
+          114.1353380113498,
+          22.286105006890104,
+          5.9567
+        ],
+        "to": [
+          114.13534096709331,
+          22.286114850128627,
+          5.7384
+        ]
+      }
+    },
+    {
+      "destination": "WWFM promenade",
+      "cap_deg": 15,
+      "stairs_excluded": false,
+      "reached": true,
+      "distance_m": 596.0268659031583,
+      "seconds": 596.02719808433,
+      "stair_horizontal_m": 0,
+      "stair_sample_count": 0,
+      "stair_source_ids": [],
+      "max_grade_deg": 10.91758857875893,
+      "steepest_sample": {
+        "edge_id": 2818,
+        "type": 1,
+        "lift": false,
+        "stairs": false,
+        "source_id": 1507,
+        "route_id": 250001677,
+        "location": 1,
+        "name": "Queen's Road West",
+        "street": "Queen's Road West",
+        "terminal": null,
+        "barrier": 2,
+        "access_time_id": null,
+        "level_source": 2,
+        "source": "pedestrian-2026-11-16",
+        "horizontal_m": 1.1317446796870758,
+        "rise_m": -0.21829999999999927,
+        "sample_grade_deg": 10.91758857875893,
+        "from": [
+          114.1353380113498,
+          22.286105006890104,
+          5.9567
+        ],
+        "to": [
+          114.13534096709331,
+          22.286114850128627,
+          5.7384
+        ]
+      }
+    },
+    {
+      "destination": "Hill Road Rest Garden",
+      "cap_deg": 30,
+      "stairs_excluded": false,
+      "reached": true,
+      "distance_m": 134.07274047102993,
+      "seconds": 134.07274047102993,
+      "stair_horizontal_m": 0,
+      "stair_sample_count": 0,
+      "stair_source_ids": [],
+      "max_grade_deg": 5.310370741134733,
+      "steepest_sample": {
+        "edge_id": 2839,
+        "type": 1,
+        "lift": false,
+        "stairs": false,
+        "source_id": 1526,
+        "route_id": 250001696,
+        "location": 1,
+        "name": "Hill Road",
+        "street": "Hill Road",
+        "terminal": null,
+        "barrier": 2,
+        "access_time_id": null,
+        "level_source": 12,
+        "source": "pedestrian-2026-11-16",
+        "horizontal_m": 1.015602412364211,
+        "rise_m": 0.09440000000000026,
+        "sample_grade_deg": 5.310370741134733,
+        "from": [
+          114.13510190054755,
+          22.28569046575385,
+          7.1638
+        ],
+        "to": [
+          114.13511078152645,
+          22.2856864900438,
+          7.2582
+        ]
+      }
+    },
+    {
+      "destination": "Sai On Lane Children's Playground",
+      "cap_deg": 30,
+      "stairs_excluded": false,
+      "reached": true,
+      "distance_m": 494.38676164126474,
+      "seconds": 494.3867616412648,
+      "stair_horizontal_m": 0,
+      "stair_sample_count": 0,
+      "stair_source_ids": [],
+      "max_grade_deg": 10.91758857875893,
+      "steepest_sample": {
+        "edge_id": 2818,
+        "type": 1,
+        "lift": false,
+        "stairs": false,
+        "source_id": 1507,
+        "route_id": 250001677,
+        "location": 1,
+        "name": "Queen's Road West",
+        "street": "Queen's Road West",
+        "terminal": null,
+        "barrier": 2,
+        "access_time_id": null,
+        "level_source": 2,
+        "source": "pedestrian-2026-11-16",
+        "horizontal_m": 1.1317446796870758,
+        "rise_m": -0.21829999999999927,
+        "sample_grade_deg": 10.91758857875893,
+        "from": [
+          114.1353380113498,
+          22.286105006890104,
+          5.9567
+        ],
+        "to": [
+          114.13534096709331,
+          22.286114850128627,
+          5.7384
+        ]
+      }
+    },
+    {
+      "destination": "Whitty Street Children's Playground",
+      "cap_deg": 30,
+      "stairs_excluded": false,
+      "reached": true,
+      "distance_m": 286.77713150572333,
+      "seconds": 286.7771315057234,
+      "stair_horizontal_m": 2.327631210050259,
+      "stair_sample_count": 1,
+      "stair_source_ids": [
+        1308
+      ],
+      "max_grade_deg": 10.91758857875893,
+      "steepest_sample": {
+        "edge_id": 2818,
+        "type": 1,
+        "lift": false,
+        "stairs": false,
+        "source_id": 1507,
+        "route_id": 250001677,
+        "location": 1,
+        "name": "Queen's Road West",
+        "street": "Queen's Road West",
+        "terminal": null,
+        "barrier": 2,
+        "access_time_id": null,
+        "level_source": 2,
+        "source": "pedestrian-2026-11-16",
+        "horizontal_m": 1.1317446796870758,
+        "rise_m": -0.21829999999999927,
+        "sample_grade_deg": 10.91758857875893,
+        "from": [
+          114.1353380113498,
+          22.286105006890104,
+          5.9567
+        ],
+        "to": [
+          114.13534096709331,
+          22.286114850128627,
+          5.7384
+        ]
+      }
+    },
+    {
+      "destination": "WWFM promenade",
+      "cap_deg": 30,
+      "stairs_excluded": false,
+      "reached": true,
+      "distance_m": 584.4864256340632,
+      "seconds": 584.4867578152349,
+      "stair_horizontal_m": 0,
+      "stair_sample_count": 0,
+      "stair_source_ids": [],
+      "max_grade_deg": 28.608587600914117,
+      "steepest_sample": {
+        "edge_id": 3017,
+        "type": 1,
+        "lift": false,
+        "stairs": false,
+        "source_id": 1681,
+        "route_id": 250001852,
+        "location": 1,
+        "name": "Queen's Road West",
+        "street": "Queen's Road West",
+        "terminal": null,
+        "barrier": 2,
+        "access_time_id": null,
+        "level_source": 2,
+        "source": "pedestrian-2026-11-16",
+        "horizontal_m": 1.8679451812084844,
+        "rise_m": -1.0188000000000006,
+        "sample_grade_deg": 28.608587600914117,
+        "from": [
+          114.13508347506453,
+          22.286178162882468,
+          5.7697
+        ],
+        "to": [
+          114.13508741374844,
+          22.286194628538794,
+          4.7509
+        ]
+      }
+    },
+    {
+      "destination": "Hill Road Rest Garden",
+      "cap_deg": 8,
+      "stairs_excluded": true,
+      "reached": true,
+      "distance_m": 134.07274047102993,
+      "seconds": 134.07274047102993,
+      "stair_horizontal_m": 0,
+      "stair_sample_count": 0,
+      "stair_source_ids": [],
+      "max_grade_deg": 5.310370741134733,
+      "steepest_sample": {
+        "edge_id": 2839,
+        "type": 1,
+        "lift": false,
+        "stairs": false,
+        "source_id": 1526,
+        "route_id": 250001696,
+        "location": 1,
+        "name": "Hill Road",
+        "street": "Hill Road",
+        "terminal": null,
+        "barrier": 2,
+        "access_time_id": null,
+        "level_source": 12,
+        "source": "pedestrian-2026-11-16",
+        "horizontal_m": 1.015602412364211,
+        "rise_m": 0.09440000000000026,
+        "sample_grade_deg": 5.310370741134733,
+        "from": [
+          114.13510190054755,
+          22.28569046575385,
+          7.1638
+        ],
+        "to": [
+          114.13511078152645,
+          22.2856864900438,
+          7.2582
+        ]
+      }
+    },
+    {
+      "destination": "Sai On Lane Children's Playground",
+      "cap_deg": 8,
+      "stairs_excluded": true,
+      "reached": false,
+      "distance_m": null,
+      "seconds": null,
+      "stair_horizontal_m": null,
+      "stair_sample_count": 0,
+      "stair_source_ids": [],
+      "max_grade_deg": null,
+      "steepest_sample": null
+    },
+    {
+      "destination": "Whitty Street Children's Playground",
+      "cap_deg": 8,
+      "stairs_excluded": true,
+      "reached": false,
+      "distance_m": null,
+      "seconds": null,
+      "stair_horizontal_m": null,
+      "stair_sample_count": 0,
+      "stair_source_ids": [],
+      "max_grade_deg": null,
+      "steepest_sample": null
+    },
+    {
+      "destination": "WWFM promenade",
+      "cap_deg": 8,
+      "stairs_excluded": true,
+      "reached": false,
+      "distance_m": null,
+      "seconds": null,
+      "stair_horizontal_m": null,
+      "stair_sample_count": 0,
+      "stair_source_ids": [],
+      "max_grade_deg": null,
+      "steepest_sample": null
+    },
+    {
+      "destination": "Hill Road Rest Garden",
+      "cap_deg": 12,
+      "stairs_excluded": true,
+      "reached": true,
+      "distance_m": 134.07274047102993,
+      "seconds": 134.07274047102993,
+      "stair_horizontal_m": 0,
+      "stair_sample_count": 0,
+      "stair_source_ids": [],
+      "max_grade_deg": 5.310370741134733,
+      "steepest_sample": {
+        "edge_id": 2839,
+        "type": 1,
+        "lift": false,
+        "stairs": false,
+        "source_id": 1526,
+        "route_id": 250001696,
+        "location": 1,
+        "name": "Hill Road",
+        "street": "Hill Road",
+        "terminal": null,
+        "barrier": 2,
+        "access_time_id": null,
+        "level_source": 12,
+        "source": "pedestrian-2026-11-16",
+        "horizontal_m": 1.015602412364211,
+        "rise_m": 0.09440000000000026,
+        "sample_grade_deg": 5.310370741134733,
+        "from": [
+          114.13510190054755,
+          22.28569046575385,
+          7.1638
+        ],
+        "to": [
+          114.13511078152645,
+          22.2856864900438,
+          7.2582
+        ]
+      }
+    },
+    {
+      "destination": "Sai On Lane Children's Playground",
+      "cap_deg": 12,
+      "stairs_excluded": true,
+      "reached": true,
+      "distance_m": 494.38676164126474,
+      "seconds": 494.3867616412648,
+      "stair_horizontal_m": 0,
+      "stair_sample_count": 0,
+      "stair_source_ids": [],
+      "max_grade_deg": 10.91758857875893,
+      "steepest_sample": {
+        "edge_id": 2818,
+        "type": 1,
+        "lift": false,
+        "stairs": false,
+        "source_id": 1507,
+        "route_id": 250001677,
+        "location": 1,
+        "name": "Queen's Road West",
+        "street": "Queen's Road West",
+        "terminal": null,
+        "barrier": 2,
+        "access_time_id": null,
+        "level_source": 2,
+        "source": "pedestrian-2026-11-16",
+        "horizontal_m": 1.1317446796870758,
+        "rise_m": -0.21829999999999927,
+        "sample_grade_deg": 10.91758857875893,
+        "from": [
+          114.1353380113498,
+          22.286105006890104,
+          5.9567
+        ],
+        "to": [
+          114.13534096709331,
+          22.286114850128627,
+          5.7384
+        ]
+      }
+    },
+    {
+      "destination": "Whitty Street Children's Playground",
+      "cap_deg": 12,
+      "stairs_excluded": true,
+      "reached": true,
+      "distance_m": 287.16980116313425,
+      "seconds": 287.1698011631343,
+      "stair_horizontal_m": 0,
+      "stair_sample_count": 0,
+      "stair_source_ids": [],
+      "max_grade_deg": 10.91758857875893,
+      "steepest_sample": {
+        "edge_id": 2818,
+        "type": 1,
+        "lift": false,
+        "stairs": false,
+        "source_id": 1507,
+        "route_id": 250001677,
+        "location": 1,
+        "name": "Queen's Road West",
+        "street": "Queen's Road West",
+        "terminal": null,
+        "barrier": 2,
+        "access_time_id": null,
+        "level_source": 2,
+        "source": "pedestrian-2026-11-16",
+        "horizontal_m": 1.1317446796870758,
+        "rise_m": -0.21829999999999927,
+        "sample_grade_deg": 10.91758857875893,
+        "from": [
+          114.1353380113498,
+          22.286105006890104,
+          5.9567
+        ],
+        "to": [
+          114.13534096709331,
+          22.286114850128627,
+          5.7384
+        ]
+      }
+    },
+    {
+      "destination": "WWFM promenade",
+      "cap_deg": 12,
+      "stairs_excluded": true,
+      "reached": true,
+      "distance_m": 596.0268659031583,
+      "seconds": 596.02719808433,
+      "stair_horizontal_m": 0,
+      "stair_sample_count": 0,
+      "stair_source_ids": [],
+      "max_grade_deg": 10.91758857875893,
+      "steepest_sample": {
+        "edge_id": 2818,
+        "type": 1,
+        "lift": false,
+        "stairs": false,
+        "source_id": 1507,
+        "route_id": 250001677,
+        "location": 1,
+        "name": "Queen's Road West",
+        "street": "Queen's Road West",
+        "terminal": null,
+        "barrier": 2,
+        "access_time_id": null,
+        "level_source": 2,
+        "source": "pedestrian-2026-11-16",
+        "horizontal_m": 1.1317446796870758,
+        "rise_m": -0.21829999999999927,
+        "sample_grade_deg": 10.91758857875893,
+        "from": [
+          114.1353380113498,
+          22.286105006890104,
+          5.9567
+        ],
+        "to": [
+          114.13534096709331,
+          22.286114850128627,
+          5.7384
+        ]
+      }
+    },
+    {
+      "destination": "Hill Road Rest Garden",
+      "cap_deg": 15,
+      "stairs_excluded": true,
+      "reached": true,
+      "distance_m": 134.07274047102993,
+      "seconds": 134.07274047102993,
+      "stair_horizontal_m": 0,
+      "stair_sample_count": 0,
+      "stair_source_ids": [],
+      "max_grade_deg": 5.310370741134733,
+      "steepest_sample": {
+        "edge_id": 2839,
+        "type": 1,
+        "lift": false,
+        "stairs": false,
+        "source_id": 1526,
+        "route_id": 250001696,
+        "location": 1,
+        "name": "Hill Road",
+        "street": "Hill Road",
+        "terminal": null,
+        "barrier": 2,
+        "access_time_id": null,
+        "level_source": 12,
+        "source": "pedestrian-2026-11-16",
+        "horizontal_m": 1.015602412364211,
+        "rise_m": 0.09440000000000026,
+        "sample_grade_deg": 5.310370741134733,
+        "from": [
+          114.13510190054755,
+          22.28569046575385,
+          7.1638
+        ],
+        "to": [
+          114.13511078152645,
+          22.2856864900438,
+          7.2582
+        ]
+      }
+    },
+    {
+      "destination": "Sai On Lane Children's Playground",
+      "cap_deg": 15,
+      "stairs_excluded": true,
+      "reached": true,
+      "distance_m": 494.38676164126474,
+      "seconds": 494.3867616412648,
+      "stair_horizontal_m": 0,
+      "stair_sample_count": 0,
+      "stair_source_ids": [],
+      "max_grade_deg": 10.91758857875893,
+      "steepest_sample": {
+        "edge_id": 2818,
+        "type": 1,
+        "lift": false,
+        "stairs": false,
+        "source_id": 1507,
+        "route_id": 250001677,
+        "location": 1,
+        "name": "Queen's Road West",
+        "street": "Queen's Road West",
+        "terminal": null,
+        "barrier": 2,
+        "access_time_id": null,
+        "level_source": 2,
+        "source": "pedestrian-2026-11-16",
+        "horizontal_m": 1.1317446796870758,
+        "rise_m": -0.21829999999999927,
+        "sample_grade_deg": 10.91758857875893,
+        "from": [
+          114.1353380113498,
+          22.286105006890104,
+          5.9567
+        ],
+        "to": [
+          114.13534096709331,
+          22.286114850128627,
+          5.7384
+        ]
+      }
+    },
+    {
+      "destination": "Whitty Street Children's Playground",
+      "cap_deg": 15,
+      "stairs_excluded": true,
+      "reached": true,
+      "distance_m": 287.16980116313425,
+      "seconds": 287.1698011631343,
+      "stair_horizontal_m": 0,
+      "stair_sample_count": 0,
+      "stair_source_ids": [],
+      "max_grade_deg": 10.91758857875893,
+      "steepest_sample": {
+        "edge_id": 2818,
+        "type": 1,
+        "lift": false,
+        "stairs": false,
+        "source_id": 1507,
+        "route_id": 250001677,
+        "location": 1,
+        "name": "Queen's Road West",
+        "street": "Queen's Road West",
+        "terminal": null,
+        "barrier": 2,
+        "access_time_id": null,
+        "level_source": 2,
+        "source": "pedestrian-2026-11-16",
+        "horizontal_m": 1.1317446796870758,
+        "rise_m": -0.21829999999999927,
+        "sample_grade_deg": 10.91758857875893,
+        "from": [
+          114.1353380113498,
+          22.286105006890104,
+          5.9567
+        ],
+        "to": [
+          114.13534096709331,
+          22.286114850128627,
+          5.7384
+        ]
+      }
+    },
+    {
+      "destination": "WWFM promenade",
+      "cap_deg": 15,
+      "stairs_excluded": true,
+      "reached": true,
+      "distance_m": 596.0268659031583,
+      "seconds": 596.02719808433,
+      "stair_horizontal_m": 0,
+      "stair_sample_count": 0,
+      "stair_source_ids": [],
+      "max_grade_deg": 10.91758857875893,
+      "steepest_sample": {
+        "edge_id": 2818,
+        "type": 1,
+        "lift": false,
+        "stairs": false,
+        "source_id": 1507,
+        "route_id": 250001677,
+        "location": 1,
+        "name": "Queen's Road West",
+        "street": "Queen's Road West",
+        "terminal": null,
+        "barrier": 2,
+        "access_time_id": null,
+        "level_source": 2,
+        "source": "pedestrian-2026-11-16",
+        "horizontal_m": 1.1317446796870758,
+        "rise_m": -0.21829999999999927,
+        "sample_grade_deg": 10.91758857875893,
+        "from": [
+          114.1353380113498,
+          22.286105006890104,
+          5.9567
+        ],
+        "to": [
+          114.13534096709331,
+          22.286114850128627,
+          5.7384
+        ]
+      }
+    },
+    {
+      "destination": "Hill Road Rest Garden",
+      "cap_deg": 30,
+      "stairs_excluded": true,
+      "reached": true,
+      "distance_m": 134.07274047102993,
+      "seconds": 134.07274047102993,
+      "stair_horizontal_m": 0,
+      "stair_sample_count": 0,
+      "stair_source_ids": [],
+      "max_grade_deg": 5.310370741134733,
+      "steepest_sample": {
+        "edge_id": 2839,
+        "type": 1,
+        "lift": false,
+        "stairs": false,
+        "source_id": 1526,
+        "route_id": 250001696,
+        "location": 1,
+        "name": "Hill Road",
+        "street": "Hill Road",
+        "terminal": null,
+        "barrier": 2,
+        "access_time_id": null,
+        "level_source": 12,
+        "source": "pedestrian-2026-11-16",
+        "horizontal_m": 1.015602412364211,
+        "rise_m": 0.09440000000000026,
+        "sample_grade_deg": 5.310370741134733,
+        "from": [
+          114.13510190054755,
+          22.28569046575385,
+          7.1638
+        ],
+        "to": [
+          114.13511078152645,
+          22.2856864900438,
+          7.2582
+        ]
+      }
+    },
+    {
+      "destination": "Sai On Lane Children's Playground",
+      "cap_deg": 30,
+      "stairs_excluded": true,
+      "reached": true,
+      "distance_m": 494.38676164126474,
+      "seconds": 494.3867616412648,
+      "stair_horizontal_m": 0,
+      "stair_sample_count": 0,
+      "stair_source_ids": [],
+      "max_grade_deg": 10.91758857875893,
+      "steepest_sample": {
+        "edge_id": 2818,
+        "type": 1,
+        "lift": false,
+        "stairs": false,
+        "source_id": 1507,
+        "route_id": 250001677,
+        "location": 1,
+        "name": "Queen's Road West",
+        "street": "Queen's Road West",
+        "terminal": null,
+        "barrier": 2,
+        "access_time_id": null,
+        "level_source": 2,
+        "source": "pedestrian-2026-11-16",
+        "horizontal_m": 1.1317446796870758,
+        "rise_m": -0.21829999999999927,
+        "sample_grade_deg": 10.91758857875893,
+        "from": [
+          114.1353380113498,
+          22.286105006890104,
+          5.9567
+        ],
+        "to": [
+          114.13534096709331,
+          22.286114850128627,
+          5.7384
+        ]
+      }
+    },
+    {
+      "destination": "Whitty Street Children's Playground",
+      "cap_deg": 30,
+      "stairs_excluded": true,
+      "reached": true,
+      "distance_m": 287.16980116313425,
+      "seconds": 287.1698011631343,
+      "stair_horizontal_m": 0,
+      "stair_sample_count": 0,
+      "stair_source_ids": [],
+      "max_grade_deg": 10.91758857875893,
+      "steepest_sample": {
+        "edge_id": 2818,
+        "type": 1,
+        "lift": false,
+        "stairs": false,
+        "source_id": 1507,
+        "route_id": 250001677,
+        "location": 1,
+        "name": "Queen's Road West",
+        "street": "Queen's Road West",
+        "terminal": null,
+        "barrier": 2,
+        "access_time_id": null,
+        "level_source": 2,
+        "source": "pedestrian-2026-11-16",
+        "horizontal_m": 1.1317446796870758,
+        "rise_m": -0.21829999999999927,
+        "sample_grade_deg": 10.91758857875893,
+        "from": [
+          114.1353380113498,
+          22.286105006890104,
+          5.9567
+        ],
+        "to": [
+          114.13534096709331,
+          22.286114850128627,
+          5.7384
+        ]
+      }
+    },
+    {
+      "destination": "WWFM promenade",
+      "cap_deg": 30,
+      "stairs_excluded": true,
+      "reached": true,
+      "distance_m": 584.4864256340632,
+      "seconds": 584.4867578152349,
+      "stair_horizontal_m": 0,
+      "stair_sample_count": 0,
+      "stair_source_ids": [],
+      "max_grade_deg": 28.608587600914117,
+      "steepest_sample": {
+        "edge_id": 3017,
+        "type": 1,
+        "lift": false,
+        "stairs": false,
+        "source_id": 1681,
+        "route_id": 250001852,
+        "location": 1,
+        "name": "Queen's Road West",
+        "street": "Queen's Road West",
+        "terminal": null,
+        "barrier": 2,
+        "access_time_id": null,
+        "level_source": 2,
+        "source": "pedestrian-2026-11-16",
+        "horizontal_m": 1.8679451812084844,
+        "rise_m": -1.0188000000000006,
+        "sample_grade_deg": 28.608587600914117,
+        "from": [
+          114.13508347506453,
+          22.286178162882468,
+          5.7697
+        ],
+        "to": [
+          114.13508741374844,
+          22.286194628538794,
+          4.7509
+        ]
+      }
+    }
+  ],
+  "sampling": {
+    "baseline": {
+      "reached": [
+        "Hill Road Rest Garden",
+        "Sai On Lane Children's Playground",
+        "Whitty Street Children's Playground"
+      ],
+      "network_m": 11092.773536213022
+    },
+    "tests": [
+      {
+        "max_segment_m": 2.5,
+        "nodes": 140263,
+        "edges": 142281,
+        "reached": [
+          "Hill Road Rest Garden",
+          "Sai On Lane Children's Playground",
+          "Whitty Street Children's Playground"
+        ],
+        "network_m": 11092.773536213164,
+        "max_route_seconds_delta": 3.979039320256561e-13,
+        "network_length_delta_m": 1.418811734765768e-10
+      },
+      {
+        "max_segment_m": 1.25,
+        "nodes": 257093,
+        "edges": 259111,
+        "reached": [
+          "Hill Road Rest Garden",
+          "Sai On Lane Children's Playground",
+          "Whitty Street Children's Playground"
+        ],
+        "network_m": 11092.773536212932,
+        "max_route_seconds_delta": 3.979039320256561e-13,
+        "network_length_delta_m": -9.094947017729282e-11
+      }
+    ],
+    "interpretation": "Subdivision invariance only. Linear interpolation adds no observed terrain. Parent edges have private interior IDs, so crossings cannot create new topology."
+  },
+  "limits": [
+    "No vertical-accuracy specification or calibrated error distribution. Error tests do not estimate probabilities.",
+    "Edgewise bound scenarios alter local eligibility only. They are not feasible terrain models or bounds on the complete time/net-grade calculation.",
+    "Strict frontier is the complete outgoing cut of the origin component. Individual members are not necessarily universal bottlenecks.",
+    "Caps and budget are model settings, not medical limits. No field walking times or entrance survey.",
+    "Stair source features and samples do not establish tread geometry or suitability."
+  ]
+}

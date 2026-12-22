@@ -1,0 +1,65 @@
+[
+  {
+    "destination": "Hill Road Rest Garden",
+    "frozen_date": "2026-12-02",
+    "LandsD": {
+      "distance_m": 114.57705260107706,
+      "time_s": 114.57705260107707,
+      "effective_m_s": 0.9999999999999999
+    },
+    "Valhalla": {
+      "distance_m": 139.0,
+      "time_s": 233.096,
+      "effective_m_s": 0.5963208291862581
+    },
+    "distance_gap_percent": 21.31574066925628,
+    "time_gap_percent": 103.44038767655368,
+    "both_at_1m_s_minutes": [
+      1.9096175433512843,
+      2.316666666666667
+    ],
+    "interpretation": "Provider predictions. The saved LandsD response has seconds numerically equal to metres. Normalising both geometries to 1 m/s removes timing-profile differences, but does not validate either route."
+  },
+  {
+    "destination": "Whitty Street Children's Playground",
+    "frozen_date": "2026-12-02",
+    "LandsD": {
+      "distance_m": 266.75481331910015,
+      "time_s": 266.75481331910015,
+      "effective_m_s": 1.0
+    },
+    "Valhalla": {
+      "distance_m": 302.0,
+      "time_s": 431.867,
+      "effective_m_s": 0.699289364549734
+    },
+    "distance_gap_percent": 13.21257758852077,
+    "time_gap_percent": 61.896610084177816,
+    "both_at_1m_s_minutes": [
+      4.445913555318336,
+      5.033333333333333
+    ],
+    "interpretation": "Provider predictions. The saved LandsD response has seconds numerically equal to metres. Normalising both geometries to 1 m/s removes timing-profile differences, but does not validate either route."
+  },
+  {
+    "destination": "Sai On Lane Children's Playground",
+    "frozen_date": "2026-12-02",
+    "LandsD": {
+      "distance_m": 467.58234516735115,
+      "time_s": 467.58234516735115,
+      "effective_m_s": 1.0
+    },
+    "Valhalla": {
+      "distance_m": 517.0,
+      "time_s": 772.556,
+      "effective_m_s": 0.6692071513262469
+    },
+    "distance_gap_percent": 10.568759779619551,
+    "time_gap_percent": 65.22351795029742,
+    "both_at_1m_s_minutes": [
+      7.793039086122519,
+      8.616666666666667
+    ],
+    "interpretation": "Provider predictions. The saved LandsD response has seconds numerically equal to metres. Normalising both geometries to 1 m/s removes timing-profile differences, but does not validate either route."
+  }
+]

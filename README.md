@@ -2,7 +2,7 @@
 
 ## A4: reproduce the original GIS product
 
-[Original website](https://victorzhuang10-cmyk.github.io/western-district-access-explorer/map.html?v=underground-v1) · [Bottleneck / stair / route study](https://victorzhuang10-cmyk.github.io/western-district-access-explorer/route-study/) · [Download the current capsule](https://victorzhuang10-cmyk.github.io/western-district-access-explorer/A4_Reproducibility_Capsule.zip) · [Current instructions](data/underground/README.md)
+[Original website](https://victorzhuang10-cmyk.github.io/western-district-access-explorer/map.html?v=crit-check-v2) · [Bottleneck / stair / route study](https://victorzhuang10-cmyk.github.io/western-district-access-explorer/route-study/) · [Download the current capsule](https://victorzhuang10-cmyk.github.io/western-district-access-explorer/A4_Reproducibility_Capsule.zip) · [Current instructions](data/underground/README.md)
 
 The design goal is a **physical product** for older adults who generally walk independently, may use a cane, and struggle on slopes. The GIS supplies environmental evidence for that brief. The author's informal observations are qualitative and do not establish a measured speed, safe grade or product benefit. [Physical product brief](data/underground/design-brief.md) · [AI assistance and checks](reproducibility/AI_PROMPT_LOG.md).
 
@@ -22,7 +22,7 @@ The separate replay viewer from the previous repair is retired. Its old URL redi
 
 **Selected artifact:** GIS project output and supporting files.
 
-**Live website:** [Open the Western District Age-Friendly Access Explorer](https://victorzhuang10-cmyk.github.io/western-district-access-explorer/map.html?v=underground-v1). This public GitHub Pages map runs without a private API key.
+**Live website:** [Open the Western District Age-Friendly Access Explorer](https://victorzhuang10-cmyk.github.io/western-district-access-explorer/map.html?v=crit-check-v2). This public GitHub Pages map runs without a private API key.
 
 **Re-run the GIS data preparation:** The archived inputs are `data/source/public-open-space.geojson` and `data/source/outdoor-fitness-equipment.geojson`. The runnable workflow is `notebooks/prepare_access_data.ipynb`; its main output is `static/data/access-points.geojson`. From the project root, install Python 3.10 or later and the GIS dependencies with `python3 -m pip install -r requirements-gis.txt`, then launch Jupyter with `jupyter lab` and run the notebook from top to bottom. It uses GeoPandas 1.0 or later, JupyterLab 4.2 or later, and Requests 2.32 or later. The notebook reuses the included source snapshots when present; if they are missing, it downloads current source data from the CSDI endpoints recorded in the notebook. It projects point data to Hong Kong 1980 Grid (EPSG:2326), clips candidate destinations to a 4 km seed extent around the verified centre, and exports WGS84 GeoJSON. An optional final step creates `static/data/reachable-access-points.geojson` if you save a route-screened contour from `POST /api/isochrone` to `data/source/walking_isochrone.json`; that step requires the configured Google Routes and Elevation APIs. Without the optional contour, the notebook still completes and creates the main destination layer. The live map separately calculates walking routes and reach; the seed extent is not the walking catchment.
 
@@ -40,7 +40,7 @@ The main map follows B's full-network approach using concaveman in the browser; 
 
 ## Open the site
 
-- Public map: <https://victorzhuang10-cmyk.github.io/western-district-access-explorer/map.html?v=underground-v1>
+- Public map: <https://victorzhuang10-cmyk.github.io/western-district-access-explorer/map.html?v=crit-check-v2>
 - Public source repository: <https://github.com/victorzhuang10-cmyk/western-district-access-explorer>
 
 The map opens at Hill Court, 28 Hill Road, Sai Ying Pun. 2D City offers a coloured map and simplified diagram; 3D City offers detailed styling and building massing; 3D Reach highlights whole building footprints touched by the network envelope, using one extrusion layer. The filled area is a study envelope, not proof that every interior path or building entrance is accessible. The public application uses bundled pedestrian data and local graph routing. Optional Google / official LandsD detailed tiles still require a configured backend; the public map falls back to OSM-based buildings. The three sliders set a 100–2,000 equivalent-metre time budget at 1 m/s, a 3–80° start-to-arrival net-grade cap, and a 0–60° local walking-grade cap. Local grade is derived between source XYZ samples, not individual footsteps. The new route conditions control unpaid passages, coded stairs and lifts. Purple lines locate unpaid passages; red links identify rejections next to reached nodes.
@@ -112,3 +112,7 @@ Google Maps lists the Western District Elderly Community Centre at Hill Court, 2
 - [Operator address](https://www.skhwc.org.hk/en/services/elderly/)
 - [Social Welfare Department service directory](https://www.swd.gov.hk/en/pubsvc/district/cwsi/infobook2/)
 - [Lands Department 3D Visualisation Map API](https://portal.csdi.gov.hk/csdi-webpage/apidoc/3d-visualisation-map-api)
+
+### Crit-sheet audit, 22 December 2026
+
+The [completed technical audit](data/underground/technical-checks.md) locates the strict frontier, tests elevation and sampling, inventories stairs and overlays frozen external routes. The strict zero is sensitive to a coherent height adjustment of only 4.9 mm on a fixed path. A duplicate origin-edge branch-counting issue is repaired. Read the [exact parameters](data/underground/parameters.json). The original GIS and 596 m promenade route remain. Field times, entrance verification and physical-product evaluation remain unmeasured.

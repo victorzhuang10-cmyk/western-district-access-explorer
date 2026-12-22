@@ -62,7 +62,17 @@ Some station source nodes remain isolated (HKU 14, Kennedy Town 25; Sai Ying Pun
 
 The engine retains one best-time label per vertex and lift state. At a restrictive net-grade cap it may omit a longer alternative whose horizontal distance would satisfy the final net-grade condition. Missing source links, elevation errors and estimated entrance connectors can change reach. Filled polygons and highlighted whole buildings are study envelopes; they do not prove every interior location or entrance is reached.
 
-## Sources
+## Crit-sheet computational follow-up, 22 December 2026
+
+Run `node data/underground/technical_checks.mjs`, then `python data/underground/technical_figures.py` in the pinned GIS environment. The first command tests the actual original browser engine with local files only. The second overlays frozen external responses and reconstructs the archived rounded Whitty diagnostic, with source IDs and chainages. It does not request new routes.
+
+Read `technical-checks.md` and `parameters.json`. All uncertainty and stair-audit scenarios use 600 seconds unless a row explicitly states the 2,000-second threshold search. Eight frontier links collectively cut the strict, stair-excluded origin component. The Rest Garden first appears near 5.31°. A coherent bounded-height witness of ±0.004884 m on a fixed path flips the strict zero, so source accuracy and the entrance require verification. ±0.1/0.2 m scenarios are deterministic stress tests, not confidence intervals. The witness is path-specific, not a global minimum across all routes.
+
+The overlap repair merges partial origin-edge reach with endpoint-based reach before adding geometry. Previously, the same portion contributed twice to branch totals. The corrected strict totals are 227.48 m with coded stairs retained and 178.73 m with them excluded. Source-precision route distances and accepted destinations remain unchanged. 2.5 m and 1.25 m linear subdivisions preserve the corrected total and route times to numerical tolerance, without new measured elevations or joins at crossings.
+
+Raw external responses are in `data/underground/external`. The original rounded 285.8 m direct Whitty route contains 16.5485 m classified difficult. That is several slope samples plus stair 1308, not one continuous stair flight. Keep it separate from the current browser-engine inventory.
+
+## Source links
 
 - Indoor network: https://data.gov.hk/en-data/dataset/hk-landsd-openmap-3d-indoor-network
 - Indoor service: https://portal.csdi.gov.hk/server/rest/services/common/landsd_rcd_1742809197336_78665/MapServer/0

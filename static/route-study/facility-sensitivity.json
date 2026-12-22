@@ -1,0 +1,80 @@
+[
+  {
+    "cap_deg": 4.573921259900861,
+    "budget": 300,
+    "facilities": [],
+    "network_m": 188.55005075778502
+  },
+  {
+    "cap_deg": 4.573921259900861,
+    "budget": 600,
+    "facilities": [],
+    "network_m": 188.55005075778502
+  },
+  {
+    "cap_deg": 4.763641690726177,
+    "budget": 300,
+    "facilities": [],
+    "network_m": 227.48356078308325
+  },
+  {
+    "cap_deg": 4.763641690726177,
+    "budget": 600,
+    "facilities": [],
+    "network_m": 227.48356078308325
+  },
+  {
+    "cap_deg": 8,
+    "budget": 300,
+    "facilities": [
+      "Hill Road Rest Garden"
+    ],
+    "network_m": 750.275341145208
+  },
+  {
+    "cap_deg": 8,
+    "budget": 600,
+    "facilities": [
+      "Hill Road Rest Garden"
+    ],
+    "network_m": 750.275341145208
+  },
+  {
+    "cap_deg": 15,
+    "budget": 300,
+    "facilities": [
+      "Hill Road Rest Garden",
+      "Whitty Street Children's Playground"
+    ],
+    "network_m": 3788.62717020239
+  },
+  {
+    "cap_deg": 15,
+    "budget": 600,
+    "facilities": [
+      "Hill Road Rest Garden",
+      "Sai On Lane Children's Playground",
+      "Whitty Street Children's Playground"
+    ],
+    "network_m": 11788.006596954332
+  },
+  {
+    "cap_deg": 30,
+    "budget": 300,
+    "facilities": [
+      "Hill Road Rest Garden",
+      "Whitty Street Children's Playground"
+    ],
+    "network_m": 4714.3872461486235
+  },
+  {
+    "cap_deg": 30,
+    "budget": 600,
+    "facilities": [
+      "Hill Road Rest Garden",
+      "Sai On Lane Children's Playground",
+      "Whitty Street Children's Playground"
+    ],
+    "network_m": 15176.65364580583
+  }
+]

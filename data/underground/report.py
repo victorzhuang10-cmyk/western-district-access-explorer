@@ -84,7 +84,7 @@ for s in critical:
     axes[1].annotate(f"{s['marker']}. {s['street'] or s['name']}\n{s['sample_grade_deg']:.2f}° over {s['horizontal_m']:.2f} m\nLandsD {s['source_id']}",pt,xytext=(.03,.95 if s['marker']==1 else .75),textcoords='axes fraction',va='top',fontsize=9,color=green,bbox={'boxstyle':'square,pad=.4','fc':bg,'ec':'none','alpha':.95},arrowprops={'arrowstyle':'-','color':rust,'lw':.7})
 fig.text(.08,.03,'Green: chosen surface route. Purple: mapped unpaid passages. Markers locate samples, not surveyed hazards. Source: LandsD / OSM.',fontsize=9,color='#526b60');fig.tight_layout(rect=[0,.05,1,1]);fig.savefig(P/'bottleneck-map.png',dpi=180);fig.savefig(P/'bottleneck-map.svg');plt.close(fig)
 fig,(a,b)=plt.subplots(1,2,figsize=(12,6),gridspec_kw={'width_ratios':[.8,2]},facecolor=bg)
-map_context(a,box(-65,-55,240,650));a.set_title('Route plan',loc='left',color=green,fontweight='bold');b.set_title('Measured network-elevation section',loc='left',color=green,fontweight='bold')
+map_context(a,box(-65,-55,240,650));a.set_title('Route plan',loc='left',color=green,fontweight='bold');b.set_title('Source network-elevation section',loc='left',color=green,fontweight='bold')
 zs=[c[2] for c in route['geometry']['coordinates']];ds=[0]
 for x,y in zip(xy,xy[1:]):ds.append(ds[-1]+math.dist(x,y))
 b.set_facecolor(bg);b.plot(ds,zs,c=green,lw=2)
