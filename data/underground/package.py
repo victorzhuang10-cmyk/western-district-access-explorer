@@ -2,6 +2,9 @@
 from pathlib import Path
 import json,hashlib,zipfile,shutil
 R=Path(__file__).resolve().parents[2]
+study=R/'static/route-study'
+for source,name in [(R/'reproducibility/AI_PROMPT_LOG.md','AI_PROMPT_LOG.md'),(R/'data/underground/design-brief.md','design-brief.md')]:
+    (study/name).write_bytes(source.read_bytes())
 files={}
 def add(path,arc=None):
     path=Path(path);files[arc or path.relative_to(R).as_posix()]=path.read_bytes()
@@ -14,8 +17,9 @@ for p in (R/'static/route-study').iterdir():
     if p.is_file() and p.suffix!='.zip':add(p)
 for name in ['network.json','network-schema.json']:
     add(R/'reproducibility/data/frozen'/name)
+add(R/'reproducibility/AI_PROMPT_LOG.md')
 for p in (R/'output/a4/underground-rerun').iterdir():
-    if p.is_file() and p.suffix in ['.json','.geojson','.log']:add(p)
+    if p.is_file() and p.name!='delivery.json' and p.suffix in ['.json','.geojson','.log']:add(p)
 files['README.md']=('''# Reproduce the current original Western District GIS
 
 Start here, from this extracted folder:
@@ -29,10 +33,13 @@ To repeat the actual promenade computations, install Node.js 22+ and run:
     node data/underground/test_engine.mjs
     node data/underground/rerun.mjs
     node data/underground/facility_sensitivity.mjs
+    node data/underground/product_context.mjs
 
 Run from the extracted folder. No API key or paid data is required. Read data/underground/README.md for definitions, source dates, field limitations and optional Python source rebuild instructions. The snapshot is frozen; do not delete the cached inputs when reproducing it.
 
 The current documented result is 596.0269 m / 9.9338 minutes at a 12° local cap and 30° net cap, with first budget tick 600 m. That is an exploratory model result, not an accessibility certificate.
+
+The physical-product user profile, qualitative author observations and proposed design questions are in data/underground/design-brief.md. AI assistance and computational checks are disclosed in reproducibility/AI_PROMPT_LOG.md. No participant walking times or physical product tests are recorded. The optional product-context script independently routes the outward and return trips; its slower-pace examples are hypothetical and exclude pauses.
 ''').encode()
 files['launch_product.py']=b'''from pathlib import Path
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler

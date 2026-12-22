@@ -2,6 +2,8 @@
 
 This updates the original `static/map.html` application. Its 2D, 3D City and 3D Reach views are retained. The separate study page contains measured evidence; it does not replace the GIS viewer.
 
+The design output is a **physical product** for older adults who generally walk independently, may use a cane, and struggle on slopes. The GIS identifies candidate contexts for that product. See [the design brief](design-brief.md) for the intended users, the author's informal observations, and the distinction between observed and modelled evidence.
+
 ## Repeat the analysis
 
 From the repository root, with Node.js 22 or newer:
@@ -10,6 +12,7 @@ From the repository root, with Node.js 22 or newer:
 node data/underground/test_engine.mjs
 node data/underground/rerun.mjs
 node data/underground/facility_sensitivity.mjs
+node data/underground/product_context.mjs
 ```
 
 These use the actual browser engine and bundled data. A file-transport shim replaces HTTP; no routing service, Google account, API key or paid map data is used. Expected scenario results are in `output/a4/underground-rerun/promenade-results.json`.
@@ -44,6 +47,12 @@ At 12° or 15° local grade, 30° net grade and an assumed 1 m/s walking pace, t
 At atan(1/12) ≈ 4.763642° and at 8°, neither tested promenade is reached within a 2,000-second budget. These caps are sensitivity tests. The 12°/15° cases are exploratory, not elderly-safe thresholds.
 
 The former browser build rounded heights to 0.1 m. On source feature 1507 that increased a 1.13 m sample from 10.9176° to 14.8616°. Restoring the source heights permits a shorter model route (596 m rather than 656 m). The reduction must not be attributed to an underground shortcut.
+
+## Outward and return product context
+
+`product_context.mjs` computes both directions independently at 12° local / 30° net grade with coded stairs excluded. In the current model, both routes are approximately 596.03 m. Source-sample cumulative walking ascent is 2.30 m outward and 5.83 m on return. These figures describe mapped environmental exposure, not user effort or surveyed height accuracy. The generally descending outward journey alone cannot establish a climb-support product need.
+
+The author's observation that progress on slopes can become very slow is qualitative. It does not calibrate a walking speed, delay multiplier, safe slope, diagnosis or product benefit. Fixed-path examples at 1.0, 0.7 and 0.5 m/s are labelled hypothetical and exclude pauses.
 
 ## Field and model limits
 
